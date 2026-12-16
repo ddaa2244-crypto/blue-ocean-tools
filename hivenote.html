@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="HiveNote turns a 30-second voice memo from the apiary into a written hive inspection card: queen, brood, queen cells, stores, varroa and the next check. $6/month.">
+<meta name="color-scheme" content="light">
+<title>HiveNote — talk for thirty seconds, get the inspection card</title>
+<style>
+  :root{
+    --bg:#fbf8f1; --card:#ffffff; --card2:#fffdf8; --ink:#1d1a14; --dim:#6b6355;
+    --line:#e7dfd0; --line2:#d8cdb8;
+    --honey:#b45309; --honey2:#d97706; --honeybg:#fdf3e3;
+    --dark:#1f1b13; --dark2:#2a2418;
+    --ok:#0f766e; --okbg:#ecfdf5; --warn:#92400e; --warnbg:#fef3c7; --bad:#b91c1c; --badbg:#fef2f2;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:40px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  section[id]{scroll-margin-top:64px}
+  a{color:var(--honey);text-underline-offset:2px}
+
+  /* ---------- nav ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:rgba(251,248,241,.94);
+    border-bottom:1px solid var(--line);backdrop-filter:saturate(1.4) blur(8px);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:12px;height:54px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .brand .dot{width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--honey2),#f5c04a);display:inline-block}
+  .navlinks{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{
+    font-size:13.5px;font-weight:700;color:var(--dim);text-decoration:none;
+    padding:9px 11px;border-radius:9px;white-space:nowrap;min-height:38px;display:inline-flex;align-items:center;
+  }
+  .navlinks a:hover{background:var(--honeybg);color:var(--honey)}
+
+  /* ---------- hero ---------- */
+  header.hero{background:linear-gradient(160deg,#241d10 0%,#3a2a10 55%,#5b3d11 100%);color:#fdf6e7;padding:34px 0 40px}
+  header.hero .kicker{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#f3c877;font-weight:800}
+  header.hero h1{font-size:29px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.025em;font-weight:850}
+  @media (min-width:640px){header.hero h1{font-size:36px}}
+  header.hero p.sub{margin:0;font-size:15.5px;color:#ecdfc6;max-width:34em}
+  .herocta{display:grid;grid-template-columns:1fr;gap:10px;margin-top:20px}
+  @media (min-width:560px){.herocta{grid-template-columns:auto auto;justify-content:start}}
+  .herocta .btn{text-align:center}
+  .btn{
+    display:inline-block;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;
+    padding:14px 20px;min-height:50px;border-radius:13px;border:0;cursor:pointer;
+    background:linear-gradient(135deg,var(--honey2),#f5c04a);color:#251a06;text-decoration:none;
+    touch-action:manipulation;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:#f7e6c4;border:1.5px solid #7a5c25}
+  .btn.sm{font-size:14.5px;padding:11px 15px;min-height:44px}
+  .btn.dark{background:var(--dark);color:#fdf6e7;border:0}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .herofoot{margin-top:18px;font-size:13px;color:#c8b696;display:flex;flex-wrap:wrap;gap:6px 16px}
+  .herofoot span::before{content:"·";margin-right:8px;color:#7a5c25}
+  .herofoot span:first-child::before{content:none;margin:0}
+
+  /* ---------- sections ---------- */
+  section{padding:34px 0 6px}
+  .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);font-weight:800;margin:0 0 6px}
+  h2{font-size:23px;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em;font-weight:850}
+  @media (min-width:640px){h2{font-size:26px}}
+  .lead{margin:0 0 16px;color:var(--dim);font-size:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,27,19,.04)}
+  .card h3{font-size:16.5px;margin:0 0 8px;letter-spacing:-.01em}
+  .hint{font-size:13px;color:var(--dim);margin:8px 0 0}
+  .small{font-size:13.5px}
+
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{position:relative;padding:9px 0 9px 26px;border-bottom:1px dashed var(--line);font-size:14.5px}
+  ul.plain li:last-child{border-bottom:0}
+  ul.plain li::before{content:"→";position:absolute;left:0;top:9px;color:var(--honey2);font-weight:900}
+
+  /* ---------- demo ---------- */
+  .samples{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+  .sample{
+    text-align:left;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);
+    background:var(--card2);border:1px solid var(--line2);border-radius:12px;
+    padding:12px 14px;min-height:48px;cursor:pointer;display:block;width:100%;
+  }
+  .sample:hover{border-color:var(--honey2);background:var(--honeybg)}
+  .sample .tag{
+    display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--honey);background:var(--honeybg);border:1px solid #f0dcb6;border-radius:999px;
+    padding:1px 8px;margin-bottom:6px;
+  }
+  .sample .txt{display:block;color:#3d3629}
+  label.f{display:block;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+  textarea{
+    width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);
+    background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:12px 13px;
+    resize:vertical;min-height:96px;
+  }
+  textarea:focus,input:focus,select:focus{outline:2px solid rgba(217,119,6,.35);border-color:var(--honey2)}
+  .demobtns{display:grid;grid-template-columns:1fr;gap:9px;margin-top:11px}
+  @media (min-width:520px){.demobtns{grid-template-columns:1.4fr 1fr}}
+  .micnote{font-size:12.5px;color:var(--dim);margin:10px 0 0;line-height:1.5}
+
+  /* card output */
+  #cardOut{margin-top:16px}
+  .empty{
+    border:1.5px dashed var(--line2);border-radius:14px;padding:22px 16px;
+    text-align:center;color:var(--dim);font-size:14px;background:var(--card2);
+  }
+  .icard{border:1px solid #34301f;border-radius:14px;overflow:hidden;background:var(--dark);color:#f4ecda}
+  .icard .head{padding:13px 15px;background:linear-gradient(135deg,#2c2515,#3d3119);border-bottom:1px solid #443a22}
+  .icard .head .t{font-size:15px;font-weight:850;letter-spacing:-.01em;color:#fbe8bd}
+  .icard .head .m{font-size:12.5px;color:#b8a582;font-variant-numeric:tabular-nums;margin-top:2px}
+  .icard .body{padding:4px 15px 10px}
+  .frow{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #3b3320}
+  .frow:last-child{border-bottom:0}
+  .flab{font-size:10.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#a08d6b;padding-top:2px}
+  .fval{font-size:14.5px;line-height:1.45}
+  .fval.miss{color:#7d7259;font-style:italic}
+  .icard .foot{padding:11px 15px 13px;border-top:1px solid #443a22;background:#241f13}
+  .icard .foot .raw{font-family:var(--mono);font-size:12px;line-height:1.5;color:#a89a7c;word-break:break-word}
+  .icard .foot .chk{font-size:12.5px;color:#f0c987;margin:8px 0 0;line-height:1.5}
+  .flagbox{margin:12px 0 0;border:1px solid #f0d59b;background:var(--warnbg);border-radius:12px;padding:11px 13px}
+  .flagbox .t{font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin:0 0 5px}
+  .flagbox ul{margin:0;padding-left:18px;font-size:13.5px;color:#5c4413;line-height:1.5}
+  .flagbox li{margin:3px 0}
+
+  /* log */
+  .logtools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:var(--card)}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:900;background:var(--card2);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.h{font-weight:800;white-space:nowrap}
+  td .rm{
+    border:0;background:transparent;color:var(--bad);font:inherit;font-size:16px;line-height:1;
+    cursor:pointer;padding:8px 10px;border-radius:8px;min-height:40px;min-width:40px;
+  }
+  td .rm:hover{background:var(--badbg)}
+  .logcount{font-size:13px;color:var(--dim);margin:10px 0 0}
+  .status{font-size:13.5px;color:var(--ok);margin:10px 0 0;min-height:1.2em}
+
+  /* steps */
+  .steps{display:grid;gap:12px;margin-top:14px}
+  @media (min-width:620px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
+  .step .n{
+    display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;
+    background:var(--honeybg);color:var(--honey);font-size:12.5px;font-weight:900;margin-bottom:7px;
+  }
+  .step h4{margin:0 0 4px;font-size:15px}
+  .step p{margin:0;font-size:14px;color:var(--dim)}
+
+  /* pricing */
+  .plans{display:grid;gap:12px;margin-top:14px}
+  @media (min-width:620px){.plans{grid-template-columns:1fr 1fr}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+  .plan.heroic{border-color:#e5c07a;box-shadow:0 2px 10px rgba(180,83,9,.08)}
+  .plan .pn{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--honey);margin:0 0 4px}
+  .plan .price{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums}
+  .plan .price small{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:0}
+  .plan .what{font-size:13.5px;color:var(--dim);margin:6px 0 10px;min-height:2.6em}
+  .plan ul{list-style:none;padding:0;margin:0 0 2px;font-size:13.5px}
+  .plan ul li{padding:5px 0 5px 20px;position:relative;border-top:1px dashed var(--line)}
+  .plan ul li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+  .fineprint{font-size:13px;color:var(--dim);margin:14px 0 0;line-height:1.6}
+
+  /* boundaries */
+  .bounds{display:grid;gap:10px;margin-top:14px}
+  @media (min-width:620px){.bounds{grid-template-columns:1fr 1fr}}
+  .bound{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px}
+  .bound h4{margin:0 0 4px;font-size:14.5px}
+  .bound p{margin:0;font-size:13.5px;color:var(--dim)}
+
+  /* request */
+  .reqgrid{display:grid;gap:14px}
+  @media (min-width:700px){.reqgrid{grid-template-columns:1fr 1fr;align-items:start}}
+  .field{margin:0 0 12px}
+  input[type=text],input[type=email],select{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card2);
+    border:1px solid var(--line2);border-radius:11px;padding:12px 13px;min-height:48px;
+  }
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+    background-position:calc(100% - 19px) 20px,calc(100% - 14px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .opt{font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--dim)}
+  #reqPreview{min-height:330px;font-family:var(--mono);font-size:12.5px;line-height:1.6}
+  .reqactions{display:grid;gap:9px;margin:10px 0 0}
+  @media (min-width:480px){.reqactions{grid-template-columns:1fr 1fr}}
+  .reqactions .btn{text-align:center}
+
+  /* contact + footer */
+  .contact{background:linear-gradient(160deg,#241d10,#3a2a10);color:#f7ecd6;border-radius:var(--radius);padding:20px;margin-top:16px}
+  .contact h3{margin:0 0 10px;font-size:18px;color:#fbe8bd}
+  .kv{display:grid;gap:8px;font-size:14px}
+  .kv div{display:grid;grid-template-columns:96px 1fr;gap:10px}
+  .kv .k{color:#b8a582;font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+  .contact a{color:#f5c04a}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:12.5px;color:var(--dim);line-height:1.65}
+  footer p{margin:0 0 6px}
+  .disclosure{font-size:12px;color:var(--dim);line-height:1.6}
+  @media print{
+    .topbar,.herocta,.demobtns,.logtools,.reqactions{display:none!important}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>HiveNote</div>
+    <nav class="navlinks">
+      <a href="#demo">Demo</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Price</a>
+      <a href="#limits">Limits</a>
+      <a href="#request">Request</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Hands-free hive log · $6 a month</p>
+    <h1>Thirty seconds of talking, then a written inspection card.</h1>
+    <p class="sub">Gloves and touchscreens don't mix, so the inspection you just did never gets written down. Say what you see — hive number first — and the log writes itself: queen, brood, queen cells, stores, varroa, and what you did about it.</p>
+    <div class="herocta">
+      <a class="btn" href="#demo">Try the demo — no signup</a>
+      <a class="btn ghost" href="#pricing">See the price</a>
+    </div>
+    <div class="herofoot">
+      <span>Works on any phone</span>
+      <span>No app to install</span>
+      <span>One memo per hive</span>
+      <span>Free two-week trial · ten beekeepers a round</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="problem">
+    <p class="eyebrow">The problem</p>
+    <h2>The record that never gets written</h2>
+    <p class="lead">Nearly every beekeeper starts the season with a records app and stops using it by June. The apps aren't the problem. The moment is: the thing worth writing down is happening while both hands are inside a box.</p>
+    <div class="card">
+      <h3>What actually works, in the apiary</h3>
+      <ul class="plain">
+        <li><b>One memo per hive, 30–60 seconds.</b> No structure while you are in the box — that is what kills the habit.</li>
+        <li><b>Say the hive number first, every time.</b> “Hive four, …” is the only thing that keeps recordings sortable months later.</li>
+        <li><b>The cleanup has to be automatic.</b> A note you have to format afterwards is a note you stop taking.</li>
+      </ul>
+      <p class="hint">HiveNote is that cleanup step: voice in, one inspection card out, plus a log you can open in a spreadsheet.</p>
+    </div>
+  </section>
+
+  <section id="demo">
+    <p class="eyebrow">Live demo</p>
+    <h2>One tap, one card — try it here</h2>
+    <p class="lead">Pick a sample note or type your own. Everything on this page runs inside your browser: no account, no upload, nothing stored on a server.</p>
+
+    <div class="card">
+      <div class="samples" id="sampleList">
+        <button class="sample" type="button" data-note="Hive 3, queen spotted, 4 frames brood, low varroa, needs super">
+          <span class="tag">Short</span>
+          <span class="txt">Hive 3, queen spotted, 4 frames brood, low varroa, needs super</span>
+        </button>
+        <button class="sample" type="button" data-note="Hive 4, queen seen, brood pattern solid across five frames, two unsealed swarm cells on the bottom bar, stores light, about two frames of honey, three mites on the board, added two litres of 1:1 syrup, calm, check in seven days">
+          <span class="tag">A full inspection</span>
+          <span class="txt">Hive 4, queen seen, brood pattern solid across five frames, two unsealed swarm cells on the bottom bar, stores light, about two frames of honey, three mites on the board, added two litres of 1:1 syrup, calm, check in seven days</span>
+        </button>
+        <button class="sample" type="button" data-note="Hive 7, no queen seen, no eggs, three sealed queen cells, bees a bit hot, stores full, no mites on the board, needs a frame of eggs from hive 2">
+          <span class="tag">The one that matters</span>
+          <span class="txt">Hive 7, no queen seen, no eggs, three sealed queen cells, bees a bit hot, stores full, no mites on the board, needs a frame of eggs from hive 2</span>
+        </button>
+      </div>
+
+      <label class="f" for="noteInput">Voice note — typed, pasted, or spoken</label>
+      <textarea id="noteInput" spellcheck="false" placeholder="Hive 3, queen spotted, 4 frames brood, low varroa, needs super"></textarea>
+
+      <div class="demobtns">
+        <button class="btn dark" type="button" id="parseBtn">Parse this note</button>
+        <button class="btn ghost dark" type="button" id="micBtn" disabled aria-describedby="micNote">Speak instead</button>
+      </div>
+      <p class="micnote" id="micNote">Checking whether this browser can take dictation…</p>
+
+      <div id="cardOut">
+        <div class="empty">The inspection card appears here. Tap a sample note above to see it work.</div>
+      </div>
+    </div>
+
+    <div class="card" id="logCard">
+      <h3>Your hive log</h3>
+      <p class="small" style="margin:0 0 4px;color:var(--dim)">Every parsed note is added as one row. Export the lot as CSV and open it in Excel, Numbers or Google Sheets.</p>
+      <div class="logtools">
+        <button class="btn sm dark" type="button" id="csvBtn">Export CSV</button>
+        <button class="btn sm ghost" type="button" id="clearLogBtn" style="color:var(--dim);border-color:var(--line2)">Clear log</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hive</th><th>Date</th><th>Queen</th><th>Brood</th><th>Varroa</th><th>Action</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+      <p class="logcount" id="logCount">No rows yet — parse a note above.</p>
+      <p class="status" id="logStatus" role="status" aria-live="polite"></p>
+      <p class="hint">This demo is a small rule-based parser written into the page, not the model that runs the service. It reads the words a memo would contain; it cannot hear your boxes. That is why every card ends with the same line: check anything I've misheard before you file it.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <p class="eyebrow">How it works</p>
+    <h2>Four steps, none of them in the apiary</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h4>Speak, gloves on</h4>
+        <p>One memo per hive, 30–60 seconds. Hive number first, then whatever you actually see. Phone in a pocket, voice memo or the microphone button here.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h4>It becomes text</h4>
+        <p>Speech to text, in whatever language you spoke. Nothing to format while the smoker is going and the box is open.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h4>Fields, not a paragraph</h4>
+        <p>Queen, brood, queen cells, strength, stores, pests, varroa, temperament, action taken, next check. Anything you didn't mention stays visibly blank.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h4>One card, one row</h4>
+        <p>Card per hive per visit, a running log per hive, and CSV whenever you want it. During the trial a person finishes each card the same day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <p class="eyebrow">Price</p>
+    <h2>$6 a month, and a free two-week trial before that</h2>
+    <p class="lead">Priced for a hobby or sideline apiary, not for a farm software budget. No per-hive maths, no setup fee.</p>
+
+    <div class="plans">
+      <div class="plan heroic">
+        <p class="pn">Free trial</p>
+        <p class="price">$0 <small>/ 2 weeks</small></p>
+        <p class="what">Ten beekeepers per round, so each card gets read properly.</p>
+        <ul>
+          <li>Unlimited memos for two weeks</li>
+          <li>Cards back the same day</li>
+          <li>No card details, nothing to cancel</li>
+          <li>At the end: three sentences on what the card got wrong</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <p class="pn">Basic</p>
+        <p class="price">$6 <small>/ month</small></p>
+        <p class="what">The everyday plan for one beekeeper.</p>
+        <ul>
+          <li>Unlimited memos, card per memo</li>
+          <li>Same-day cards</li>
+          <li>Hive log and CSV export</li>
+          <li>Runs on any phone, no install</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <p class="pn">Annual</p>
+        <p class="price">$49 <small>/ year</small></p>
+        <p class="what">Two months free compared with paying monthly.</p>
+        <ul>
+          <li>Everything in Basic, paid yearly</li>
+          <li>Useful if you log through the whole season</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <p class="pn">Clubs &amp; associations</p>
+        <p class="price">Group <small>pilot</small></p>
+        <p class="what">For a club, association or a beginners' class.</p>
+        <ul>
+          <li>A short walkthrough for the club meeting</li>
+          <li>Members try their own hives free for two weeks</li>
+          <li>Member rate quoted for your membership size</li>
+          <li>Nothing is shared between members without each one's say-so</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fineprint">
+      Billing is by PayPal invoice; there is no card form on this page. During the two-week trial a person finishes each card by hand — that is deliberate, because the point of the trial is to learn which fields you actually say out loud. Cards are a written record of what you said, not a diagnosis, and not a substitute for your inspector.
+    </p>
+  </section>
+
+  <section id="limits">
+    <p class="eyebrow">Where the line is</p>
+    <h2>What this is, and what it deliberately isn't</h2>
+    <div class="bounds">
+      <div class="bound">
+        <h4>A record, not a diagnosis</h4>
+        <p>No disease verdicts. If something looks like American or European foulbrood, call your bee inspector — that is their call, not a note app's.</p>
+      </div>
+      <div class="bound">
+        <h4>Check the card before you file it</h4>
+        <p>Speech-to-text mishears things: “solid” and “spotted” sound alike in wind. Every card lists the words it was built from and says so at the bottom. Correcting a card takes ten seconds.</p>
+      </div>
+      <div class="bound">
+        <h4>Your apiary stays yours</h4>
+        <p>No hive locations, no coordinates, nothing about your yard in a card or the CSV. Nothing is published, and memos and originals are deleted on request.</p>
+      </div>
+      <div class="bound">
+        <h4>Email only</h4>
+        <p>There is no phone line. Everything runs by email, which also means there is a written record of what was asked for and what was agreed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="request">
+    <p class="eyebrow">Start</p>
+    <h2>Request the free two-week trial</h2>
+    <p class="lead">Fill in what you have — the request text below builds itself as you type. Copy it into an email, or open the pre-filled one. This page sends and stores nothing; the email leaves from your own account.</p>
+
+    <div class="reqgrid">
+      <form class="card" id="reqForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label class="f" for="reqName">Name</label>
+          <input type="text" id="reqName" name="name" autocomplete="name" placeholder="Pat Miller">
+        </div>
+        <div class="field">
+          <label class="f" for="reqEmail">Email</label>
+          <input type="email" id="reqEmail" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label class="f" for="reqCountry">Country / region <span class="opt">optional</span></label>
+          <input type="text" id="reqCountry" name="country" autocomplete="country-name" placeholder="e.g. Michigan, USA">
+        </div>
+        <div class="field">
+          <label class="f" for="reqHives">How many hives</label>
+          <select id="reqHives" name="hives">
+            <option value="1–2 hives">1–2 hives</option>
+            <option value="3–10 hives" selected>3–10 hives</option>
+            <option value="11–50 hives">11–50 hives</option>
+            <option value="more than 50 hives">more than 50 hives</option>
+            <option value="not keeping bees yet">not keeping bees yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="f" for="reqSetup">Hobby or commercial</label>
+          <select id="reqSetup" name="setup">
+            <option value="Hobby" selected>Hobby</option>
+            <option value="Sideline">Sideline</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Club or association">Club or association</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="f" for="reqNow">How you record now</label>
+          <select id="reqNow" name="recording">
+            <option value="A notebook" selected>A notebook</option>
+            <option value="Phone notes">Phone notes</option>
+            <option value="An app (I'll name it in the notes)">An app</option>
+            <option value="Nothing written down">Nothing written down</option>
+            <option value="Voice memos already">Voice memos already</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="f" for="reqKind">What you want</label>
+          <select id="reqKind" name="kind">
+            <option value="trial" selected>Free two-week trial</option>
+            <option value="pilot">Club or association pilot</option>
+            <option value="question">A question first</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="f" for="reqNotes">Anything else <span class="opt">optional</span></label>
+          <textarea id="reqNotes" name="notes" placeholder="e.g. two yards, 14 hives, and I speak Spanish in the apiary" style="min-height:84px"></textarea>
+        </div>
+      </form>
+
+      <div class="card">
+        <label class="f" for="reqPreview">Request text — ready to copy or email</label>
+        <textarea id="reqPreview" readonly spellcheck="false" aria-describedby="reqHint"></textarea>
+        <div class="reqactions">
+          <button class="btn dark" type="button" id="reqCopy">Copy request text</button>
+          <a class="btn ghost" id="reqMail" href="mailto:ddaa2244@gmail.com?subject=HiveNote%20%E2%80%94%20free%20two-week%20trial" style="color:var(--dim);border-color:var(--line2)">Open email request</a>
+        </div>
+        <p class="hint" id="reqHint">The email button carries a short version, because Android mail apps cut long bodies off. Copy the full text above if you want to send everything.</p>
+        <p class="status" id="reqStatus" role="status" aria-live="polite"></p>
+        <p class="hint"><b>What happens next:</b> a reply within one working day with the trial start date and how to send your first memo. No card details, nothing to cancel.</p>
+      </div>
+    </div>
+
+    <div class="contact">
+      <h3>HiveNote · contact</h3>
+      <div class="kv">
+        <div><span class="k">Name</span><span>HyeungUk Lee</span></div>
+        <div><span class="k">Email</span><span><a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span></div>
+        <div><span class="k">Payment</span><span><a href="https://www.paypal.com/paypalme/RomanticMrB" rel="noopener noreferrer" target="_blank">PayPal — paypal.me/RomanticMrB</a></span></div>
+        <div><span class="k">Hours</span><span>Mon–Fri, Korea Standard Time (UTC+9) · reply within one working day</span></div>
+        <div><span class="k">Languages</span><span>English · Korean</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <p><b>HiveNote</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> · <a href="https://www.paypal.com/paypalme/RomanticMrB" rel="noopener noreferrer" target="_blank">PayPal</a></p>
+    <p>Single HTML page — works offline. No cookies, no tracking, no network calls; the PayPal link opens only if you press it.</p>
+    <p class="disclosure">HiveNote turns a voice memo into a written record. It is a note-taking tool, not a diagnostic service: no diagnosis, no treatment recommendation, no guarantee about colony health or honey crop. Check every field against what you saw, and follow your local inspector's guidance for disease.</p>
+    <p>Page updated 16 December 2026.</p>
+  </footer>
+
+</div>
+
+<noscript>
+  <div class="wrap"><p class="hint">The demo and the request form need JavaScript. You can still email <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> with the subject “HiveNote — free two-week trial”.</p></div>
+</noscript>
+
+<!-- ============================================================
+     Core logic: no DOM access, so it can be tested on its own.
+     ============================================================ -->
+<script id="hn-core">
+var HNCore = (function () {
+  "use strict";
+
+  var WORDS = {
+    one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
+    nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20
+  };
+  var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+  function num(s) {
+    if (s === null || s === undefined) { return null; }
+    var k = String(s).trim().toLowerCase();
+    if (/^\d+$/.test(k)) { return parseInt(k, 10); }
+    if (Object.prototype.hasOwnProperty.call(WORDS, k)) { return WORDS[k]; }
+    if (k === "a" || k === "an") { return 1; }
+    if (k === "hundred") { return 100; }
+    return null;
+  }
+
+  function norm(raw) {
+    var t = String(raw === null || raw === undefined ? "" : raw).toLowerCase();
+    t = t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+    t = t.replace(/[\u2013\u2014]/g, "-");
+    t = t.replace(/\s+/g, " ").trim();
+    return " " + t + " ";
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function iso(d) {
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function addDays(d, days) {
+    var x = new Date(d.getTime());
+    x.setDate(x.getDate() + days);
+    return x;
+  }
+
+  function push(arr, value) {
+    if (!value) { return; }
+    for (var i = 0; i < arr.length; i++) { if (arr[i] === value) { return; } }
+    arr.push(value);
+  }
+
+  /* ---------------- hive id ---------------- */
+  function readHive(t) {
+    var found = [];
+    var re = /\bhive\s*(?:number|no\.?|#)?\s*(\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g;
+    var m;
+    while ((m = re.exec(t)) !== null) {
+      var n = num(m[1]);
+      if (n !== null && n > 0) { found.push(n); }
+    }
+    if (!found.length) {
+      var alt = t.match(/\b(?:box|nuc|colony)\s*(\d{1,3})\b/);
+      if (alt) { found.push(num(alt[1])); }
+    }
+    var distinct = [];
+    for (var i = 0; i < found.length; i++) { if (distinct.indexOf(found[i]) < 0) { distinct.push(found[i]); } }
+    return { first: distinct.length ? distinct[0] : null, distinct: distinct };
+  }
+
+  /* ---------------- queen ---------------- */
+  function readQueen(t, out) {
+    var notSeen = /\bno queen\b|\bqueenless\b|queen less|couldn'?t find (?:the )?queen|could not find (?:the )?queen|didn'?t see (?:the )?queen|did not see (?:the )?queen|no sign of (?:the )?queen|queen (?:is )?missing|queen gone|queen absent/.test(t);
+    var seen = /\bqueen (?:spotted|seen|sighted|found|present|there|active|sighted)\b|\bspotted (?:the )?queen\b|\bsaw (?:the )?queen\b|\bfound (?:the )?queen\b|queen is laying|queen laying well/.test(t);
+    var marked = /marked queen|queen (?:is )?marked|paint dot|marked with a dot|blue dot|white dot|red dot|yellow dot|green dot/.test(t);
+    var virgin = /virgin queen/.test(t);
+    var eggs = /\beggs?\b/.test(t);
+    var noEggs = /\bno eggs?\b|not laying|no sign of eggs|without eggs/.test(t);
+    var noBrood = /\bno brood\b|\bno capped brood\b|\bno larvae\b/.test(t);
+
+    if (virgin) { push(out.queen, "Virgin queen seen"); }
+    if (notSeen) {
+      push(out.queen, "Not seen — check for queenlessness");
+    } else if (seen) {
+      push(out.queen, marked ? "Seen (marked)" : "Seen");
+    } else if (marked) {
+      push(out.queen, "Marked queen seen");
+    }
+    if (noEggs) { push(out.queen, "No eggs seen"); }
+    else if (eggs) { push(out.queen, "Eggs present"); }
+    if (noBrood) { push(out.brood, "No brood seen"); }
+  }
+
+  /* ---------------- brood ---------------- */
+  function readBrood(t, out) {
+    var frames = 0;
+    var m = t.match(/(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:frames?|frs?)\s*(?:of\s*)?(?:brood|capped brood|sealed brood)\b/);
+    if (!m) { m = t.match(/brood\s*(?:pattern\s*)?(?:is\s*)?(?:on|across|over|in)\s*(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:frames?|frs?)\b/); }
+    if (!m) { m = t.match(/(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:frames?|frs?)\s+with\s+brood\b/); }
+    if (!m) { m = t.match(/brood\b[^.;]{0,32}?\b(?:on|across|over|in)\s+(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:frames?|frs?)\b/); }
+    if (m) { frames = num(m[1]) || 0; }
+
+    var patternSolid = /\bsolid\b|tight pattern|wall to wall|no gaps|even pattern|pattern is good|good pattern/.test(t);
+    var patternBad = /spotty|patchy|gappy|gaps|uneven|shotgun|scattered|pepper pot|holes in (?:the )?brood/.test(t);
+    var patternThin = /brood (?:is )?(?:thin|light|low|small)|little brood|thin brood|brood low/.test(t);
+    var droneLayer = /drone brood|drone layer|dronelayer|lots of drones|too many drones/.test(t);
+    var capped = /capped brood|sealed brood/.test(t);
+
+    if (frames) { push(out.brood, frames + (frames === 1 ? " frame" : " frames") + " of brood"); }
+    if (patternSolid) { push(out.brood, "Solid pattern"); }
+    if (patternBad) { push(out.brood, "Irregular pattern — gaps"); }
+    if (patternThin) { push(out.brood, "Thin brood"); }
+    if (droneLayer) { push(out.brood, "Drone brood heavy — check the queen"); }
+    if (capped && !droneLayer) { push(out.brood, "Capped brood present"); }
+    if (/\blarvae\b|\bgrubs?\b/.test(t) && !/no larvae/.test(t)) {
+      push(out.brood, /mixed ages/.test(t) ? "Larvae of mixed ages" : "Larvae present");
+    }
+  }
+
+  /* ---------------- queen cells ---------------- */
+  function readCells(t, out) {
+    var re = /(?:queen|swarm|supersedure|emergency|charge)\s*(?:cells?|cups?)\b/g;
+    var m;
+    var count = null;
+    var kind = "";
+    var seen = false;
+    while ((m = re.exec(t)) !== null) {
+      seen = true;
+      if (count === null) {
+        var before = t.slice(Math.max(0, m.index - 46), m.index);
+        var cm = before.match(/(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:[a-z'-]+\s+){0,3}$/);
+        if (cm) { count = num(cm[1]); }
+      }
+      var word = /swarm|supersedure|emergency|charge/.exec(m[0]);
+      kind = kind || (word ? word[0] : "queen");
+    }
+    if (!seen) { return; }
+    var where = /unsealed|open cells?|not sealed/.test(t) ? " (unsealed)" : (/sealed\b/.test(t) ? " (sealed)" : "");
+    var place = /on (?:the )?bottom bar|bottom bar|frame face|bottom of the frame/.test(t) ? ", on the bottom bar" : "";
+    var label = (kind === "charge" || kind === "queen") ? "queen cells" : (kind + " cells");
+    if (!count) { label = label.charAt(0).toUpperCase() + label.slice(1); }
+    push(out.cells, (count ? count + " " : "") + label + where + place);
+    if (/marked (?:the )?(?:queen )?cells|marked (?:them|it)/.test(t)) {
+      push(out.action, "Cells marked for the next visit");
+    }
+  }
+
+  /* ---------------- strength ---------------- */
+  function readStrength(t, out) {
+    var m = t.match(/(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*frames? of bees\b/);
+    if (m) { push(out.strength, "~" + num(m[1]) + " frames of bees"); }
+    if (/strong (?:colony|hive)|booming|bursting with bees|huge colony/.test(t)) { push(out.strength, "Strong colony"); }
+    if (/weak (?:colony|hive)|small cluster|cluster is small|handful of bees/.test(t)) { push(out.strength, "Weak colony"); }
+  }
+
+  /* ---------------- stores ---------------- */
+  function readStores(t, out) {
+    var m = t.match(/(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*frames? of (?:honey|stores|feed)\b/);
+    if (m) { push(out.stores, num(m[1]) + " frames of honey"); }
+    if (/stores? (?:are |is )?(?:light|low|short|thin)|light (?:on )?stores|low stores|short on (?:stores|honey|feed)|stores light/.test(t)) { push(out.stores, "Light"); }
+    if (/stores? (?:are |is )?(?:full|heavy|good|great)|plenty of (?:honey|stores|feed)|heavy stores|full supers?/.test(t)) { push(out.stores, "Full"); }
+    if (/no honey|empty (?:super|box|frames)|nothing stored|no stores/.test(t)) { push(out.stores, "Empty"); }
+    if (/pollen (?:coming in|going in|heavy|good|plenty)/.test(t)) { push(out.stores, "Pollen coming in"); }
+    else if (/pollen (?:low|short|scarce|none|light)/.test(t)) { push(out.stores, "Pollen low"); }
+  }
+
+  /* ---------------- pests ---------------- */
+  function readPests(t, out) {
+    if (/small hive beetle|\bshb\b|hive beetles?/.test(t)) { push(out.pests, "Small hive beetle seen"); }
+    if (/wax moth|waxmoth|webbing|moth larvae/.test(t)) { push(out.pests, "Wax moth signs"); }
+    if (/\bants\b|\bant \b/.test(t)) { push(out.pests, "Ants"); }
+    if (/\bwasps?\b|hornets?/.test(t)) { push(out.pests, "Wasps"); }
+    if (/robbing/.test(t)) { push(out.pests, "Robbing"); }
+    if (/\bmice\b|\bmouse\b|rodent/.test(t)) { push(out.pests, "Rodent sign"); }
+    if (/\bbear\b/.test(t)) { push(out.pests, "Bear damage"); }
+    if (/american foulbrood|\bafb\b|european foulbrood|\befb\b|chalkbrood|sacbrood/.test(t)) {
+      push(out.pests, "Foulbrood / brood disease mentioned");
+      push(out.flags, "A brood disease is mentioned. No app can confirm that — bag a sample, do not move comb, and call your bee inspector.");
+    }
+  }
+
+  /* ---------------- varroa ---------------- */
+  function readVarroa(t, out) {
+    var m = t.match(/(\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred)\s*mites?\b(?:\s*(?:per|\/|in|on|over)\s*(?:24\s*h(?:ours?|rs?)?|a day|day|the board|board))?/);
+    var timeframed = /24\s*h|per day|\/ ?day|in a day|\/24h/.test(t);
+    if (m) {
+      var miteCount = num(m[1]);
+      if (miteCount !== null) { push(out.varroa, miteCount + (miteCount === 1 ? " mite" : " mites") + (timeframed ? " / 24 h" : "")); }
+    }
+    if (/(?:varroa|mite[s]?|mite load)\s*(?:is |are |was |were )?(?:very )?(?:low|light|minimal|next to nothing)|low (?:varroa|mites)/.test(t)) { push(out.varroa, "Low"); }
+    if (/(?:varroa|mite[s]?|mite load)\s*(?:is |are |was )?(?:high|heavy|bad|rising|through the roof)|high (?:varroa|mites)|heavy mites/.test(t)) { push(out.varroa, "High — treat or test"); }
+    if (/no mites|no varroa|board (?:is )?clean|nothing on the board|no mites on the board/.test(t)) { push(out.varroa, "None on the board"); }
+    if (!out.varroa.length && /\bvarroa\b|\bmites?\b/.test(t)) { push(out.varroa, "Mentioned — no count"); }
+  }
+
+  /* ---------------- temperament ---------------- */
+  function readTemperament(t, out) {
+    if (/\bcalm\b|gentle|docile|\bquiet\b|sweet bees|nice bees|well behaved/.test(t)) { push(out.temperament, "Calm"); }
+    if (/(?:a bit |pretty |really |very )?(?:hot|aggressive|defensive|angry|grumpy|spicy|stroppy|nasty)\b/.test(t) && !/hot weather/.test(t)) { push(out.temperament, "Hot / defensive"); }
+    if (/following me|chasing me|following the veil/.test(t)) { push(out.temperament, "Following — defensive"); }
+  }
+
+  /* ---------------- action ---------------- */
+  function readAction(t, out) {
+    var amount = t.match(/(\d{1,2}(?:\.\d)?)\s*(?:l\b|litres?|liters?|gal(?:lons?)?)/);
+    var fed = /\b(?:added|gave|fed|dosed|put on|put in)\b[^.;]{0,50}(?:syrup|sugar water|1:1|2:1|fondant|feed)|(?:1:1|2:1)\s*syrup|fed (?:them|the bees)/.test(t);
+    if (fed) { push(out.action, "Syrup fed" + (amount ? " (" + amount[1] + (/(?:gal)/.test(amount[0]) ? " gal" : " L") + ")" : "")); }
+    else if (/\bsyrup\b|sugar water|needs? feeding|feeding/.test(t)) { push(out.action, "Feeding mentioned — amount not given"); }
+    if (/needs? (?:a )?super|add (?:a )?super|put (?:on )?(?:a )?super|another super|super (?:needed|required|time)/.test(t)) { push(out.action, "Add a super"); }
+    if (/treat(?:ed|ing|ment)?\b|apivar|oxalic|formic|thymol|hopguard|vaporiz|dribble/.test(t)) { push(out.action, "Varroa treatment"); }
+    if (/requeen|re-queen|new queen ordered|replace (?:the )?queen|queen to replace/.test(t)) { push(out.action, "Requeen"); }
+    if (/\bsplit\b|make (?:a )?nuc|\bnuc(?:ed)?\b|divide the colony/.test(t)) { push(out.action, "Plan a split"); }
+    if (/removed|culled|scraped|cut out|took out|cut the comb/.test(t)) { push(out.action, "Removed comb or cells"); }
+    if (/entrance reducer|mouse guard|reduced (?:the )?entrance|closed (?:the )?entrance/.test(t)) { push(out.action, "Entrance reduced"); }
+    if (/harvested|extracted|pulled (?:honey|supers)|took honey/.test(t)) { push(out.action, "Honey pulled"); }
+    if (/went through (?:all )?(?:the )?boxes|full inspection|opened (?:all )?(?:the )?boxes/.test(t)) { push(out.action, "Full inspection"); }
+    if (/marked (?:the )?queen\b/.test(t)) { push(out.action, "Queen marked"); }
+    if (/needs? (?:a )?frame of (?:eggs|brood|capped brood)|frame of eggs|frame of brood/.test(t)) { push(out.action, "Add a frame of brood"); }
+  }
+
+  /* ---------------- next check ---------------- */
+  function readNext(t, when, out) {
+    var m = t.match(/(?:check|back|revisit|re-check|recheck|look|return|open)\s*(?:in|at|on|again in)?\s*(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|a|an)\s*(days?|weeks?)\b/);
+    if (!m) { m = t.match(/\bin\s*(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(days?|weeks?)\b/); }
+    if (m) {
+      var n = num(m[1]) || 1;
+      var days = /week/.test(m[2]) ? n * 7 : n;
+      out.next = iso(addDays(when, days));
+      return;
+    }
+    if (/next (?:week|sunday|weekend)\b/.test(t)) { out.next = iso(addDays(when, 7)); return; }
+    var re = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b/;
+    var dm = t.match(re);
+    if (dm) {
+      var mon = MONTHS.indexOf(dm[1]);
+      var day = parseInt(dm[2], 10);
+      if (mon >= 0 && day >= 1 && day <= 31) {
+        var d = new Date(when.getFullYear(), mon, day);
+        if (d.getTime() < when.getTime() - 86400000) { d = new Date(when.getFullYear() + 1, mon, day); }
+        out.next = iso(d);
+        return;
+      }
+    }
+    if (/next (?:visit|check|time|inspection)/.test(t)) { out.next = ""; push(out.flags, "The note says “next visit” but gives no date — pick one now, while you remember why."); }
+  }
+
+  /* ---------------- parse ---------------- */
+  function parse(raw, now) {
+    var when = (now instanceof Date) ? now : new Date();
+    var t = norm(raw);
+    var out = {
+      raw: String(raw === null || raw === undefined ? "" : raw).trim(),
+      hive: "", hiveNumber: null,
+      date: iso(when), dateLabel: "",
+      queen: [], brood: [], cells: [], strength: [], stores: [],
+      pests: [], varroa: [], temperament: [], action: [], next: "",
+      flags: [], empty: false
+    };
+
+    if (!out.raw) {
+      out.empty = true;
+      push(out.flags, "Nothing to parse yet — type a note, or tap one of the sample notes.");
+      return out;
+    }
+
+    var hive = readHive(t);
+    if (hive.first !== null) {
+      out.hiveNumber = hive.first;
+      out.hive = "Hive " + hive.first;
+      if (hive.distinct.length > 1) {
+        push(out.flags, "This note mentions more than one hive number (" + hive.distinct.map(function (n) { return "hive " + n; }).join(", ") + "). The card is filed under " + out.hive + " — one card per hive keeps the log sortable.");
+      }
+    } else {
+      push(out.flags, "No hive number in this note. Say “hive three” first, every time: it is what keeps recordings sortable months later.");
+    }
+
+    readQueen(t, out);
+    readBrood(t, out);
+    readCells(t, out);
+    readStrength(t, out);
+    readStores(t, out);
+    readPests(t, out);
+    readVarroa(t, out);
+    readTemperament(t, out);
+    readAction(t, out);
+    readNext(t, when, out);
+
+    if (!out.varroa.length) {
+      push(out.flags, "Varroa isn't mentioned. It is the one number you will wish you had in March — the mite drop takes five seconds to say.");
+    }
+    if (!out.next && !/next (?:visit|check|time|inspection)/.test(t)) {
+      push(out.flags, "No follow-up date. Say “check in seven days” and the card carries it.");
+    }
+    if (!out.queen.length) {
+      push(out.flags, "The queen isn't mentioned — if you didn't look for her, the card can say that too (“no queen seen”).");
+    }
+    return out;
+  }
+
+  /* ---------------- csv ---------------- */
+  var CSV_COLUMNS = [
+    ["hive", "Hive"], ["date", "Date"], ["queen", "Queen"], ["brood", "Brood"],
+    ["cells", "Queen cells"], ["strength", "Strength"], ["stores", "Stores"],
+    ["pests", "Pests"], ["varroa", "Varroa"], ["temperament", "Temperament"],
+    ["action", "Action"], ["next", "Next check"], ["raw", "Voice note"]
+  ];
+
+  function joinText(list) {
+    if (!list || !list.length || typeof list.join !== "function") { return ""; }
+    return list.join("; ");
+  }
+
+  function csvField(value) {
+    var v = String(value === null || value === undefined ? "" : value);
+    if (/[",\n\r]/.test(v)) { v = '"' + v.replace(/"/g, '""') + '"'; }
+    return v;
+  }
+
+  function cellValue(v) {
+    if (v === null || v === undefined) { return ""; }
+    if (typeof v === "string") { return v; }
+    if (typeof v.join === "function") { return v.join("; "); }
+    return String(v);
+  }
+
+  function toCsv(rows) {
+    var lines = [];
+    lines.push(CSV_COLUMNS.map(function (c) { return csvField(c[1]); }).join(","));
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      lines.push(CSV_COLUMNS.map(function (c) { return csvField(cellValue(r[c[0]])); }).join(","));
+    }
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  /* ---------------- request text ---------------- */
+  var KINDS = {
+    trial: { subject: "free two-week trial", line: "I would like the free two-week Hive Note trial." },
+    pilot: { subject: "club or association pilot", line: "I would like to talk about a club or association pilot for Hive Note." },
+    question: { subject: "question", line: "I have a question about Hive Note before I start." }
+  };
+
+  function clean(v) { return String(v === null || v === undefined ? "" : v).trim(); }
+
+  function buildRequest(vals) {
+    var v = vals || {};
+    var kind = KINDS[v.kind] ? v.kind : "trial";
+    var meta = KINDS[kind];
+    var name = clean(v.name);
+    var email = clean(v.email);
+    var country = clean(v.country);
+    var notes = clean(v.notes);
+    var subject = "HiveNote — " + meta.subject + (name ? " — " + name : "");
+
+    var lines = [];
+    lines.push("Hello HyeungUk,");
+    lines.push("");
+    lines.push(meta.line);
+    lines.push("");
+    lines.push("Name: " + (name || "[your name]"));
+    lines.push("Email: " + (email || "[the address to reply to]"));
+    if (country) { lines.push("Country / region: " + country); }
+    lines.push("Hives: " + clean(v.hives));
+    lines.push("Hobby or commercial: " + clean(v.setup));
+    lines.push("How I record now: " + clean(v.recording));
+    if (notes) {
+      lines.push("");
+      lines.push(notes);
+    }
+    lines.push("");
+    lines.push("I understand a card is a written record of what I said — not a diagnosis — and that I should check each field against what I saw.");
+    lines.push("");
+    lines.push("Best regards,");
+    lines.push(name || "");
+
+    var body = lines.join("\n").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
+
+    var short = [
+      "Hello HyeungUk,",
+      "",
+      meta.line,
+      "",
+      "Name: " + (name || "[your name]"),
+      "Email: " + (email || "[reply address]"),
+      "Hives: " + clean(v.hives),
+      "",
+      "Sending the full details by email from your page.",
+      "",
+      name || ""
+    ].join("\n").replace(/\s+$/, "");
+
+    return {
+      subject: subject,
+      body: body,
+      preview: "To: ddaa2244@gmail.com\nSubject: " + subject + "\n\n" + body,
+      shortBody: short,
+      mailto: "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(short)
+    };
+  }
+
+  /* ---------------- card rows ---------------- */
+  function cardRows(p) {
+    return [
+      { label: "Hive ID", values: p.hive ? [p.hive] : [] },
+      { label: "Date", values: [p.date] },
+      { label: "Queen", values: p.queen },
+      { label: "Brood", values: p.brood },
+      { label: "Queen cells", values: p.cells },
+      { label: "Strength", values: p.strength },
+      { label: "Stores", values: p.stores },
+      { label: "Pests", values: p.pests },
+      { label: "Varroa", values: p.varroa },
+      { label: "Temperament", values: p.temperament },
+      { label: "Action", values: p.action },
+      { label: "Next check", values: p.next ? [p.next] : [] }
+    ];
+  }
+
+  return {
+    parse: parse,
+    toCsv: toCsv,
+    csvField: csvField,
+    buildRequest: buildRequest,
+    cardRows: cardRows,
+    joinText: joinText,
+    csvColumns: CSV_COLUMNS,
+    num: num,
+    iso: iso,
+    addDays: addDays
+  };
+})();
+if (typeof module !== "undefined" && module.exports) { module.exports = HNCore; }
+</script>
+
+<!-- ============================================================
+     Page wiring
+     ============================================================ -->
+<script>
+(function () {
+  "use strict";
+  var C = window.HNCore;
+  var rows = [];
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined && text !== null) { n.textContent = text; }
+    return n;
+  }
+  function say(node, msg, isBad) {
+    if (!node) { return; }
+    node.textContent = msg || "";
+    node.style.color = isBad ? "#b91c1c" : "";
+  }
+
+  /* ---------------- demo: card ---------------- */
+  var cardOut = $("cardOut");
+  var lastParsed = null;
+
+  function renderCard(p) {
+    if (!cardOut) { return; }
+    while (cardOut.firstChild) { cardOut.removeChild(cardOut.firstChild); }
+
+    if (p.empty) {
+      cardOut.appendChild(el("div", "empty", "Nothing to parse yet — type a note, or tap one of the sample notes."));
+      lastParsed = null;
+      renderFlags([]);
+      return;
+    }
+
+    var card = el("div", "icard");
+    var head = el("div", "head");
+    head.appendChild(el("div", "t", "HIVE INSPECTION — " + (p.hive || "hive not stated")));
+    head.appendChild(el("div", "m", p.date));
+    card.appendChild(head);
+
+    var body = el("div", "body");
+    var fields = C.cardRows(p);
+    for (var i = 0; i < fields.length; i++) {
+      var row = el("div", "frow");
+      row.appendChild(el("div", "flab", fields[i].label));
+      var value = C.joinText(fields[i].values);
+      var cell = el("div", value ? "fval" : "fval miss", value || "not mentioned");
+      row.appendChild(cell);
+      body.appendChild(row);
+    }
+    card.appendChild(body);
+
+    var foot = el("div", "foot");
+    foot.appendChild(el("div", "raw", "From your words: “" + p.raw + "”"));
+    foot.appendChild(el("p", "chk", "Check anything I've misheard before you file it. “Solid” and “spotted” sound alike in wind, and this parser cannot see your boxes."));
+    card.appendChild(foot);
+
+    cardOut.appendChild(card);
+    renderFlags(p.flags || []);
+  }
+
+  function renderFlags(flags) {
+    var old = document.getElementById("hnFlags");
+    if (old && old.parentNode) { old.parentNode.removeChild(old); }
+    if (!flags.length || !cardOut) { return; }
+    var box = el("div", "flagbox");
+    box.id = "hnFlags";
+    box.appendChild(el("p", "t", "What the note didn't cover"));
+    var ul = el("ul");
+    for (var i = 0; i < flags.length; i++) { ul.appendChild(el("li", null, flags[i])); }
+    box.appendChild(ul);
+    cardOut.appendChild(box);
+  }
+
+  /* ---------------- demo: log ---------------- */
+  var logBody = $("logBody");
+  var logCount = $("logCount");
+  var logStatus = $("logStatus");
+  var csvBtn = $("csvBtn");
+  var clearBtn = $("clearLogBtn");
+
+  function summary(list) {
+    return (list && list.length) ? list.join("; ") : "—";
+  }
+
+  function renderLog() {
+    if (!logBody) { return; }
+    while (logBody.firstChild) { logBody.removeChild(logBody.firstChild); }
+
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var tr = el("tr");
+      tr.setAttribute("data-index", String(i));
+      tr.appendChild(el("td", "h", r.hive || "—"));
+      tr.appendChild(el("td", null, r.date));
+      tr.appendChild(el("td", null, summary(r.queen)));
+      tr.appendChild(el("td", null, summary(r.brood)));
+      tr.appendChild(el("td", null, summary(r.varroa)));
+      tr.appendChild(el("td", null, summary(r.action)));
+      var td = el("td");
+      var rm = el("button", "rm", "✕");
+      rm.type = "button";
+      rm.setAttribute("aria-label", "Remove row " + (i + 1));
+      rm.setAttribute("data-remove", String(i));
+      td.appendChild(rm);
+      tr.appendChild(td);
+      logBody.appendChild(tr);
+    }
+
+    if (logCount) {
+      logCount.textContent = rows.length
+        ? rows.length + (rows.length === 1 ? " row in the log." : " rows in the log.")
+        : "No rows yet — parse a note above.";
+    }
+    if (csvBtn) { csvBtn.disabled = rows.length === 0; }
+  }
+
+  function addRow(p) {
+    rows.push(p);
+    renderLog();
+    if (logStatus) { say(logStatus, "Added " + (p.hive || "the note") + " to the log. " + rows.length + (rows.length === 1 ? " row" : " rows") + "."); }
+  }
+
+  function clearStatus() {
+    if (logStatus) { say(logStatus, ""); }
+  }
+
+  /* ---------------- demo: parse ---------------- */
+  var noteInput = $("noteInput");
+  var parseBtn = $("parseBtn");
+
+  function runParse(text, addToLog) {
+    var parsed = C.parse(text);
+    renderCard(parsed);
+    clearStatus();
+    if (!parsed.empty) {
+      lastParsed = parsed;
+      if (addToLog !== false) { addRow(parsed); }
+    }
+    return parsed;
+  }
+
+  if (parseBtn) {
+    parseBtn.addEventListener("click", function () {
+      var text = noteInput ? noteInput.value : "";
+      if (!text || !text.trim()) {
+        if (noteInput) { noteInput.focus(); }
+        renderCard({ empty: true, flags: [] });
+        if (logStatus) { say(logStatus, "Type or paste a note first, or tap a sample note.", true); }
+        return;
+      }
+      runParse(text, true);
+    });
+  }
+
+  var sampleList = $("sampleList");
+  if (sampleList) {
+    sampleList.addEventListener("click", function (ev) {
+      var target = ev.target;
+      while (target && target !== sampleList && !target.getAttribute("data-note")) {
+        target = target.parentNode;
+      }
+      if (!target || target === sampleList) { return; }
+      var note = target.getAttribute("data-note");
+      if (noteInput) { noteInput.value = note; }
+      runParse(note, true);
+    });
+  }
+
+  if (logBody) {
+    logBody.addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== logBody && !t.getAttribute("data-remove")) { t = t.parentNode; }
+      if (!t || t === logBody) { return; }
+      var idx = parseInt(t.getAttribute("data-remove"), 10);
+      if (isNaN(idx)) { return; }
+      rows.splice(idx, 1);
+      renderLog();
+      if (logStatus) { say(logStatus, "Row removed."); }
+    });
+  }
+
+  if (csvBtn) {
+    csvBtn.addEventListener("click", function () {
+      if (!rows.length) {
+        if (logStatus) { say(logStatus, "Nothing to export yet — parse a note first.", true); }
+        return;
+      }
+      var csv = C.toCsv(rows);
+      var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+      var url = window.URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "hivenote-log-" + C.iso(new Date()) + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 2000);
+      if (logStatus) { say(logStatus, "Exported " + rows.length + (rows.length === 1 ? " row" : " rows") + " as CSV."); }
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      if (!rows.length) { return; }
+      rows = [];
+      renderLog();
+      if (logStatus) { say(logStatus, "Log cleared."); }
+    });
+  }
+
+  /* ---------------- demo: microphone ---------------- */
+  var micBtn = $("micBtn");
+  var micNote = $("micNote");
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+  if (micNote) {
+    if (SR) {
+      micNote.textContent = "This browser can take dictation. Say the hive number first, then what you see — the fields fill in when you stop.";
+    } else {
+      micNote.textContent = "This browser has no speech input, which is normal on desktop Firefox and some Android browsers. Type or paste the memo instead — the parsing below is identical. On the phone, record a voice memo and paste the transcript.";
+    }
+  }
+  if (micBtn && SR) {
+    micBtn.disabled = false;
+    micBtn.addEventListener("click", function () {
+      var rec;
+      try { rec = new SR(); } catch (e) {
+        if (micNote) { micNote.textContent = "Speech input could not start. Type or paste the memo instead."; }
+        return;
+      }
+      rec.lang = "en-US";
+      rec.interimResults = true;
+      rec.continuous = false;
+      micBtn.disabled = true;
+      micBtn.textContent = "Listening…";
+      if (micNote) { micNote.textContent = "Listening. Say “hive three, queen spotted, four frames of brood…”"; }
+      var finalText = "";
+      rec.onresult = function (ev) {
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var res = ev.results[i];
+          if (res.isFinal) { finalText += res[0].transcript + " "; }
+          else { interim += res[0].transcript; }
+        }
+        if (noteInput) { noteInput.value = (finalText + interim).replace(/\s+/g, " ").trim(); }
+      };
+      rec.onerror = function (ev) {
+        var code = ev && ev.error ? ev.error : "unknown";
+        if (micNote) {
+          micNote.textContent = code === "not-allowed"
+            ? "Microphone permission was refused, so nothing was recorded. Type or paste the memo instead."
+            : "Speech input stopped (" + code + "). Type or paste the memo instead — the parsing is identical.";
+        }
+      };
+      rec.onend = function () {
+        micBtn.disabled = false;
+        micBtn.textContent = "Speak instead";
+        var text = noteInput ? noteInput.value : "";
+        if (text && text.trim()) {
+          runParse(text, true);
+          if (micNote) { micNote.textContent = "Done. Check the card against what you saw before you file it."; }
+        }
+      };
+      try { rec.start(); } catch (e) {
+        micBtn.disabled = false;
+        micBtn.textContent = "Speak instead";
+        if (micNote) { micNote.textContent = "Speech input could not start here. Type or paste the memo instead."; }
+      }
+    });
+  }
+
+  /* ---------------- request form ---------------- */
+  var req = {
+    name: $("reqName"), email: $("reqEmail"), country: $("reqCountry"),
+    hives: $("reqHives"), setup: $("reqSetup"), recording: $("reqNow"),
+    kind: $("reqKind"), notes: $("reqNotes")
+  };
+  var preview = $("reqPreview");
+  var mailBtn = $("reqMail");
+  var copyBtn = $("reqCopy");
+  var reqStatus = $("reqStatus");
+
+  function reqValues() {
+    var v = {};
+    for (var k in req) {
+      if (Object.prototype.hasOwnProperty.call(req, k) && req[k]) { v[k] = req[k].value; }
+    }
+    return v;
+  }
+
+  function syncRequest() {
+    var out = C.buildRequest(reqValues());
+    if (preview) { preview.value = out.preview; }
+    if (mailBtn) { mailBtn.href = out.mailto; }
+    return out;
+  }
+
+  var reqInputs = [req.name, req.email, req.country, req.notes];
+  for (var i = 0; i < reqInputs.length; i++) {
+    if (reqInputs[i]) { reqInputs[i].addEventListener("input", syncRequest); }
+  }
+  var reqSelects = [req.hives, req.setup, req.recording, req.kind];
+  for (var j = 0; j < reqSelects.length; j++) {
+    if (reqSelects[j]) { reqSelects[j].addEventListener("change", syncRequest); }
+  }
+  var reqForm = $("reqForm");
+  if (reqForm) { reqForm.addEventListener("submit", function (ev) { ev.preventDefault(); syncRequest(); }); }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = preview ? preview.value : "";
+      function done(ok) {
+        say(reqStatus, ok
+          ? "Copied. Paste it into an email to ddaa2244@gmail.com."
+          : "Copy failed — select the text box and copy it by hand.", !ok);
+      }
+      function fallback() {
+        var ok = false;
+        try {
+          preview.focus();
+          preview.select();
+          ok = document.execCommand("copy");
+        } catch (e) { ok = false; }
+        done(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  syncRequest();
+  renderLog();
+  renderCard({ empty: true, flags: [] });
+})();
+</script>
+</body>
+</html>
