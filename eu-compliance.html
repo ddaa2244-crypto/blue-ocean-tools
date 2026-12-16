@@ -330,6 +330,33 @@
   .rules h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--warn); margin-bottom: 6px; }
   .rules ul { font-size: 13px; color: var(--ink-2); }
 
+  /* ---------- request form ---------- */
+  .req-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; margin-top: 26px; align-items: start; }
+  .req-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .req-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .req-fields .full { grid-column: 1 / -1; }
+  .req-fields label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .req-fields .opt { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--muted); }
+  .req-fields input, .req-fields select, .req-fields textarea {
+    width: 100%; font: inherit; font-size: 14.5px; color: var(--ink);
+    background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 9px; padding: 10px 12px;
+  }
+  .req-fields input:focus, .req-fields select:focus, .req-fields textarea:focus { background: var(--panel); border-color: var(--accent); }
+  .req-fields textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
+  #reqPreview { min-height: 268px; font-family: var(--mono); font-size: 12.5px; line-height: 1.62; }
+  .req-hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .req-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .req-status { font-size: 13px; font-weight: 700; color: var(--ok); min-height: 1.3em; margin-top: 10px; }
+  .req-side h3 { font-size: 14px; margin-bottom: 12px; }
+  .req-side .kv .v { font-weight: 600; font-size: 13.5px; }
+  .req-side-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); line-height: 1.6; }
+  .free .free-alt { font-size: 12px; line-height: 1.6; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 820px) {
+    .req-grid { grid-template-columns: 1fr; }
+    .req-fields { grid-template-columns: 1fr; }
+    .req-actions .btn { width: 100%; }
+  }
+
   /* ---------- contact ---------- */
   .contact-grid {
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; margin-top: 26px;
@@ -359,7 +386,7 @@
 
   @media print {
     :root { --bg: #fff; --panel: #fff; --panel-2: #fff; --ink: #000; --ink-2: #1a1a1a; --muted: #444; --line: #bbb; --line-strong: #999; --accent: #0b5c8a; --accent-soft: #eef4f8; --warn-soft: #fdf4e5; --shadow: none; }
-    .site-head, .cta-row, .free .btn, .mail-cta, .theme, .skip { display: none !important; }
+    .site-head, .cta-row, .free .btn, .mail-cta, .theme, .skip, .req-actions, .req-side { display: none !important; }
     body { font-size: 11pt; }
     section { padding: 18px 0; }
     .svc, .date, .steps li, .table-wrap { break-inside: avoid; box-shadow: none; }
@@ -385,6 +412,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Prices</a>
       <a href="#boundary">Boundaries</a>
+      <a href="#request">Free gap check</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="theme" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
@@ -405,7 +433,7 @@
           at a fixed price, in English, with the limits written on the quote.
         </p>
         <div class="cta-row">
-          <a class="btn" href="#contact">Request the free one-page gap check</a>
+          <a class="btn" href="#request">Request the free one-page gap check</a>
           <a class="btn ghost" href="#pricing">See fixed prices</a>
         </div>
         <ul class="hero-facts">
@@ -492,7 +520,8 @@
             <div class="free">
               <h4>Free one-page gap sheet</h4>
               <p>For one installation: default-value mark-up against actual value for your CN codes, which three figures your plant records are missing, and the order to fix them. One page, one installation, based only on what is public plus what you are willing to send. No NDA required for this step.</p>
-              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20CBAM%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20CBAM%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AProducts%20shipped%20to%20the%20EU%20(CN%20code%20if%20known)%3A%0AEU%20buyer%20or%20importer%20(optional)%3A%0ARecords%20we%20hold%20(metering%20%2F%20purchase%20invoices%20%2F%20production)%3A%0A%0ABest%20regards%2C%0A">Request the free CBAM sheet</a>
+              <a class="btn sm gap-jump" href="#request" data-svc="cbam">Request the free CBAM sheet</a>
+              <p class="free-alt">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20CBAM%20gap%20sheet">ddaa2244@gmail.com</a> with the subject &ldquo;Free one-page CBAM gap sheet&rdquo;.</p>
             </div>
             <p class="limit"><strong>Boundary:</strong> I am not a verifier. Verified emissions figures can only be issued by a verifier accredited under an EU national accreditation body; you contract and pay that verifier directly. The report draft carries your signature.</p>
           </div>
@@ -546,7 +575,8 @@
             <div class="free">
               <h4>Free one-page gap sheet</h4>
               <p>For one packaging unit: the requirements that apply now, the evidence that is missing, and where a variant can share one file and where it cannot. One page, one unit, from the specification you send. Not a full gap analysis.</p>
-              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20PPWR%20packaging%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20PPWR%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AProduct%20and%20packaging%20unit%20(bottle%2C%20cap%2C%20label%2C%20carton)%3A%0AEU%20importer%20or%20distributor%20(optional)%3A%0AWhat%20we%20hold%20(specification%20%2F%20supplier%20declarations%20%2F%20test%20reports)%3A%0A%0ABest%20regards%2C%0A">Request the free PPWR sheet</a>
+              <a class="btn sm gap-jump" href="#request" data-svc="ppwr">Request the free PPWR sheet</a>
+              <p class="free-alt">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20PPWR%20packaging%20gap%20sheet">ddaa2244@gmail.com</a> with the subject &ldquo;Free one-page PPWR packaging gap sheet&rdquo;.</p>
             </div>
             <p class="limit"><strong>Boundary:</strong> I draft the file and the declaration; the conformity assessment, the signature and the retention of the file stay with you as manufacturer. Testing, where it is needed, is arranged with a separate laboratory.</p>
           </div>
@@ -598,7 +628,8 @@
             <div class="free">
               <h4>Free one-page gap sheet</h4>
               <p>For one model: your current file index against Annex IV Part A, the items missing, and the three that no longer satisfy the Regulation. One page, one model, from the index you send. It does not replace a risk assessment review.</p>
-              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20Machinery%202027%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20Machinery%202027%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AMachine%20type%20and%20model%3A%0AEU%20importer%20or%20distributor%20(optional)%3A%0ADo%20you%20have%20a%20current%20CE%20technical%20file%20index%3F%0A%0ABest%20regards%2C%0A">Request the free Machinery sheet</a>
+              <a class="btn sm gap-jump" href="#request" data-svc="machinery">Request the free Machinery sheet</a>
+              <p class="free-alt">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20Machinery%202027%20gap%20sheet">ddaa2244@gmail.com</a> with the subject &ldquo;Free one-page Machinery 2027 gap sheet&rdquo;.</p>
             </div>
             <p class="limit"><strong>Boundary:</strong> I structure and gap-review the file. I do not certify, do not issue a CE mark, do not sign the risk assessment and do not act as a notified body. Where a notified body is required, you appoint it.</p>
           </div>
@@ -650,7 +681,8 @@
             <div class="free">
               <h4>Free one-page gap sheet</h4>
               <p>For one scope: what changed from ISA 6.0.3 to ISA2027, the three evidence items most often missing, and the order to build them in before the assessment is booked. One page, one scope. The paid gap diagnostic ($2,000) goes deeper and is credited against the binder.</p>
-              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20TISAX%20ISA2027%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20TISAX%20ISA2027%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0ASites%20in%20scope%3A%0AProtection%20level%20(AL2%20%2F%20AL3)%3A%0APrototype%20protection%20required%3F%0ACustomer%20or%20OEM%20driving%20the%20requirement%3A%0A%0ABest%20regards%2C%0A">Request the free TISAX sheet</a>
+              <a class="btn sm gap-jump" href="#request" data-svc="tisax">Request the free TISAX sheet</a>
+              <p class="free-alt">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20TISAX%20ISA2027%20gap%20sheet">ddaa2244@gmail.com</a> with the subject &ldquo;Free one-page TISAX ISA2027 gap sheet&rdquo;.</p>
             </div>
             <p class="limit"><strong>Boundary:</strong> Only an ENX-approved audit provider can conduct a TISAX assessment, and the label is issued through ENX. I am not an audit provider or an accredited assessor, I do not book your assessment, and no assessment result is guaranteed.</p>
           </div>
@@ -705,7 +737,8 @@
             <div class="free">
               <h4>Free one-page gap sheet</h4>
               <p>For one product family: the six Annex VII areas, and the three links that break — a risk with no requirement, a requirement with no test, a test the declaration does not cover. One page, one family, public information and what you send. The paid classification and gap report ($2,500) is credited in full against the file.</p>
-              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20CRA%20Annex%20VII%20traceability%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20CRA%20traceability%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AProduct%20family%3A%0AManual%20or%20data%20sheet%20link%3A%0ADo%20you%20produce%20an%20SBOM%3F%0ASupport%20period%20you%20plan%20to%20declare%3A%0A%0ABest%20regards%2C%0A">Request the free CRA sheet</a>
+              <a class="btn sm gap-jump" href="#request" data-svc="cra">Request the free CRA sheet</a>
+              <p class="free-alt">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20CRA%20Annex%20VII%20traceability%20sheet">ddaa2244@gmail.com</a> with the subject &ldquo;Free one-page CRA Annex VII traceability sheet&rdquo;.</p>
             </div>
             <p class="limit"><strong>Boundary:</strong> The declaration of conformity must be drawn up and signed by the manufacturer. I do not test products, do not run penetration tests, am not an EU authorised representative and am not a notified body. Penalties reach 15 million euro or 2.5% of worldwide turnover, which is why the file matters — not because anyone can promise you immunity.</p>
           </div>
@@ -891,6 +924,81 @@
     </div>
   </section>
 
+  <!-- ================= REQUEST FORM ================= -->
+  <section id="request">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Free one-page gap sheet</p>
+        <h2>Request the free one-page gap check</h2>
+        <p>Pick the service and fill in the three things it needs. The request text below builds itself as you type — copy it, or open a pre-filled email in your mail app. This page sends and stores nothing; the email leaves from your own account.</p>
+      </div>
+
+      <div class="req-grid">
+        <div class="req-card">
+          <div class="req-fields">
+            <div class="field full">
+              <label for="reqService">Service</label>
+              <select id="reqService">
+                <option value="cbam" selected>01 · CBAM supplier desk — free one-page CBAM gap sheet</option>
+                <option value="ppwr">02 · PPWR declaration desk — free PPWR packaging gap sheet</option>
+                <option value="machinery">03 · Machinery 2027 technical file desk — free Machinery gap sheet</option>
+                <option value="tisax">04 · TISAX ISA2027 evidence desk — free TISAX gap sheet</option>
+                <option value="cra">05 · CRA Annex VII traceability desk — free CRA traceability sheet</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reqCompany">Company</label>
+              <input id="reqCompany" type="text" autocomplete="organization" placeholder="e.g. Hanil Precision Co., Ltd.">
+            </div>
+
+            <div class="field">
+              <label for="reqCountry">Country</label>
+              <input id="reqCountry" type="text" autocomplete="country-name" placeholder="e.g. Korea">
+            </div>
+
+            <div class="field full">
+              <label for="reqDetail" id="reqDetailLabel">Products shipped to the EU (CN code if known)</label>
+              <input id="reqDetail" type="text" placeholder="e.g. 7601, 7604, 7606">
+            </div>
+
+            <div class="field full">
+              <label for="reqName">Your name <span class="opt">(optional)</span></label>
+              <input id="reqName" type="text" autocomplete="name" placeholder="Jane Smith">
+            </div>
+
+            <div class="field full">
+              <label for="reqNotes">Anything else <span class="opt">(optional)</span></label>
+              <textarea id="reqNotes" placeholder="e.g. the EU buyer's data request, or the deadline that is pressing you"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="reqPreview">Request text — ready to copy or email</label>
+              <textarea id="reqPreview" readonly spellcheck="false" aria-describedby="reqPreviewHint"></textarea>
+              <p class="req-hint" id="reqPreviewHint">Built from the fields above and updated with every keystroke. Public information and what you choose to send is enough — no confidential figures are needed for the free sheet.</p>
+            </div>
+          </div>
+
+          <div class="req-actions">
+            <button class="btn" type="button" id="reqCopy">Copy request text</button>
+            <a class="btn ghost" id="reqMail" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20CBAM%20gap%20sheet">Open email request</a>
+          </div>
+          <p class="req-status" id="reqStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="req-card req-side" aria-label="What happens next">
+          <h3>What happens next</h3>
+          <div class="kv">
+            <div><span class="k">1 · Send</span><span class="v">Copy the text into your own email, or open the pre-filled one. Nothing is submitted from this page.</span></div>
+            <div><span class="k">2 · Free sheet</span><span class="v">One page by email within two business days: what applies, what is missing, and the three items to fix first.</span></div>
+            <div><span class="k">3 · Fixed price</span><span class="v">Only if a paid file makes sense: written scope, mutual NDA, USD invoice, 50% to start.</span></div>
+          </div>
+          <p class="req-hint req-side-note">Prefer to write it yourself? Email <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> with the service name in the subject. Email only; there is no phone line.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <section id="contact">
     <div class="wrap">
@@ -904,11 +1012,11 @@
           <h3>Write to the desk</h3>
           <div class="kv">
             <div><span class="k">Name</span><span class="v">HyeungUk Lee</span></div>
-            <div><span class="k">Email</span><span class="v"><a href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20gap%20check&amp;body=Hello%20HyeungUk%2C%0A%0AService%20I%20am%20asking%20about%3A%20CBAM%20%2F%20PPWR%20%2F%20Machinery%202027%20%2F%20TISAX%20ISA2027%20%2F%20CRA%20Annex%20VII%0ACompany%3A%0ACountry%3A%0AWhat%20we%20ship%20or%20build%3A%0AThe%20deadline%20that%20is%20pressing%20us%3A%0A%0ABest%20regards%2C%0A">ddaa2244@gmail.com</a></span></div>
+            <div><span class="k">Email</span><span class="v"><a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span></div>
             <div><span class="k">Working hours</span><span class="v">Mon–Fri, Korea Standard Time (UTC+9) · reply within one business day</span></div>
             <div><span class="k">Languages</span><span class="v">English · Korean</span></div>
           </div>
-          <a class="btn mail-cta" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20gap%20check&amp;body=Hello%20HyeungUk%2C%0A%0AService%20I%20am%20asking%20about%3A%20CBAM%20%2F%20PPWR%20%2F%20Machinery%202027%20%2F%20TISAX%20ISA2027%20%2F%20CRA%20Annex%20VII%0ACompany%3A%0ACountry%3A%0AWhat%20we%20ship%20or%20build%3A%0AThe%20deadline%20that%20is%20pressing%20us%3A%0A%0ABest%20regards%2C%0A">Email for the free one-page gap check</a>
+          <a class="btn mail-cta" href="#request">Request the free one-page gap check</a>
         </div>
         <div class="contact-card">
           <h3>Invoicing and payment</h3>
@@ -994,6 +1102,182 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var SERVICES = {
+    cbam: {
+      free: "free one-page CBAM gap sheet",
+      subject: "Free one-page CBAM gap sheet",
+      detailLabel: "Products shipped to the EU (CN code if known)",
+      detailPlaceholder: "e.g. 7601, 7604, 7606",
+      after: [
+        "EU buyer or importer (optional):",
+        "Records we hold (metering / purchase invoices / production):"
+      ]
+    },
+    ppwr: {
+      free: "free one-page PPWR packaging gap sheet",
+      subject: "Free one-page PPWR packaging gap sheet",
+      detailLabel: "Product and packaging unit (bottle, cap, label, carton)",
+      detailPlaceholder: "e.g. 500 ml PET bottle + cap + label + carton",
+      after: [
+        "EU importer or distributor (optional):",
+        "What we hold (specification / supplier declarations / test reports):"
+      ]
+    },
+    machinery: {
+      free: "free one-page Machinery 2027 gap sheet",
+      subject: "Free one-page Machinery 2027 gap sheet",
+      detailLabel: "Machine type and model",
+      detailPlaceholder: "e.g. injection moulding machine MX-220",
+      after: [
+        "EU importer or distributor (optional):",
+        "Do you have a current CE technical file index?"
+      ]
+    },
+    tisax: {
+      free: "free one-page TISAX ISA2027 gap sheet",
+      subject: "Free one-page TISAX ISA2027 gap sheet",
+      detailLabel: "Sites in scope",
+      detailPlaceholder: "e.g. 2 sites in Korea",
+      after: [
+        "Protection level (AL2 / AL3):",
+        "Prototype protection required?",
+        "Customer or OEM driving the requirement (optional):"
+      ]
+    },
+    cra: {
+      free: "free one-page CRA Annex VII traceability sheet",
+      subject: "Free one-page CRA Annex VII traceability sheet",
+      detailLabel: "Product family",
+      detailPlaceholder: "e.g. Wi-Fi thermostat family, 3 models",
+      after: [
+        "Manual or data sheet link (optional):",
+        "Do you produce an SBOM?",
+        "Support period you plan to declare:"
+      ]
+    }
+  };
+
+  var TOKENS = {
+    cbam: "[CN code]",
+    ppwr: "[packaging unit]",
+    machinery: "[machine model]",
+    tisax: "[sites]",
+    cra: "[product family]"
+  };
+
+  var sel = document.getElementById("reqService");
+  var companyEl = document.getElementById("reqCompany");
+  var countryEl = document.getElementById("reqCountry");
+  var detailEl = document.getElementById("reqDetail");
+  var detailLabelEl = document.getElementById("reqDetailLabel");
+  var nameEl = document.getElementById("reqName");
+  var notesEl = document.getElementById("reqNotes");
+  var previewEl = document.getElementById("reqPreview");
+  var mailEl = document.getElementById("reqMail");
+  var copyEl = document.getElementById("reqCopy");
+  var statusEl = document.getElementById("reqStatus");
+  if (!sel || !previewEl || !mailEl) { return; }
+
+  function v(el) { return el && el.value ? el.value.trim() : ""; }
+
+  function bodyText() {
+    var s = SERVICES[sel.value];
+    if (!s) { return ""; }
+    var lines = [];
+    lines.push("Hello HyeungUk,");
+    lines.push("");
+    lines.push("I would like the " + s.free + ".");
+    lines.push("");
+    lines.push("Company: " + (v(companyEl) || "[company]"));
+    lines.push("Country: " + (v(countryEl) || "[country]"));
+    lines.push(s.detailLabel + ": " + (v(detailEl) || TOKENS[sel.value] || "[" + s.detailLabel + "]"));
+    for (var i = 0; i < s.after.length; i++) { lines.push(s.after[i]); }
+    var notes = v(notesEl);
+    if (notes) {
+      lines.push("");
+      lines.push(notes);
+    }
+    lines.push("");
+    lines.push("Best regards,");
+    var nm = v(nameEl);
+    if (nm) { lines.push(nm); }
+    return lines.join("\n");
+  }
+
+  function sync() {
+    var s = SERVICES[sel.value];
+    if (!s) { return; }
+    detailLabelEl.textContent = s.detailLabel;
+    detailEl.placeholder = s.detailPlaceholder;
+    var body = bodyText();
+    previewEl.value = "To: ddaa2244@gmail.com\nSubject: " + s.subject + "\n\n" + body;
+    mailEl.href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(s.subject) +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  var lastKey = sel.value;
+  function onServiceChange() {
+    if (sel.value !== lastKey) {
+      detailEl.value = "";
+      lastKey = sel.value;
+    }
+    sync();
+  }
+
+  sel.addEventListener("change", onServiceChange);
+  var inputs = [companyEl, countryEl, detailEl, nameEl, notesEl];
+  for (var k = 0; k < inputs.length; k++) {
+    if (inputs[k]) { inputs[k].addEventListener("input", sync); }
+  }
+
+  if (copyEl) {
+    copyEl.addEventListener("click", function () {
+      var text = previewEl.value;
+
+      function done(ok) {
+        if (!statusEl) { return; }
+        statusEl.textContent = ok
+          ? "Copied. Paste it into an email to ddaa2244@gmail.com."
+          : "Copy failed — select the text box and copy it manually.";
+        window.setTimeout(function () { statusEl.textContent = ""; }, 5000);
+      }
+
+      function fallback() {
+        var ok = false;
+        try {
+          previewEl.focus();
+          previewEl.select();
+          ok = document.execCommand("copy");
+        } catch (e) { ok = false; }
+        done(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  var jumps = document.querySelectorAll(".gap-jump");
+  for (var j = 0; j < jumps.length; j++) {
+    jumps[j].addEventListener("click", function () {
+      var key = this.getAttribute("data-svc");
+      if (key && SERVICES[key]) {
+        sel.value = key;
+        onServiceChange();
+      }
+    });
+  }
+
+  sync();
 })();
 </script>
 </body>
