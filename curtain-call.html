@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventbrite fees for small theatres — a working calculator</title>
+<meta name="description" content="Enter your ticket price, seat count and number of performances to see what Eventbrite's per-ticket fees cost your house, and what a $20/month alternative would cost instead.">
+<style>
+  :root{
+    --ink:#16181d; --ink-2:#4a4f5a; --ink-3:#767c88;
+    --line:#e2e0da; --line-2:#cfccc4;
+    --paper:#fbfaf7; --card:#ffffff;
+    --accent:#7b1e2b; --accent-soft:#f3e7e6;
+    --good:#1c6b4a; --warn:#8a5a00;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px 72px}
+  header.top{padding:52px 0 26px; border-bottom:1px solid var(--line)}
+  .kicker{
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; margin:0 0 14px;
+  }
+  h1{font-size:38px; line-height:1.15; margin:0 0 14px; letter-spacing:-.02em; font-weight:700}
+  .lede{font-size:19px; color:var(--ink-2); max-width:64ch; margin:0 0 18px}
+  .lede b{color:var(--ink)}
+  .byline{font-size:14px; color:var(--ink-3); margin:0}
+
+  section{margin-top:44px}
+  h2{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:700; margin:0 0 16px}
+  h3{font-size:19px; margin:0 0 10px}
+  p{margin:0 0 14px}
+  .muted{color:var(--ink-2)}
+  .small{font-size:14px; line-height:1.5}
+
+  .panel{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 22px 20px;
+  }
+
+  /* inputs */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px 18px}
+  .field label{display:block; font-size:13px; font-weight:600; color:var(--ink-2); margin-bottom:6px}
+  .field .hint{font-size:12px; color:var(--ink-3); font-weight:400; display:block; margin-top:4px}
+  .inputrow{display:flex; align-items:center; border:1px solid var(--line-2); border-radius:8px; background:#fff; overflow:hidden}
+  .inputrow .pre{padding:0 0 0 11px; color:var(--ink-3); font-size:15px; font-weight:600}
+  .inputrow input{
+    border:0; outline:0; padding:11px 11px; font-size:17px; width:100%; background:transparent;
+    color:var(--ink); font-variant-numeric:tabular-nums; font-family:inherit;
+  }
+  .inputrow input:focus{background:#fffdf7}
+  .inputrow:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px rgba(123,30,43,.10)}
+  select{
+    width:100%; padding:11px 11px; font-size:16px; font-family:inherit; color:var(--ink);
+    border:1px solid var(--line-2); border-radius:8px; background:#fff; appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  }
+  .toggle{display:flex; gap:0; border:1px solid var(--line-2); border-radius:8px; overflow:hidden; margin-top:2px}
+  .toggle button{
+    flex:1; padding:10px 8px; font-size:13.5px; font-weight:600; font-family:inherit; cursor:pointer;
+    background:#fff; color:var(--ink-2); border:0; line-height:1.3;
+  }
+  .toggle button + button{border-left:1px solid var(--line-2)}
+  .toggle button[aria-pressed="true"]{background:var(--accent); color:#fff}
+
+  /* results */
+  .results{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px}
+  @media(max-width:760px){.results{grid-template-columns:1fr}}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .card.eb{border-top:3px solid #b8462f}
+  .card.cc{border-top:3px solid var(--good)}
+  .card .name{font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--ink-3); margin:0 0 10px}
+  .big{font-size:34px; font-weight:700; letter-spacing:-.02em; line-height:1.1; font-variant-numeric:tabular-nums}
+  .bigsub{font-size:14px; color:var(--ink-2); margin-top:6px}
+  .rowline{display:flex; justify-content:space-between; gap:12px; font-size:14.5px; padding:7px 0; border-bottom:1px dashed var(--line)}
+  .rowline:last-child{border-bottom:0; padding-bottom:0}
+  .rowline .v{font-variant-numeric:tabular-nums; font-weight:600}
+  .verdict{
+    margin-top:16px; border:1px solid var(--line); border-left:4px solid var(--accent);
+    background:#fff; border-radius:8px; padding:16px 18px;
+  }
+  .verdict .head{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 6px}
+  .verdict .line{font-size:18px; font-weight:600; margin:0 0 8px; font-variant-numeric:tabular-nums}
+  .verdict p{margin:0; font-size:14.5px; color:var(--ink-2)}
+  .verdict.is-cheaper{border-left-color:var(--warn)}
+  .verdict.is-cheaper .head{color:var(--warn)}
+
+  table{width:100%; border-collapse:collapse; font-size:14.5px; font-variant-numeric:tabular-nums}
+  th,td{text-align:right; padding:9px 8px; border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--line-2)}
+  tbody tr:last-child td{border-bottom:0}
+  .neg{color:var(--good); font-weight:600}
+
+  ul{margin:0 0 14px; padding-left:20px}
+  li{margin:0 0 8px}
+
+  .cta{
+    margin-top:44px; background:#1d1a18; color:#f7f3ee; border-radius:14px; padding:30px 28px;
+  }
+  .cta h2{color:#c9a89c; margin-bottom:12px}
+  .cta h3{font-size:24px; color:#fff; margin:0 0 12px; letter-spacing:-.01em}
+  .cta p{color:#ddd4cc; font-size:16px; max-width:62ch}
+  .cta .actions{display:flex; flex-wrap:wrap; gap:12px; margin:22px 0 14px}
+  a.btn,button.btn{
+    display:inline-flex; align-items:center; gap:8px; padding:13px 20px; border-radius:8px;
+    font-size:15.5px; font-weight:600; text-decoration:none; cursor:pointer; border:1px solid transparent;
+    font-family:inherit;
+  }
+  a.btn.primary,button.btn.primary{background:#fff; color:#1d1a18}
+  a.btn.primary:hover{background:#f0e9e0}
+  a.btn.ghost,button.btn.ghost{background:transparent; color:#f7f3ee; border-color:#5a514b}
+  a.btn.ghost:hover{border-color:#9a8d84}
+  .cta .fine{font-size:13px; color:#9d938b; margin:10px 0 0}
+  .cta .fine a{color:#d8cbbf}
+
+  .footer{margin-top:40px; padding-top:22px; border-top:1px solid var(--line); font-size:13.5px; color:var(--ink-3)}
+  .footer p{margin:0 0 10px}
+
+  details{margin-top:14px; border-top:1px solid var(--line); padding-top:14px}
+  summary{cursor:pointer; font-weight:600; font-size:15px; color:var(--ink-2)}
+  details p,details ul{font-size:14.5px; color:var(--ink-2); margin-top:12px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; background:#f1efe9; padding:1px 5px; border-radius:4px}
+
+  .copied{font-size:13.5px; color:#c9a89c; margin-left:2px; align-self:center}
+
+  @media print{
+    body{background:#fff; font-size:12pt}
+    .cta{background:#fff; color:#000; border:1px solid #999}
+    .cta h3,.cta p,.cta .fine{color:#000}
+    .actions,.toggle{display:none !important}
+    header.top{padding-top:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="kicker">Curtain Call — fee comparison</p>
+    <h1>What Eventbrite actually costs a small house</h1>
+    <p class="lede">
+      Put in your ticket price, your seats and how many performances you play in a year.
+      This shows the fees <b>you</b> pay, the fee a $20-a-month alternative would charge,
+      and — honestly — the cases where Eventbrite is cheaper and you should keep it.
+    </p>
+    <p class="byline">
+      Eventbrite rates checked 16 December 2026 against Eventbrite's own ticketing-fee help pages.
+      Everything runs in this page; nothing is sent anywhere until you press a button.
+    </p>
+  </header>
+
+  <section>
+    <h2>1 · Your house</h2>
+    <div class="panel">
+      <div class="grid">
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country">
+            <option value="US" selected>United States ($)</option>
+            <option value="CA">Canada (C$)</option>
+            <option value="UK">United Kingdom (£)</option>
+          </select>
+          <span class="hint">Sets the Eventbrite rate table.</span>
+        </div>
+
+        <div class="field">
+          <label for="price">Average ticket price</label>
+          <div class="inputrow"><span class="pre" id="sym1">$</span><input id="price" type="number" min="0" step="0.5" value="20" inputmode="decimal"></div>
+          <span class="hint">Before any fees. Comps are ignored.</span>
+        </div>
+
+        <div class="field">
+          <label for="seats">Seats sold per performance</label>
+          <div class="inputrow"><input id="seats" type="number" min="1" step="1" value="100" inputmode="numeric"><span class="pre" style="padding:0 11px 0 0">seats</span></div>
+          <span class="hint">Actual paid seats, not capacity.</span>
+        </div>
+
+        <div class="field">
+          <label for="performances">Performances per year</label>
+          <div class="inputrow"><input id="performances" type="number" min="1" step="1" value="12" inputmode="numeric"><span class="pre" style="padding:0 11px 0 0">shows</span></div>
+          <span class="hint">A 12-show run is 12.</span>
+        </div>
+
+        <div class="field">
+          <label for="tpo">Average tickets per order</label>
+          <select id="tpo">
+            <option value="1" selected>1 — mostly single tickets</option>
+            <option value="1.5">1.5 — a mix</option>
+            <option value="2">2 — mostly pairs</option>
+            <option value="3">3 — groups</option>
+            <option value="4">4 — families</option>
+          </select>
+          <span class="hint">Only per-order fixed fees react to this: Eventbrite's 2.9% has no fixed part, ours does.</span>
+        </div>
+
+        <div class="field" style="grid-column:1/-1">
+          <label>Who pays the fees?</label>
+          <div class="toggle" role="group" aria-label="Who pays the fees">
+            <button type="button" id="modeAbsorb" aria-pressed="true">The venue absorbs them</button>
+            <button type="button" id="modeBuyer" aria-pressed="false">The buyer pays them (Eventbrite's default)</button>
+          </div>
+          <span class="hint">Same fees either way — what changes is whose money it is, and what the buyer sees at checkout.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · The comparison</h2>
+
+    <div class="results">
+      <div class="card eb">
+        <p class="name">Eventbrite</p>
+        <div class="big" id="ebPerf">—</div>
+        <div class="bigsub" id="ebPerfSub">per performance</div>
+        <div style="margin-top:16px">
+          <div class="rowline"><span>Per year</span><span class="v" id="ebYear">—</span></div>
+          <div class="rowline"><span>Effective rate on box office</span><span class="v" id="ebPct">—</span></div>
+          <div class="rowline"><span>Fee per ticket sold</span><span class="v" id="ebPerTicket">—</span></div>
+          <div class="rowline"><span>Buyer sees at checkout</span><span class="v" id="ebCheckout">—</span></div>
+        </div>
+      </div>
+
+      <div class="card cc">
+        <p class="name">Curtain Call proposal</p>
+        <div class="big" id="ccPerf">—</div>
+        <div class="bigsub" id="ccPerfSub">per performance</div>
+        <div style="margin-top:16px">
+          <div class="rowline"><span>Per year (incl. subscription)</span><span class="v" id="ccYear">—</span></div>
+          <div class="rowline"><span>Effective rate on box office</span><span class="v" id="ccPct">—</span></div>
+          <div class="rowline"><span>Fee per ticket sold</span><span class="v" id="ccPerTicket">—</span></div>
+          <div class="rowline"><span>Buyer sees at checkout</span><span class="v" id="ccCheckout">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict">
+      <p class="head">Bottom line</p>
+      <p class="line" id="verdictLine">—</p>
+      <p id="verdictNote"></p>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h3>The same house at different ticket prices</h3>
+      <p class="small muted" style="margin-bottom:14px">
+        Everything as entered above — same seats, same number of shows — with only the ticket price moving.
+        Per-performance figures.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Ticket price</th>
+            <th scope="col" id="thEb">Eventbrite</th>
+            <th scope="col" id="thCc">Curtain Call</th>
+            <th scope="col">Difference</th>
+            <th scope="col">Eventbrite %</th>
+          </tr>
+        </thead>
+        <tbody id="priceTable"></tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>How each number is built (show your work)</summary>
+      <p><b>Eventbrite, US:</b> 3.7% + $1.79 per paid ticket, plus 2.9% card processing on the order total (ticket face value plus the service fee). Canadian accounts: 3.5% + C$1.29 with the same 2.9% processing. UK accounts: a single bundled 6.95% + £0.59 per paid ticket, card processing included.</p>
+      <p><b>Curtain Call:</b> subscription plus per-ticket fee plus the card processor's actual cost per order (US and Canada 2.9% + fixed, UK 1.5% + 20p). Defaults are the proposal converted from dollars and are editable below.</p>
+      <p><b>Per performance</b> means seats sold × fee per ticket, plus per-order processing across <code>seats ÷ tickets per order</code> orders. The monthly subscription is spread over the performances you said you play in a year, so a house doing four shows a year carries it harder than one doing sixty.</p>
+      <p><b>One finding worth knowing:</b> selling in pairs does <i>not</i> reduce Eventbrite's total here, because its 2.9% has no fixed per-order component — halving the number of orders halves the percentage base with it. It does reduce ours, slightly, since our processor charges a fixed amount per order. So the gap widens a little for houses that sell mostly pairs.</p>
+      <p><b>What this page does not model:</b> the drop in sales when fees are passed to buyers. If you absorb fees, every number above is cash out of your box office. If buyers pay, your ticket revenue stays whole but the checkout price rises — and that has a conversion cost nobody can calculate from a spreadsheet. It is real, and it is the honest reason a venue sometimes stays on Eventbrite.</p>
+      <p><b>UK VAT:</b> we could not confirm from public pages whether VAT is added on top of the 6.95% in every UK account. Check your own Eventbrite invoice before you quote this page to anyone.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>3 · Adjust the alternative</h2>
+    <div class="panel">
+      <div class="grid">
+        <div class="field">
+          <label for="ccMonthly">Monthly subscription</label>
+          <div class="inputrow"><span class="pre" id="sym2">$</span><input id="ccMonthly" type="number" min="0" step="1" value="20" inputmode="decimal"><span class="pre" style="padding:0 11px 0 0">/mo</span></div>
+        </div>
+        <div class="field">
+          <label for="ccTicket">Per ticket sold</label>
+          <div class="inputrow"><span class="pre" id="sym3">$</span><input id="ccTicket" type="number" min="0" step="0.05" value="0.30" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="stripePct">Card processing rate</label>
+          <div class="inputrow"><input id="stripePct" type="number" min="0" step="0.1" value="2.9" inputmode="decimal"><span class="pre" style="padding:0 11px 0 0">%</span></div>
+          <span class="hint">Plus fixed fee below, per order.</span>
+        </div>
+        <div class="field">
+          <label for="stripeFixed">Card fixed fee</label>
+          <div class="inputrow"><span class="pre" id="sym4">$</span><input id="stripeFixed" type="number" min="0" step="0.05" value="0.30" inputmode="decimal"></div>
+          <span class="hint">Charged once per order, not per ticket.</span>
+        </div>
+      </div>
+      <p class="small muted" style="margin:16px 0 0">
+        These defaults are the pilot terms: $20 a month, $0.30 a ticket, and the processor's real cost passed through at cost.
+        Set any of them lower to see how thin the margin gets — or raise them and watch the comparison collapse, which is the
+        point of showing you the controls.
+      </p>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Free fee comparison</h2>
+    <h3>Send one statement. Get one page back.</h3>
+    <p>
+      I am building a ticketing tool for houses this size, because the one thing box office managers keep telling me
+      is that the interval drinks never sit in the same checkout as the ticket. Before I build more of it I am doing
+      free comparisons on real numbers. Send a recent Eventbrite statement — redact whatever you like — and I will
+      send back a one-page comparison: your ticket prices, comps, memberships, the lot. No pitch, no call, no signup.
+      If Eventbrite is the cheaper option for your house, I will say so in writing.
+    </p>
+    <div class="actions">
+      <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=Free%20fee%20comparison%20for%20our%20theatre">
+        Request the comparison
+      </a>
+      <button class="btn ghost" type="button" id="copyBtn">Copy my numbers</button>
+      <button class="btn ghost" type="button" id="printBtn">Print / save as PDF</button>
+      <span class="copied" id="copyMsg" aria-live="polite"></span>
+    </div>
+    <p class="fine">
+      Prefer to skip the comparison and just run the pilot? It is <span id="ctaPrice">$20 a month</span>, cancel any time, plus
+      <span id="ctaTicket">$0.30</span> a ticket and card fees at cost —
+      you can start or simply see the terms at
+      <a href="https://www.paypal.com/paypalme/RomanticMrB" rel="noopener">paypal.com/paypalme/RomanticMrB</a>,
+      or write to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a>.
+      The pilot runs on your existing programme; nothing about your current season changes.
+    </p>
+  </div>
+
+  <div class="footer">
+    <p>
+      <b>Sources and dates.</b> Eventbrite fee rates as published on Eventbrite's ticketing-fee help pages, read on 16 December 2026:
+      US 3.7% + $1.79 per paid ticket and 2.9% payment processing; Canada 3.5% + C$1.29 and 2.9% processing; UK 6.95% + £0.59 bundled.
+      Eventbrite changes these without notice, and account-level pricing can differ from the public page — your own invoice is the authority.
+      Card processing defaults are the published standard rates for Stripe in each country; other processors differ.
+    </p>
+    <p>
+      This page is a working estimate, not a quote, and not an offer of service. It is a single HTML file: no tracking, no cookies,
+      no network calls, nothing stored.
+    </p>
+  </div>
+</div>
+
+<script id="calc-core">
+/* CORE-START — pure calculation, no DOM. Tested separately. */
+var RATES = {
+  US: { code:"US", symbol:"$",  servicePct:0.037,  serviceFixed:1.79, processingPct:0.029, processingFixed:0,
+        stripePct:0.029, stripeFixed:0.30, ccMonthly:20, ccTicket:0.30, prices:[10,15,20,25,30] },
+  CA: { code:"CA", symbol:"C$", servicePct:0.035,  serviceFixed:1.29, processingPct:0.029, processingFixed:0,
+        stripePct:0.029, stripeFixed:0.30, ccMonthly:27, ccTicket:0.40, prices:[15,20,25,30,40] },
+  UK: { code:"UK", symbol:"£",  servicePct:0.0695, serviceFixed:0.59, processingPct:0,     processingFixed:0,
+        stripePct:0.015, stripeFixed:0.20, ccMonthly:16, ccTicket:0.25, prices:[8,10,12,15,20] }
+};
+
+function round2(n){ return Math.round(n * 100) / 100; }
+
+/* Fee Eventbrite charges on one order of `tpo` paid tickets at `price` each. */
+function eventbriteOrderFee(rate, price, tpo){
+  var service = (price * rate.servicePct + rate.serviceFixed) * tpo;
+  var processing = 0;
+  if (rate.processingPct > 0 || rate.processingFixed > 0){
+    processing = (price * tpo + service) * rate.processingPct + rate.processingFixed;
+  }
+  return { service: service, processing: processing, total: service + processing };
+}
+
+/* One performance of the given house. */
+function performanceFees(rate, cfg){
+  var price = Number(cfg.price) || 0;
+  var seats = Number(cfg.seats) || 0;
+  var tpo   = Math.max(1, Number(cfg.tpo) || 1);
+  var orders = seats / tpo;
+  var eb = eventbriteOrderFee(rate, price, tpo);
+  var ebPerf = eb.total * orders;
+
+  var buyerPays = cfg.mode === 'buyer';
+  var ccPerf = seats * rate.ccTicket;
+  var stripeBase = buyerPays ? (price + rate.ccTicket) * seats : price * seats;
+  ccPerf += stripeBase * rate.stripePct + orders * rate.stripeFixed;
+
+  return {
+    orders: orders,
+    ebFeePerOrder: eb.total,
+    ebPerf: ebPerf,
+    ccPerf: ccPerf,
+    grossPerf: price * seats
+  };
+}
+
+/* Whole-year view, including the subscription. */
+function computeAll(countryCode, cfg){
+  var rate = RATES[countryCode] || RATES.US;
+  var shows = Math.max(1, Number(cfg.performances) || 1);
+  var price = Number(cfg.price) || 0;
+  var seats = Number(cfg.seats) || 0;
+  var tpo = Math.max(1, Number(cfg.tpo) || 1);
+
+  var monthly = cfg.ccMonthly === undefined || cfg.ccMonthly === null || cfg.ccMonthly === '' ? rate.ccMonthly : Number(cfg.ccMonthly);
+  var ccTicket = cfg.ccTicket === undefined || cfg.ccTicket === null || cfg.ccTicket === '' ? rate.ccTicket : Number(cfg.ccTicket);
+  var stripePct = cfg.stripePct === undefined || cfg.stripePct === null || cfg.stripePct === '' ? rate.stripePct * 100 : Number(cfg.stripePct);
+  var stripeFixed = cfg.stripeFixed === undefined || cfg.stripeFixed === null || cfg.stripeFixed === '' ? rate.stripeFixed : Number(cfg.stripeFixed);
+
+  var local = {
+    symbol: rate.symbol,
+    servicePct: rate.servicePct, serviceFixed: rate.serviceFixed,
+    processingPct: rate.processingPct, processingFixed: rate.processingFixed,
+    stripePct: stripePct / 100, stripeFixed: stripeFixed,
+    ccTicket: ccTicket,
+    prices: rate.prices
+  };
+
+  var perf = performanceFees(local, { price: price, seats: seats, tpo: tpo, mode: cfg.mode });
+  var grossYear = price * seats * shows;
+  var ebYear = perf.ebPerf * shows;
+  var ccYear = perf.ccPerf * shows + monthly * 12;
+  var ccPerfAllocated = ccYear / shows;
+  var diffYear = ebYear - ccYear;
+  var diffPerf = perf.ebPerf - ccPerfAllocated;
+
+  var ebFeePerTicket = seats > 0 ? perf.ebPerf / seats : 0;
+  var ccFeePerTicket = seats > 0 ? ccPerfAllocated / seats : 0;
+
+  return {
+    country: countryCode,
+    symbol: local.symbol,
+    monthly: monthly,
+    mode: cfg.mode || 'absorb',
+    shows: shows,
+    seats: seats,
+    price: price,
+    tpo: tpo,
+    ordersPerShow: perf.orders,
+    ebFeePerOrder: perf.ebFeePerOrder,
+    ebPerf: perf.ebPerf,
+    ebYear: ebYear,
+    ebPct: grossYear > 0 ? ebYear / grossYear : 0,
+    ebFeePerTicket: ebFeePerTicket,
+    ebCheckout: price + ebFeePerTicket,
+    ccPerf: ccPerfAllocated,
+    ccYear: ccYear,
+    ccSubscriptionYear: monthly * 12,
+    ccPct: grossYear > 0 ? ccYear / grossYear : 0,
+    ccFeePerTicket: ccFeePerTicket,
+    ccCheckout: price + ccFeePerTicket,
+    grossYear: grossYear,
+    diffYear: diffYear,
+    diffPerf: diffPerf,
+    cheaper: diffYear > 0 ? 'cc' : (diffYear < 0 ? 'eb' : 'same')
+  };
+}
+
+/* CORE-END */
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { country: "US", mode: "absorb" };
+
+  function money(v, symbol, decimals){
+    var d = decimals === undefined ? 0 : decimals;
+    var parts = Math.abs(v).toFixed(d).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (v < 0 ? "−" : "") + symbol + parts.join(".");
+  }
+  function pct(v){ return (v * 100).toFixed(1) + "%"; }
+
+  function readInputs(){
+    return {
+      price: $("price").value,
+      seats: $("seats").value,
+      performances: $("performances").value,
+      tpo: $("tpo").value,
+      mode: state.mode,
+      ccMonthly: $("ccMonthly").value,
+      ccTicket: $("ccTicket").value,
+      stripePct: $("stripePct").value,
+      stripeFixed: $("stripeFixed").value
+    };
+  }
+
+  function setSymbols(sym){
+    ["sym1","sym2","sym3","sym4"].forEach(function(id){
+      var el = $(id); if (el) el.textContent = sym;
+    });
+  }
+
+  function applyDefaults(code){
+    var r = RATES[code];
+    $("ccMonthly").value = r.ccMonthly;
+    $("ccTicket").value = r.ccTicket.toFixed(2).replace(/0$/,"");
+    $("stripePct").value = (r.stripePct * 100).toFixed(1).replace(/\.0$/,"");
+    $("stripeFixed").value = r.stripeFixed.toFixed(2);
+  }
+
+  function render(){
+    var code = state.country;
+    var r = RATES[code];
+    setSymbols(r.symbol);
+
+    var res = computeAll(code, readInputs());
+    var sym = res.symbol;
+
+    $("ebPerf").textContent = money(res.ebPerf, sym, 0);
+    $("ebPerfSub").textContent = "per performance · " + Math.round(res.ordersPerShow) + " orders, " + money(res.ebFeePerOrder, sym, 2) + " each";
+    $("ebYear").textContent = money(res.ebYear, sym, 0);
+    $("ebPct").textContent = pct(res.ebPct);
+    $("ebPerTicket").textContent = money(res.ebFeePerTicket, sym, 2);
+    $("ebCheckout").textContent = money(res.ebCheckout, sym, 2) + " / ticket";
+
+    $("ccPerf").textContent = money(res.ccPerf, sym, 0);    $("ccPerfSub").textContent = "per performance · includes " + money(res.ccSubscriptionYear / res.shows, sym, 0) + " of the yearly subscription";
+    $("ccYear").textContent = money(res.ccYear, sym, 0);
+    $("ccPct").textContent = pct(res.ccPct);
+    $("ccPerTicket").textContent = money(res.ccFeePerTicket, sym, 2);
+    $("ccCheckout").textContent = money(res.ccCheckout, sym, 2) + " / ticket";
+
+    var box = $("verdict");
+    var line = $("verdictLine");
+    var note = $("verdictNote");
+    var absDiffPerf = Math.abs(res.diffPerf);
+    var absDiffYear = Math.abs(res.diffYear);
+
+    box.className = "verdict" + (res.cheaper === "eb" ? " is-cheaper" : "");
+
+    if (res.cheaper === "cc"){
+      line.textContent = "Curtain Call is " + money(absDiffPerf, sym, 0) + " cheaper per performance, " + money(absDiffYear, sym, 0) + " over " + res.shows + " performances.";
+      note.textContent = "That is " + pct(res.ebPct) + " of your box office going to Eventbrite against " + pct(res.ccPct) + " to us. " +
+        (res.mode === "buyer"
+          ? "Because buyers are paying the fees here, your ticket income is whole on both sides — the saving shows up as a lower checkout price for the audience, not as cash in your account."
+          : "Both figures come straight out of the box office, so this difference is money you keep.");
+    } else if (res.cheaper === "eb"){
+      line.textContent = "Eventbrite is " + money(absDiffPerf, sym, 0) + " cheaper per performance at these numbers.";
+      note.textContent = "Your house is running few enough seats through the year that a monthly subscription costs more than the per-ticket fees it replaces. " +
+        "That is the honest answer, and it is why the subscription is the part of our pricing I would want to argue about with you rather than quietly leave out of the page.";
+    } else {
+      line.textContent = "The two land on the same number at these inputs.";
+      note.textContent = "Rare, and not worth a decision on its own — try a different seat count or show count.";
+    }
+
+    renderTable(res);
+    updateMailLink(res);
+
+    var ctaPrice = $("ctaPrice");
+    if (ctaPrice) ctaPrice.textContent = money(res.monthly, sym, 0) + " a month";
+    var ctaTicket = $("ctaTicket");
+    if (ctaTicket) ctaTicket.textContent = money(Number($("ccTicket").value), sym, 2);
+  }
+
+  function renderTable(res){
+    var r = RATES[res.country];
+    var sym = res.symbol;
+    var rows = "";
+    $("thEb").textContent = "Eventbrite (" + sym + ")";
+    $("thCc").textContent = "Curtain Call (" + sym + ")";
+
+    r.prices.forEach(function(p){
+      var one = computeAll(res.country, {
+        price: p, seats: res.seats, performances: res.shows, tpo: res.tpo, mode: res.mode,
+        ccMonthly: res.monthly, ccTicket: $("ccTicket").value,
+        stripePct: $("stripePct").value, stripeFixed: $("stripeFixed").value
+      });
+      var diff = one.ebPerf - one.ccPerf;
+      rows += "<tr>" +
+        "<td>" + money(p, sym, 0) + "</td>" +
+        "<td>" + money(one.ebPerf, sym, 0) + "</td>" +
+        "<td>" + money(one.ccPerf, sym, 0) + "</td>" +
+        "<td class=\"" + (diff > 0 ? "neg" : "") + "\">" +
+          (diff >= 0 ? "+" : "−") + money(Math.abs(diff), sym, 0) +
+        "</td>" +
+        "<td>" + pct(one.ebPct) + "</td>" +
+      "</tr>";
+    });
+    $("priceTable").innerHTML = rows;
+  }
+
+  function summaryText(res){
+    var sym = res.symbol;
+    return [
+      "Fee comparison — " + new Date().toISOString().slice(0,10),
+      "Country: " + res.country + "   Fees paid by: " + (res.mode === "buyer" ? "buyer" : "venue"),
+      "Ticket price " + money(res.price, sym, 2) + " · " + res.seats + " seats · " + res.shows + " performances · " + res.tpo + " tickets/order",
+      "Eventbrite:  " + money(res.ebPerf, sym, 0) + " per performance, " + money(res.ebYear, sym, 0) + " per year, " + pct(res.ebPct) + " of box office",
+      "Curtain Call: " + money(res.ccPerf, sym, 0) + " per performance, " + money(res.ccYear, sym, 0) + " per year (incl. " + money(res.monthly, sym, 0) + "/mo), " + pct(res.ccPct),
+      "Difference:  " + (res.diffYear >= 0 ? "+" : "−") + money(Math.abs(res.diffYear), sym, 0) + " per year",
+      "Rates: Eventbite public rates checked 2026-12-16; Curtain Call at " + money(res.monthly, sym, 0) + "/mo + " + money(Number($("ccTicket").value), sym, 2) + "/ticket + card fees at cost."
+    ].join("\n");
+  }
+
+  function updateMailLink(res){
+    var body = "Hello,\n\nI'd like the free fee comparison for our theatre.\n\nMy numbers:\n\n" +
+      summaryText(res) +
+      "\n\nI can send an Eventbrite statement with the parts I'd rather not share redacted.\n\nOur venue:\nOur next production:\n\nThank you.";
+    $("mailBtn").href = "mailto:ddaa2244@gmail.com?subject=" +
+      encodeURIComponent("Free fee comparison — " + res.seats + " seats, " + res.shows + " performances/year") +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  $("country").addEventListener("change", function(){
+    state.country = this.value;
+    applyDefaults(state.country);
+    render();
+  });
+
+  ["price","seats","performances","tpo","ccMonthly","ccTicket","stripePct","stripeFixed"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+
+  $("modeAbsorb").addEventListener("click", function(){
+    state.mode = "absorb";
+    this.setAttribute("aria-pressed","true");
+    $("modeBuyer").setAttribute("aria-pressed","false");
+    render();
+  });
+  $("modeBuyer").addEventListener("click", function(){
+    state.mode = "buyer";
+    this.setAttribute("aria-pressed","true");
+    $("modeAbsorb").setAttribute("aria-pressed","false");
+    render();
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var res = computeAll(state.country, readInputs());
+    var text = summaryText(res);
+    var msg = $("copyMsg");
+    function done(ok){
+      msg.textContent = ok ? "Copied." : "Select the box and copy.";
+      setTimeout(function(){ msg.textContent = ""; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  applyDefaults(state.country);
+  render();
+})();
+</script>
+</body>
+</html>
