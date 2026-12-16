@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Fixed-fee EU regulatory documentation for manufacturers: CBAM supplier emissions report, PPWR packaging technical file and declaration of conformity, Machinery Regulation 2027 technical file, TISAX ISA2027 evidence binder, CRA Annex VII traceability file. Free one-page gap sheet.">
+<meta name="robots" content="index, follow">
+<title>EU compliance files, fixed fee — CBAM · PPWR · Machinery 2027 · TISAX ISA2027 · CRA | HyeungUk Lee</title>
+<script>
+/* Set the saved theme before first paint, so the page does not flash. */
+(function () {
+  try {
+    var saved = localStorage.getItem("eu-compliance-theme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+  } catch (e) { /* storage unavailable (file://, private mode) — follow the system setting */ }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7fa;
+    --bg-soft: #eceff4;
+    --panel: #ffffff;
+    --panel-2: #fafbfd;
+    --ink: #121821;
+    --ink-2: #35404f;
+    --muted: #5d6978;
+    --line: #dfe4ec;
+    --line-strong: #c6cfdb;
+    --accent: #0b5c8a;
+    --accent-2: #0a4a70;
+    --accent-soft: #e7f1f8;
+    --accent-ink: #ffffff;
+    --warn: #8a4a00;
+    --warn-soft: #fdf4e5;
+    --warn-line: #ebd4ac;
+    --ok: #1a6b4d;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 10px 28px rgba(16, 24, 40, .055);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0c1016;
+      --bg-soft: #111823;
+      --panel: #151c26;
+      --panel-2: #19212c;
+      --ink: #e8eef6;
+      --ink-2: #c2cdda;
+      --muted: #93a1b2;
+      --line: #26313f;
+      --line-strong: #354352;
+      --accent: #7cbce0;
+      --accent-2: #a3d3ee;
+      --accent-soft: #13293a;
+      --accent-ink: #06202f;
+      --warn: #f0bd7a;
+      --warn-soft: #1a1d24;
+      --warn-line: #4a3a22;
+      --ok: #6ed3a6;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0c1016;
+    --bg-soft: #111823;
+    --panel: #151c26;
+    --panel-2: #19212c;
+    --ink: #e8eef6;
+    --ink-2: #c2cdda;
+    --muted: #93a1b2;
+    --line: #26313f;
+    --line-strong: #354352;
+    --accent: #7cbce0;
+    --accent-2: #a3d3ee;
+    --accent-soft: #13293a;
+    --accent-ink: #06202f;
+    --warn: #f0bd7a;
+    --warn-soft: #1a1d24;
+    --warn-line: #4a3a22;
+    --ok: #6ed3a6;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-2); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.24; letter-spacing: -0.018em; font-weight: 700; }
+  p { margin: 0; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin: 0.3em 0; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; }
+
+  /* ---------- header ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-head.is-scrolled { box-shadow: 0 6px 18px rgba(16, 24, 40, .07); }
+  .bar {
+    display: flex; align-items: center; gap: 16px;
+    min-height: 60px; padding: 8px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-right: auto; }
+  .mark {
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 12.5px; font-weight: 800; letter-spacing: .02em;
+  }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-txt strong { font-size: 15px; letter-spacing: -0.01em; }
+  .brand-txt small { font-size: 11.5px; color: var(--muted); letter-spacing: .01em; }
+  .nav { display: flex; gap: 4px; }
+  .nav a {
+    font-size: 13.5px; font-weight: 600; color: var(--ink-2); text-decoration: none;
+    padding: 8px 10px; border-radius: 8px; white-space: nowrap;
+  }
+  .nav a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+  .theme {
+    flex: 0 0 auto; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700;
+    color: var(--ink-2); background: var(--panel); border: 1px solid var(--line-strong);
+    border-radius: 999px; padding: 7px 13px;
+  }
+  .theme:hover { background: var(--bg-soft); }
+  .no-js .theme { display: none; }
+  @media (max-width: 860px) {
+    .nav { display: none; }
+  }
+
+  /* ---------- shared blocks ---------- */
+  section { padding: 56px 0; scroll-margin-top: 72px; }
+  section + section { border-top: 1px solid var(--line); }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .sec-head { max-width: 760px; }
+  .sec-head h2 { font-size: clamp(22px, 3vw, 29px); margin: 8px 0 10px; }
+  .sec-head p { color: var(--muted); font-size: 15.5px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-size: 14.5px; font-weight: 700; text-decoration: none;
+    padding: 12px 18px; border-radius: 10px; border: 1px solid transparent;
+    background: var(--accent); color: var(--accent-ink); cursor: pointer;
+    transition: transform .06s ease, background .15s ease;
+  }
+  .btn:hover { background: var(--accent-2); color: var(--accent-ink); text-decoration: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+  .btn.ghost:hover { background: var(--bg-soft); color: var(--ink); }
+  .btn.sm { font-size: 13.5px; padding: 9px 14px; border-radius: 8px; }
+  .pill {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .03em;
+    padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-strong);
+    color: var(--ink-2); background: var(--panel);
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 64px 0 52px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+  .hero h1 { font-size: clamp(29px, 4.4vw, 43px); margin: 14px 0 16px; letter-spacing: -0.026em; }
+  .hero .lead { font-size: 17px; color: var(--ink-2); max-width: 40em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .hero-facts { display: grid; gap: 12px; margin-top: 30px; padding: 0; list-style: none; }
+  .hero-facts li {
+    display: grid; grid-template-columns: 18px 1fr; gap: 10px; margin: 0;
+    font-size: 14px; color: var(--ink-2);
+  }
+  .hero-facts .tick { color: var(--ok); font-weight: 800; }
+  .side-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .side-card h3 { font-size: 14px; margin-bottom: 10px; }
+  .side-card p { font-size: 13px; color: var(--muted); }
+  .side-card .k { font-size: 12px; color: var(--muted); }
+  .side-card .v { font-size: 14.5px; font-weight: 700; word-break: break-word; }
+  .side-rows { display: grid; gap: 12px; margin-top: 4px; }
+  .side-rows > div { display: grid; gap: 1px; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  /* ---------- deadlines ---------- */
+  .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 12px; margin-top: 28px; }
+  .date {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px;
+  }
+  .date .d { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+  .date .t { font-size: 13.5px; font-weight: 700; margin-top: 5px; }
+  .date .s { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ---------- services ---------- */
+  .svc {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); margin-top: 22px; overflow: hidden;
+  }
+  .svc-head {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 14px;
+    padding: 18px 22px; border-bottom: 1px solid var(--line); background: var(--panel-2);
+  }
+  .svc-no {
+    font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--muted);
+    border: 1px solid var(--line-strong); border-radius: 6px; padding: 2px 7px;
+  }
+  .svc-head h3 { font-size: 19px; }
+  .svc-tag { font-size: 12.5px; color: var(--muted); }
+  .svc-body { display: grid; grid-template-columns: minmax(0, 1fr) 286px; }
+  .svc-main { padding: 20px 22px 22px; }
+  .svc-main .one { font-size: 15.5px; color: var(--ink); font-weight: 600; }
+  .svc-main .one + p { margin-top: 10px; }
+  .svc-main p.mut { font-size: 13.5px; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; margin: 18px 0 0; }
+  .cols h4, .free h4, .svc-price h4 {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: .11em; color: var(--muted);
+    margin-bottom: 6px; font-weight: 800;
+  }
+  .cols ul { font-size: 13.5px; color: var(--ink-2); }
+  .free {
+    margin-top: 18px; padding: 14px 16px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+  .free p { font-size: 13.5px; color: var(--ink-2); }
+  .free .btn { margin-top: 12px; }
+  .limit { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+  .limit strong { color: var(--ink-2); }
+  .svc-price {
+    padding: 20px 20px 22px; border-left: 1px solid var(--line); background: var(--panel-2);
+  }
+  .price-list { display: grid; gap: 0; margin: 0; }
+  .price-list > div {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline;
+    padding: 8px 0; border-bottom: 1px dashed var(--line);
+  }
+  .price-list > div:last-child { border-bottom: 0; }
+  .price-list dt { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+  .price-list dd {
+    margin: 0; font-size: 14px; font-weight: 800; color: var(--ink);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .price-note { margin-top: 12px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 820px) {
+    .svc-body { grid-template-columns: 1fr; }
+    .svc-price { border-left: 0; border-top: 1px solid var(--line); }
+    .cols { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; margin-top: 28px; padding: 0; list-style: none; counter-reset: step; }
+  .steps li {
+    display: grid; grid-template-columns: 30px 1fr; gap: 12px; margin: 0;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .steps h4 { font-size: 14.5px; margin-bottom: 4px; }
+  .steps p { font-size: 13.5px; color: var(--muted); }
+  .steps .step-body { grid-column: 2; }
+  .free-note {
+    margin-top: 20px; padding: 16px 18px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--panel-2);
+    font-size: 13.5px; color: var(--ink-2);
+  }
+  .free-note b { color: var(--ink); }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ---------- table ---------- */
+  .table-wrap {
+    margin-top: 26px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--panel); overflow-x: auto; box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
+  caption { text-align: left; padding: 14px 16px 0; font-size: 12px; color: var(--muted); }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted);
+    background: var(--panel-2); border-bottom: 1px solid var(--line-strong); white-space: nowrap;
+  }
+  tbody th { font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td .num { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* ---------- about ---------- */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 26px; }
+  .about p { font-size: 14.5px; color: var(--ink-2); }
+  .about p + p { margin-top: 12px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 14px; } }
+
+  /* ---------- boundary ---------- */
+  .boundary {
+    border: 1px solid var(--warn-line); background: var(--warn-soft);
+    border-radius: var(--radius); padding: 22px;
+  }
+  .boundary .stmt {
+    font-size: 15px; font-weight: 700; color: var(--ink);
+    border-left: 3px solid var(--warn); padding-left: 14px; margin: 0 0 18px;
+  }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .rules h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--warn); margin-bottom: 6px; }
+  .rules ul { font-size: 13px; color: var(--ink-2); }
+
+  /* ---------- contact ---------- */
+  .contact-grid {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; margin-top: 26px;
+  }
+  .contact-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .contact-card h3 { font-size: 15px; margin-bottom: 12px; }
+  .kv { display: grid; gap: 10px; }
+  .kv > div { display: grid; gap: 1px; }
+  .kv .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 700; }
+  .kv .v { font-size: 14.5px; font-weight: 600; word-break: break-word; }
+  .pay-list { font-size: 13.5px; color: var(--ink-2); padding-left: 1.1em; }
+  .pay-list li { margin: 0.4em 0; }
+  .mail-cta { margin-top: 18px; }
+  @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- footer ---------- */
+  footer {
+    border-top: 1px solid var(--line); background: var(--bg-soft);
+    padding: 30px 0 44px; font-size: 12.5px; color: var(--muted);
+  }
+  footer .row { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+  footer .disclaimer { margin-top: 14px; max-width: 78ch; line-height: 1.6; }
+  footer a { color: var(--muted); }
+
+  @media print {
+    :root { --bg: #fff; --panel: #fff; --panel-2: #fff; --ink: #000; --ink-2: #1a1a1a; --muted: #444; --line: #bbb; --line-strong: #999; --accent: #0b5c8a; --accent-soft: #eef4f8; --warn-soft: #fdf4e5; --shadow: none; }
+    .site-head, .cta-row, .free .btn, .mail-cta, .theme, .skip { display: none !important; }
+    body { font-size: 11pt; }
+    section { padding: 18px 0; }
+    .svc, .date, .steps li, .table-wrap { break-inside: avoid; box-shadow: none; }
+    a { text-decoration: none; color: #0b5c8a; }
+  }
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">HL</span>
+      <span class="brand-txt">
+        <strong>HyeungUk Lee</strong>
+        <small>Regulatory documentation desk · Korea</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#services">Services</a>
+      <a href="#dates">Deadlines</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Prices</a>
+      <a href="#boundary">Boundaries</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Fixed-fee documentation · Korea to the EU</p>
+        <h1>EU compliance files, built from the records you already have.</h1>
+        <p class="lead">
+          Five filings now decide whether an order, a CE file or a TISAX assessment moves forward.
+          I prepare the documents, find what is missing, and hand back a file your own engineer can defend —
+          at a fixed price, in English, with the limits written on the quote.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Request the free one-page gap check</a>
+          <a class="btn ghost" href="#pricing">See fixed prices</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span class="tick" aria-hidden="true">✓</span><span>Free one-page gap sheet within two business days, from public information plus what you send.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>A fixed price agreed before any work starts. No hourly billing, no scope creep.</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>You review and sign. Verification, notified-body assessment and audit stay with you or your accredited body.</span></li>
+        </ul>
+      </div>
+      <aside class="side-card" aria-label="Contact summary">
+        <h3>At a glance</h3>
+        <div class="side-rows">
+          <div><span class="k">Services</span><span class="v">CBAM · PPWR · Machinery 2027 · TISAX ISA2027 · CRA Annex VII</span></div>
+          <div><span class="k">Price range</span><span class="v">USD 1,800 – 16,000 per file · retainer 500 – 1,800 / month</span></div>
+          <div><span class="k">Languages</span><span class="v">English · Korean</span></div>
+          <div><span class="k">Contact</span><span class="v"><a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span></div>
+          <div><span class="k">Invoicing</span><span class="v">USD invoice · PayPal</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= DEADLINES ================= -->
+  <section id="dates">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Dates already on your customer's calendar</p>
+        <h2>Seven dates that turn paperwork into a delivery risk</h2>
+        <p>None of these is a future maybe. Each one is fixed in EU law or in the assessment catalogue, and each one reaches a supplier through a purchase order, a contract clause or an importer's request.</p>
+      </div>
+      <div class="dates">
+        <div class="date"><div class="d">12 Aug 2026</div><div class="t">PPWR applies in full</div><div class="s">Technical file and EU declaration of conformity per packaging unit.</div></div>
+        <div class="date"><div class="d">11 Sep 2026</div><div class="t">CRA reporting duty live</div><div class="s">24-hour early warning, 72-hour notification. Already applies to products on the market.</div></div>
+        <div class="date"><div class="d">20 Oct 2026</div><div class="t">Machinery penalties apply</div><div class="s">Article 50 of Regulation (EU) 2023/1230 is already in force.</div></div>
+        <div class="date"><div class="d">1 Jan 2027</div><div class="t">TISAX ISA2027</div><div class="s">Assessments ordered from this date are run against VDA ISA2027, not ISA 6.0.3.</div></div>
+        <div class="date"><div class="d">20 Jan 2027</div><div class="t">Machinery Regulation applies</div><div class="s">Directive 2006/42/EC is repealed the same day. No transition period.</div></div>
+        <div class="date"><div class="d">30 Sep 2027</div><div class="t">CBAM declaration</div><div class="s">2026 imports are declared by this date. Actual values need accredited verification.</div></div>
+        <div class="date"><div class="d">11 Dec 2027</div><div class="t">CRA applies in full</div><div class="s">Annex VII technical file, EU declaration of conformity, CE marking.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Five services</p>
+        <h2>Each service prices the document, not the hours</h2>
+        <p>Every entry below shows the one-line definition, the fixed prices, and exactly what the free one-page gap sheet covers. If a service is not a fit, the free page will say so.</p>
+      </div>
+
+      <!-- 01 CBAM -->
+      <article class="svc" id="cbam">
+        <div class="svc-head">
+          <span class="svc-no">01</span>
+          <h3>CBAM supplier desk</h3>
+          <span class="svc-tag">Aluminium and steel · EU importers · 2026 reporting year</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-main">
+            <p class="one">Your plant's 2026 emissions, written into the EU's own English format — the Operator's Emissions Report and monitoring plan an accredited verifier can work from, so your buyer stops declaring you at default values.</p>
+            <p class="mut">Emissions per installation and per CN code, built from metering records, purchase invoices, production volumes and scrap — not from a company-wide total. The verified figure is what your buyer needs before 30 September 2027; the file that makes verification possible has to exist first.</p>
+            <div class="cols">
+              <div>
+                <h4>What you get</h4>
+                <ul>
+                  <li>Monitoring plan in English (methodology, boundaries, data sources)</li>
+                  <li>Embedded emissions calculation per product and CN code</li>
+                  <li>Operator's Emissions Report draft, EU format</li>
+                  <li>One-page summary sheet for your EU buyer</li>
+                  <li>Evidence index for the verifier</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What you send</h4>
+                <ul>
+                  <li>CN codes you ship to the EU</li>
+                  <li>Energy and fuel records (meter, invoices, utility bills)</li>
+                  <li>Production tonnage and scrap per line</li>
+                  <li>Precursor material purchases, if relevant</li>
+                  <li>Your EU buyer's data request, if they sent one</li>
+                </ul>
+              </div>
+            </div>
+            <div class="free">
+              <h4>Free one-page gap sheet</h4>
+              <p>For one installation: default-value mark-up against actual value for your CN codes, which three figures your plant records are missing, and the order to fix them. One page, one installation, based only on what is public plus what you are willing to send. No NDA required for this step.</p>
+              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20CBAM%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20CBAM%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AProducts%20shipped%20to%20the%20EU%20(CN%20code%20if%20known)%3A%0AEU%20buyer%20or%20importer%20(optional)%3A%0ARecords%20we%20hold%20(metering%20%2F%20purchase%20invoices%20%2F%20production)%3A%0A%0ABest%20regards%2C%0A">Request the free CBAM sheet</a>
+            </div>
+            <p class="limit"><strong>Boundary:</strong> I am not a verifier. Verified emissions figures can only be issued by a verifier accredited under an EU national accreditation body; you contract and pay that verifier directly. The report draft carries your signature.</p>
+          </div>
+          <aside class="svc-price" aria-label="CBAM prices">
+            <h4>Fixed prices</h4>
+            <dl class="price-list">
+              <div><dt>Installation pack, up to 3 CN codes</dt><dd>$1,800</dd></div>
+              <div><dt>Each additional CN code</dt><dd>+$150</dd></div>
+              <div><dt>Verification-readiness support</dt><dd>$900</dd></div>
+              <div><dt>Annual refresh (next reporting year)</dt><dd>$1,000 / yr</dd></div>
+              <div><dt>Retainer: buyer and verifier requests</dt><dd>$600 / mo</dd></div>
+            </dl>
+            <p class="price-note">Default values carry a mark-up of +10% (2026), +20% (2027) and +30% from 2028 on steel, aluminium, cement and hydrogen. Importers bringing in 50 tonnes or less per year are exempt, so the useful target is a buyer above that line.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 02 PPWR -->
+      <article class="svc" id="ppwr">
+        <div class="svc-head">
+          <span class="svc-no">02</span>
+          <h3>PPWR declaration desk</h3>
+          <span class="svc-tag">Packaging · brands and own-label manufacturers · in force since 12 August 2026</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-main">
+            <p class="one">Annex VII technical documentation and the Annex VIII EU declaration of conformity, written packaging unit by packaging unit — bottle, cap, label and carton together, as the regulation defines the unit.</p>
+            <p class="mut">Built from the packaging specifications, material lists, supplier declarations and test reports you already hold. Importers have to verify that the non-EU manufacturer's file exists and pass the request down the chain, so the request reaches you whether or not you are the legal manufacturer in name.</p>
+            <div class="cols">
+              <div>
+                <h4>What you get</h4>
+                <ul>
+                  <li>Packaging unit and component inventory</li>
+                  <li>Annex VII technical file, five document types</li>
+                  <li>Annex VIII declaration of conformity drafts</li>
+                  <li>Supplier data request template you can reuse</li>
+                  <li>Marking and identification check per unit</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What you send</h4>
+                <ul>
+                  <li>Packaging specification and material composition</li>
+                  <li>Supplier declarations and test reports</li>
+                  <li>Substance declarations for the 2026 requirements</li>
+                  <li>Product photos or artwork, front and back</li>
+                  <li>Which SKUs share one packaging unit</li>
+                </ul>
+              </div>
+            </div>
+            <div class="free">
+              <h4>Free one-page gap sheet</h4>
+              <p>For one packaging unit: the requirements that apply now, the evidence that is missing, and where a variant can share one file and where it cannot. One page, one unit, from the specification you send. Not a full gap analysis.</p>
+              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20PPWR%20packaging%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20PPWR%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AProduct%20and%20packaging%20unit%20(bottle%2C%20cap%2C%20label%2C%20carton)%3A%0AEU%20importer%20or%20distributor%20(optional)%3A%0AWhat%20we%20hold%20(specification%20%2F%20supplier%20declarations%20%2F%20test%20reports)%3A%0A%0ABest%20regards%2C%0A">Request the free PPWR sheet</a>
+            </div>
+            <p class="limit"><strong>Boundary:</strong> I draft the file and the declaration; the conformity assessment, the signature and the retention of the file stay with you as manufacturer. Testing, where it is needed, is arranged with a separate laboratory.</p>
+          </div>
+          <aside class="svc-price" aria-label="PPWR prices">
+            <h4>Fixed prices</h4>
+            <dl class="price-list">
+              <div><dt>Documentation pack, 5 packaging types / 20 components</dt><dd>$2,500</dd></div>
+              <div><dt>Each additional packaging type</dt><dd>+$250</dd></div>
+              <div><dt>Retainer: new products and packaging changes</dt><dd>$500 / mo</dd></div>
+            </dl>
+            <p class="price-note">The technical file is kept 5 years for single-use packaging and 10 years for reusable packaging, and must be produced within 10 days of a market surveillance request. Member states set penalties by 12 February 2027, and an incomplete file already allows a stop-sale order.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 03 MVO -->
+      <article class="svc" id="machinery">
+        <div class="svc-head">
+          <span class="svc-no">03</span>
+          <h3>Machinery 2027 technical file desk</h3>
+          <span class="svc-tag">Machinery and equipment · applies 20 January 2027 · no transition</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-main">
+            <p class="one">Your existing CE technical file re-cut to Annex IV Part A, including the two requirements that did not exist under the old Directive: protection against corruption of the control system, and digital instructions.</p>
+            <p class="mut">Directive 2006/42/EC is repealed on 20 January 2027 and anything first placed on the EU market after that date is judged against Regulation (EU) 2023/1230 — including stock that was manufactured earlier. The harmonised standards list was still empty in November 2026, so a file that only cites standards has nothing to stand on.</p>
+            <div class="cols">
+              <div>
+                <h4>What you get</h4>
+                <ul>
+                  <li>Annex IV Part A clause-by-clause comparison</li>
+                  <li>Gap list: missing, outdated and unsupported items</li>
+                  <li>Risk assessment restructured to EN ISO 12100 logic</li>
+                  <li>EHSR mapping and cybersecurity checklist (1.1.9, 1.2.1)</li>
+                  <li>Declaration of conformity draft and digital instructions check</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What you send</h4>
+                <ul>
+                  <li>Current technical file index or full file</li>
+                  <li>Drawings and control architecture, PLC/HMI overview</li>
+                  <li>Existing risk assessment and test records</li>
+                  <li>Instruction manual, current edition</li>
+                  <li>Which models are variants of one base machine</li>
+                </ul>
+              </div>
+            </div>
+            <div class="free">
+              <h4>Free one-page gap sheet</h4>
+              <p>For one model: your current file index against Annex IV Part A, the items missing, and the three that no longer satisfy the Regulation. One page, one model, from the index you send. It does not replace a risk assessment review.</p>
+              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20Machinery%202027%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20Machinery%202027%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AMachine%20type%20and%20model%3A%0AEU%20importer%20or%20distributor%20(optional)%3A%0ADo%20you%20have%20a%20current%20CE%20technical%20file%20index%3F%0A%0ABest%20regards%2C%0A">Request the free Machinery sheet</a>
+            </div>
+            <p class="limit"><strong>Boundary:</strong> I structure and gap-review the file. I do not certify, do not issue a CE mark, do not sign the risk assessment and do not act as a notified body. Where a notified body is required, you appoint it.</p>
+          </div>
+          <aside class="svc-price" aria-label="Machinery prices">
+            <h4>Fixed prices</h4>
+            <dl class="price-list">
+              <div><dt>Gap pack, one model</dt><dd>$2,800</dd></div>
+              <div><dt>Each additional model in the same family</dt><dd>+$700</dd></div>
+              <div><dt>Retainer: new models and software changes</dt><dd>$500 / mo</dd></div>
+            </dl>
+            <p class="price-note">Penalty provisions have applied since 20 October 2026. A request to postpone the cybersecurity requirements was filed by five industry associations in January 2026 and had not been adopted as of December 2026 — planning on a delay is not a plan.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 04 TISAX -->
+      <article class="svc" id="tisax">
+        <div class="svc-head">
+          <span class="svc-no">04</span>
+          <h3>TISAX ISA2027 evidence desk</h3>
+          <span class="svc-tag">Automotive suppliers, toolmakers and prototype shops · assessments ordered from 1 January 2027</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-main">
+            <p class="one">The evidence binder for an ISA2027 assessment — self-assessment answers, policies, and the evidence index that shows each control is actually operating — for AL2, or for AL3 with prototype protection.</p>
+            <p class="mut">TISAX is not a law. It is a clause your customer writes into the contract, and from 1 January 2027 the assessment behind that clause is run against VDA ISA2027. Prototype protection has been reorganised into two domains, protected parts and tools now need lifecycle traceability and documented disposal, recycling or return, and supplier verification evidence is expected in more depth. Files built on ISA 6.0.3 do not carry over unchanged.</p>
+            <div class="cols">
+              <div>
+                <h4>What you get</h4>
+                <ul>
+                  <li>Self-assessment answers across the ISA2027 scope</li>
+                  <li>Policy and procedure skeletons, 14 to 18 documents, in your name</li>
+                  <li>Evidence index with file naming rules</li>
+                  <li>40 expected interview questions and a rehearsal</li>
+                  <li>90-day plan, and the traceability and disposal forms for protected parts</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What you send</h4>
+                <ul>
+                  <li>Scope: which sites, AL2 or AL3, prototype protection yes or no</li>
+                  <li>Current self-assessment, if one exists</li>
+                  <li>Existing policies and IT/security arrangements</li>
+                  <li>Photos and records of physical controls (you take them)</li>
+                  <li>Supplier list and how they are checked</li>
+                </ul>
+              </div>
+            </div>
+            <div class="free">
+              <h4>Free one-page gap sheet</h4>
+              <p>For one scope: what changed from ISA 6.0.3 to ISA2027, the three evidence items most often missing, and the order to build them in before the assessment is booked. One page, one scope. The paid gap diagnostic ($2,000) goes deeper and is credited against the binder.</p>
+              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20TISAX%20ISA2027%20gap%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20TISAX%20ISA2027%20gap%20sheet.%0A%0ACompany%3A%0ACountry%3A%0ASites%20in%20scope%3A%0AProtection%20level%20(AL2%20%2F%20AL3)%3A%0APrototype%20protection%20required%3F%0ACustomer%20or%20OEM%20driving%20the%20requirement%3A%0A%0ABest%20regards%2C%0A">Request the free TISAX sheet</a>
+            </div>
+            <p class="limit"><strong>Boundary:</strong> Only an ENX-approved audit provider can conduct a TISAX assessment, and the label is issued through ENX. I am not an audit provider or an accredited assessor, I do not book your assessment, and no assessment result is guaranteed.</p>
+          </div>
+          <aside class="svc-price" aria-label="TISAX prices">
+            <h4>Fixed prices</h4>
+            <dl class="price-list">
+              <div><dt>AL2 evidence binder, one site</dt><dd>$7,500</dd></div>
+              <div><dt>AL3 with prototype protection</dt><dd>$12,500</dd></div>
+              <div><dt>Each additional site</dt><dd>$6,000</dd></div>
+              <div><dt>ISA 6 to ISA2027 delta upgrade</dt><dd>$4,500</dd></div>
+              <div><dt>Paid gap diagnostic, credited to the binder</dt><dd>$2,000</dd></div>
+              <div><dt>Retainer: evidence upkeep and supplier checks</dt><dd>$1,800 / mo</dd></div>
+            </dl>
+            <p class="price-note">March 2027 is the last date to open an initial assessment under ISA 6. Assessment fees and the ENX participant fee are separate and paid by you to those bodies. Typical consultancy quotes for the same scope run from €7,000 to €24,000; this desk writes the documents, and says so.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- 05 CRA -->
+      <article class="svc" id="cra">
+        <div class="svc-head">
+          <span class="svc-no">05</span>
+          <h3>CRA Annex VII traceability desk</h3>
+          <span class="svc-tag">Connected products · reporting since 11 September 2026 · full application 11 December 2027</span>
+        </div>
+        <div class="svc-body">
+          <div class="svc-main">
+            <p class="one">The Annex VII technical file, a traceability matrix that joins risk to requirement to test to declaration, and the 24-hour and 72-hour reporting runbook that makes the duty survivable with a small team.</p>
+            <p class="mut">The most common defect is not a missing document. It is a broken link: a risk with no requirement behind it, a requirement quietly excluded, a test whose result never reaches the declaration. That is the work here — assembling what your engineering team already produced into one file that holds together across product families.</p>
+            <div class="cols">
+              <div>
+                <h4>What you get</h4>
+                <ul>
+                  <li>Annex VII technical documentation (eight numbered sections)</li>
+                  <li>Traceability matrix, risk → requirement → test → declaration</li>
+                  <li>SBOM structure, and normalisation of what your build produces</li>
+                  <li>Vulnerability handling policy and reporting runbook</li>
+                  <li>Conformity statement draft, CE marking checklist, family definition</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What you send</h4>
+                <ul>
+                  <li>Product description, manual, architecture sketch</li>
+                  <li>Threat model or risk analysis, if one exists</li>
+                  <li>Test and review records</li>
+                  <li>SBOM export from your build, or a component list</li>
+                  <li>Support period you intend to declare</li>
+                </ul>
+              </div>
+            </div>
+            <div class="free">
+              <h4>Free one-page gap sheet</h4>
+              <p>For one product family: the six Annex VII areas, and the three links that break — a risk with no requirement, a requirement with no test, a test the declaration does not cover. One page, one family, public information and what you send. The paid classification and gap report ($2,500) is credited in full against the file.</p>
+              <a class="btn sm" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20CRA%20Annex%20VII%20traceability%20sheet&amp;body=Hello%20HyeungUk%2C%0A%0AI%20would%20like%20the%20free%20one-page%20CRA%20traceability%20sheet.%0A%0ACompany%3A%0ACountry%3A%0AProduct%20family%3A%0AManual%20or%20data%20sheet%20link%3A%0ADo%20you%20produce%20an%20SBOM%3F%0ASupport%20period%20you%20plan%20to%20declare%3A%0A%0ABest%20regards%2C%0A">Request the free CRA sheet</a>
+            </div>
+            <p class="limit"><strong>Boundary:</strong> The declaration of conformity must be drawn up and signed by the manufacturer. I do not test products, do not run penetration tests, am not an EU authorised representative and am not a notified body. Penalties reach 15 million euro or 2.5% of worldwide turnover, which is why the file matters — not because anyone can promise you immunity.</p>
+          </div>
+          <aside class="svc-price" aria-label="CRA prices">
+            <h4>Fixed prices</h4>
+            <dl class="price-list">
+              <div><dt>Annex VII file, one product family</dt><dd>$6,500</dd></div>
+              <div><dt>File plus traceability audit and SBOM assembly</dt><dd>$9,500</dd></div>
+              <div><dt>Three product families</dt><dd>$16,000</dd></div>
+              <div><dt>Reporting runbook, 24h / 72h, with one drill</dt><dd>$4,500</dd></div>
+              <div><dt>Paid classification and gap report, credited</dt><dd>$2,500</dd></div>
+              <div><dt>Retainer: release updates and reporting drill</dt><dd>$1,500 / mo</dd></div>
+            </dl>
+            <p class="price-note">In a 2026 survey of German industrial companies, 3% described themselves as fully prepared and 50% had no external reporting channel. Default-category products use self-assessment, which means no one outside your company reads the file before you sign it.</p>
+          </aside>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Four steps, and the first one costs nothing</h2>
+        <p>The sequence is deliberately front-loaded with what is cheap for you: a public-information check before any confidential material changes hands.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="step-body">
+            <h4>Send the public material</h4>
+            <p>Product page, manual, CN codes, current file index, scope. Nothing confidential at this stage — no drawings, no customer names, no plant data.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-body">
+            <h4>Receive the free one-page gap sheet</h4>
+            <p>Within two business days: what applies to you, what is missing, and the three items that matter most. One page, no obligation, no follow-up sequence.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-body">
+            <h4>Agree a fixed scope and a fixed price</h4>
+            <p>Written scope, mutual NDA, invoice in USD, 50% to start. You get a short list of the records only you can provide, with the format for each.</p>
+          </div>
+        </li>
+        <li>
+          <div class="step-body">
+            <h4>Review, correct, sign</h4>
+            <p>Draft in your name, two review rounds, then your engineer reads it, corrects the facts only you know, and signs. Anything needing a verifier, notified body or audit provider is contracted by you, directly.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="free-note">
+        <b>What the free page is:</b> one page, one scope, from public information and what you choose to send, delivered within two business days. <b>What it is not:</b> a full gap analysis, a document draft, an audit, or a sales sequence — if the answer is that you do not need this service, the page says that too.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Prices</p>
+        <h2>All five services on one line each</h2>
+        <p>Prices are in US dollars, fixed per file, and stated before work starts. Assessment, verification, testing and participant fees are never included — those go to the accredited body you choose.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Free entry point, paid file and retainer. All amounts in USD, excluding any assessment or verification fees.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Free one-page sheet</th>
+              <th scope="col">Paid entry</th>
+              <th scope="col">Full file</th>
+              <th scope="col">Retainer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">CBAM supplier desk</th>
+              <td>Default value against actual, per installation</td>
+              <td><span class="num">$900</span><small>verification readiness</small></td>
+              <td><span class="num">$1,800</span><small>up to 3 CN codes, +$150 per code, $1,000 per year refresh</small></td>
+              <td><span class="num">$600/mo</span></td>
+            </tr>
+            <tr>
+              <th scope="row">PPWR declaration desk</th>
+              <td>One packaging unit: requirements and missing evidence</td>
+              <td>—<small>starts at the pack</small></td>
+              <td><span class="num">$2,500</span><small>5 packaging types, 20 components, +$250 per type</small></td>
+              <td><span class="num">$500/mo</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Machinery 2027 technical file</th>
+              <td>File index against Annex IV Part A, per model</td>
+              <td>—<small>starts at the pack</small></td>
+              <td><span class="num">$2,800</span><small>one model, +$700 per further model</small></td>
+              <td><span class="num">$500/mo</span></td>
+            </tr>
+            <tr>
+              <th scope="row">TISAX ISA2027 evidence desk</th>
+              <td>ISA2027 delta and three missing evidence items, per scope</td>
+              <td><span class="num">$2,000</span><small>gap diagnostic, credited</small></td>
+              <td><span class="num">$7,500</span> AL2 · <span class="num">$12,500</span> AL3+PTS<small>+$6,000 per site · $4,500 delta upgrade</small></td>
+              <td><span class="num">$1,800/mo</span></td>
+            </tr>
+            <tr>
+              <th scope="row">CRA Annex VII traceability desk</th>
+              <td>Six areas and three broken links, per product family</td>
+              <td><span class="num">$2,500</span><small>classification and gap report, credited</small></td>
+              <td><span class="num">$6,500</span> family · <span class="num">$9,500</span> with SBOM<small>$16,000 for three families · $4,500 reporting runbook</small></td>
+              <td><span class="num">$1,500/mo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Who writes the file</p>
+        <h2>An operator's eye, not a consultancy's deck</h2>
+      </div>
+      <div class="about">
+        <div>
+          <p>I run an automotive interior mould and parts company in Korea. Drawings, risk assessments, BOMs, supplier declarations, test reports, plant metering — the records these files are built from are the records I work with every week, and the customers asking for them are the ones my own company answers to.</p>
+          <p>That is the whole qualification. There is no accredited consultant title for CBAM, PPWR or TISAX documentation, and I do not present one. What I offer is a document that is complete, internally consistent and readable by the person who has to sign it.</p>
+        </div>
+        <div>
+          <p>Work is in English, with Korean for the conversations and the source data. Files are delivered as editable documents plus PDF, with a source index so a later reviewer can follow every figure back to a record.</p>
+          <p>Confidential material is handled under a mutual NDA, on a minimum-data principle: the structure and the wording are mine, the values that are yours stay yours, and originals are deleted within 30 days of delivery on request.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOUNDARY ================= -->
+  <section id="boundary">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Boundaries</p>
+        <h2>What this service is, and what stays with you</h2>
+        <p>The same statement appears on every quote, invoice and delivery. It is not a formality: it is the line that keeps the work honest.</p>
+      </div>
+      <div class="boundary" role="note" aria-label="Legal notice">
+        <p class="stmt">Document preparation &amp; gap-check service only — not legal, tax, or regulatory advice, not a Notified Body / ENX audit service, and no certification/approval guarantee. Final technical sign-off and filing remain with the client or accredited body.</p>
+        <div class="rules">
+          <div>
+            <h4>What I do</h4>
+            <ul>
+              <li>Read the regulation and the catalogue, and map them to your records</li>
+              <li>Draft technical documentation, declarations and runbooks in your name</li>
+              <li>Find missing evidence and inconsistent claims</li>
+              <li>Prepare you for the questions an assessor or verifier will ask</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What stays with you</h4>
+            <ul>
+              <li>The conformity assessment and every signature</li>
+              <li>Filing, notification and market surveillance correspondence</li>
+              <li>Contracts with verifiers, notified bodies and laboratories</li>
+              <li>Accuracy of the data you supply</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I never do</h4>
+            <ul>
+              <li>Issue a certificate, label or CE mark</li>
+              <li>Act as verifier, notified body, audit provider or EU representative</li>
+              <li>Guarantee an assessment result, approval or the absence of penalties</li>
+              <li>Invent a figure to fill a gap in your data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Contact and payment</p>
+        <h2>Start with one page, and one question</h2>
+        <p>Tell me the service, the country and what you ship or build. The free sheet comes back within two business days — written by me, not by a template engine.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Write to the desk</h3>
+          <div class="kv">
+            <div><span class="k">Name</span><span class="v">HyeungUk Lee</span></div>
+            <div><span class="k">Email</span><span class="v"><a href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20gap%20check&amp;body=Hello%20HyeungUk%2C%0A%0AService%20I%20am%20asking%20about%3A%20CBAM%20%2F%20PPWR%20%2F%20Machinery%202027%20%2F%20TISAX%20ISA2027%20%2F%20CRA%20Annex%20VII%0ACompany%3A%0ACountry%3A%0AWhat%20we%20ship%20or%20build%3A%0AThe%20deadline%20that%20is%20pressing%20us%3A%0A%0ABest%20regards%2C%0A">ddaa2244@gmail.com</a></span></div>
+            <div><span class="k">Working hours</span><span class="v">Mon–Fri, Korea Standard Time (UTC+9) · reply within one business day</span></div>
+            <div><span class="k">Languages</span><span class="v">English · Korean</span></div>
+          </div>
+          <a class="btn mail-cta" href="mailto:ddaa2244@gmail.com?subject=Free%20one-page%20gap%20check&amp;body=Hello%20HyeungUk%2C%0A%0AService%20I%20am%20asking%20about%3A%20CBAM%20%2F%20PPWR%20%2F%20Machinery%202027%20%2F%20TISAX%20ISA2027%20%2F%20CRA%20Annex%20VII%0ACompany%3A%0ACountry%3A%0AWhat%20we%20ship%20or%20build%3A%0AThe%20deadline%20that%20is%20pressing%20us%3A%0A%0ABest%20regards%2C%0A">Email for the free one-page gap check</a>
+        </div>
+        <div class="contact-card">
+          <h3>Invoicing and payment</h3>
+          <ul class="pay-list">
+            <li>Invoice in US dollars, issued in the company name you give.</li>
+            <li>Payment by PayPal: <a href="https://www.paypal.com/paypalme/RomanticMrB" rel="noopener">paypal.com/paypalme/RomanticMrB</a></li>
+            <li>Bank transfer is possible; the account is stated on the invoice only.</li>
+            <li>Project work: 50% on start, 50% on delivery. Diagnostic and runbook work is paid up front.</li>
+            <li>Mutual NDA available before any material is exchanged.</li>
+            <li>Assessment, verification and enrolment fees are paid by you directly to the accredited body.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <strong>HyeungUk Lee</strong>
+      <span>Regulatory documentation desk · Korea</span>
+      <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a>
+      <a href="#top">Back to top</a>
+      <span>Page updated 16 December 2026</span>
+    </div>
+    <p class="disclaimer">Document preparation &amp; gap-check service only — not legal, tax, or regulatory advice, not a Notified Body / ENX audit service, and no certification/approval guarantee. Final technical sign-off and filing remain with the client or accredited body. Service names, regulation dates and catalogue references are quoted from the official texts listed in the underlying service notes; they are not a substitute for the regulation itself.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var body = document.body;
+  var btn = document.getElementById("themeBtn");
+  var head = document.getElementById("siteHead");
+
+  body.classList.remove("no-js");
+
+  function systemPrefersDark() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+
+  function activeTheme() {
+    var set = root.getAttribute("data-theme");
+    if (set === "light" || set === "dark") { return set; }
+    return systemPrefersDark() ? "dark" : "light";
+  }
+
+  function paintButton() {
+    if (!btn) { return; }
+    var isDark = activeTheme() === "dark";
+    btn.textContent = isDark ? "Light mode" : "Dark mode";
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  }
+
+  if (btn) {
+    paintButton();
+    btn.addEventListener("click", function () {
+      var next = activeTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("eu-compliance-theme", next); } catch (e) {}
+      paintButton();
+    });
+  }
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function () { if (!root.getAttribute("data-theme")) { paintButton(); } };
+    if (mq.addEventListener) { mq.addEventListener("change", onChange); }
+    else if (mq.addListener) { mq.addListener(onChange); }
+  }
+
+  if (head) {
+    var onScroll = function () {
+      if (window.scrollY > 4) { head.classList.add("is-scrolled"); }
+      else { head.classList.remove("is-scrolled"); }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>

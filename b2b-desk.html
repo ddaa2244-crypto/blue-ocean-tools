@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B Desk — GBP Rescue · PPAP Desk · WH-347 Desk | HyeungUk Lee</title>
+<meta name="description" content="Fixed-scope English documentation services for small businesses: Google Business Profile rescue ($99 + $300), PPAP 8D/Level 3 documentation ($450–$750), and US certified payroll WH-347 ($179–$229/month). Free first check.">
+<style>
+  :root{
+    --paper:#f5f3ee; --card:#ffffff; --ink:#171b21; --ink2:#46505e; --ink3:#6e7784;
+    --line:#e3e0d8; --line2:#cfcbc0;
+    --navy:#0f1c2e; --navy2:#1b314a; --gold:#c8923e; --accent:#8a2a2a; --accent2:#6f2020;
+    --good:#1c6b4a; --goodbg:#edf6f0; --warn:#8a5a00; --warnbg:#fbf4e4; --warnline:#ead9b0;
+    --gbp:#1f5c8b; --gbpbg:#eef5fb;
+    --ppap:#5a3a8c; --ppapbg:#f3effa;
+    --wh:#1c6b4a; --whbg:#edf6f0;
+    --radius:14px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:#1a4f7a}
+  a:hover{color:var(--accent)}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  .skip{position:absolute; left:-9999px; top:0; background:#fff; padding:10px 14px; z-index:50}
+  .skip:focus{left:10px; top:10px}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    background:
+      radial-gradient(900px 420px at 88% -30%, rgba(200,146,62,.26), transparent 62%),
+      linear-gradient(135deg,#0d1929 0%, #16283d 55%, #1d3550 100%);
+    color:#f5f1e9; padding:26px 0 38px;
+  }
+  .topline{display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:#b9c6d6}
+  .topline a{color:#e7d7b8; text-decoration:none; letter-spacing:.02em; text-transform:none; font-weight:600}
+  .topline a:hover{color:#fff; text-decoration:underline}
+  .kicker{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:800; margin:34px 0 12px}
+  h1{font-family:var(--serif); font-weight:700; font-size:42px; line-height:1.12; letter-spacing:-.015em; margin:0 0 16px; max-width:27ch}
+  h1 em{font-style:normal; color:#e9c98a}
+  .lede{font-size:18px; color:#c9d5e2; max-width:66ch; margin:0 0 24px}
+  .lede b{color:#fff}
+  .hero-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:26px 0 4px}
+  .stat{display:block; text-decoration:none; color:inherit; background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:14px 16px; transition:background .15s, border-color .15s}
+  .stat:hover{background:rgba(255,255,255,.11); border-color:rgba(233,201,138,.55); color:#fff}
+  .stat .no{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9fb0c4; font-weight:800}
+  .stat .nm{font-family:var(--serif); font-size:20px; margin:2px 0 4px; color:#fff}
+  .stat .pr{font-size:14.5px; font-weight:700; color:#e9c98a}
+  .stat .fr{font-size:12.5px; color:#aebdcd; margin-top:2px}
+
+  /* ---------- sticky rail ---------- */
+  nav.rail{position:sticky; top:0; z-index:30; background:rgba(245,243,238,.94);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .rail-inner{display:flex; align-items:center; gap:4px; overflow-x:auto; padding:0 20px; height:50px; scrollbar-width:none}
+  .rail-inner::-webkit-scrollbar{display:none}
+  .rail .brand{font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--ink); white-space:nowrap; margin-right:12px; text-decoration:none}
+  .rail a.lnk{font-size:13.5px; font-weight:700; color:var(--ink2); text-decoration:none; padding:8px 10px; border-radius:7px; white-space:nowrap}
+  .rail a.lnk:hover{background:#e9e5dc; color:var(--ink)}
+  .rail a.lnk.req{color:var(--accent)}
+
+  main{padding:26px 0 60px}
+  section{margin:22px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px 24px 22px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  h2{font-family:var(--serif); font-size:30px; line-height:1.16; letter-spacing:-.01em; margin:0 0 10px; font-weight:700}
+  h3{font-size:16.5px; margin:20px 0 8px; font-weight:800; letter-spacing:-.005em}
+  h3:first-child{margin-top:0}
+  p{margin:0 0 12px}
+  .desc{color:var(--ink2); font-size:15.5px}
+  .small{font-size:13px; color:var(--ink3); line-height:1.55}
+  .svc-kicker{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--accent); margin:0 0 6px}
+
+  /* ---------- glance table ---------- */
+  .tablewrap{overflow-x:auto; margin-top:6px}
+  table{width:100%; border-collapse:collapse; font-size:14.5px}
+  th,td{text-align:left; vertical-align:top; padding:11px 10px; border-bottom:1px solid var(--line)}
+  thead th{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink3); font-weight:800; border-bottom:1px solid var(--line2)}
+  tbody tr:last-child td{border-bottom:0}
+  td .sub{display:block; font-size:12.5px; color:var(--ink3)}
+  table.glance td:first-child{white-space:nowrap}
+  table.glance a{font-weight:800; text-decoration:none}
+  table.glance a:hover{text-decoration:underline}
+
+  /* ---------- how it works ---------- */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px}
+  .step{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:15px 16px}
+  .step .n{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%;
+    background:var(--navy); color:#fff; font-weight:800; font-size:13px; margin-bottom:8px}
+  .step b{display:block; font-size:15px; margin-bottom:3px}
+  .step p{font-size:13.5px; color:var(--ink2); margin:0}
+
+  /* ---------- service sections ---------- */
+  .svc{border-top:5px solid var(--svc,var(--accent))}
+  .svc.gbp{--svc:var(--gbp); --svcbg:var(--gbpbg)}
+  .svc.ppap{--svc:var(--ppap); --svcbg:var(--ppapbg)}
+  .svc.wh347{--svc:var(--wh); --svcbg:var(--whbg)}
+  .svc .svc-kicker{color:var(--svc)}
+  .svc-head{display:grid; grid-template-columns:1.3fr .7fr; gap:22px; align-items:start}
+  .svc-def{font-size:15.5px; color:var(--ink2); margin:0}
+  .pricebox{background:linear-gradient(150deg,#0f1c2e,#1c3550); color:#fff; border-radius:12px; padding:18px 18px 16px}
+  .pricebox .big{font-family:var(--serif); font-size:27px; line-height:1.15; color:#fff; letter-spacing:-.01em}
+  .pricebox .big span{font-family:var(--sans); font-size:12.5px; font-weight:700; color:#a9bcd0; letter-spacing:0}
+  .pricebox .big em{font-style:normal; color:#e9c98a}
+  .pricebox .sub{font-size:13px; color:#cbd6e3; margin:7px 0 0}
+  .pricebox .note{font-size:12px; color:#9fb1c5; margin:8px 0 0; border-top:1px solid rgba(255,255,255,.14); padding-top:8px}
+  .why{margin:16px 0 4px; padding:12px 15px; border-left:4px solid var(--svc); background:var(--svcbg); border-radius:0 10px 10px 0; font-size:14px; color:#2c3642}
+  .why b{color:var(--ink)}
+  .svc-cols{display:grid; grid-template-columns:1.28fr .72fr; gap:24px; margin-top:20px}
+  ul.ticks, ol.checks{margin:0 0 14px; padding:0; list-style:none}
+  ul.ticks li{position:relative; padding:6px 0 6px 24px; border-bottom:1px dashed var(--line); font-size:14.5px}
+  ul.ticks li:last-child{border-bottom:0}
+  ul.ticks li:before{content:"✓"; position:absolute; left:2px; top:6px; color:var(--svc,var(--good)); font-weight:800}
+  ol.checks{counter-reset:chk}
+  ol.checks li{position:relative; padding:7px 0 7px 30px; border-bottom:1px dashed var(--line); font-size:14.5px}
+  ol.checks li:last-child{border-bottom:0}
+  ol.checks li:before{counter-increment:chk; content:counter(chk); position:absolute; left:0; top:7px; width:21px; height:21px;
+    border-radius:50%; background:var(--svc); color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center}
+  .numlist{counter-reset:nl; list-style:none; margin:8px 0 12px; padding:0}
+  .numlist li{counter-increment:nl; position:relative; padding:5px 0 5px 28px; font-size:14px; border-bottom:1px dashed var(--line)}
+  .numlist li:last-child{border-bottom:0}
+  .numlist li:before{content:counter(nl); position:absolute; left:0; top:5px; width:20px; height:20px; border-radius:50%;
+    background:var(--navy); color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center}
+
+  .freebox{border:1.5px solid var(--svc,var(--good)); background:var(--svcbg,var(--goodbg)); border-radius:12px; padding:16px 18px; margin:18px 0 14px}
+  .freebox h3{margin-top:0; color:var(--ink)}
+  .freebox .tag{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    background:var(--svc); color:#fff; border-radius:999px; padding:3px 9px; margin-bottom:8px}
+  .freebox p:last-child{margin-bottom:0}
+  .freebox ol{margin:8px 0 10px; padding-left:20px; font-size:14.5px}
+  .freebox ol li{margin:0 0 5px}
+  .boundbox{border:1px solid var(--warnline); background:var(--warnbg); border-radius:12px; padding:15px 18px; margin:14px 0 0}
+  .boundbox h3{margin-top:0; color:#6d4700}
+  .boundbox ul{margin:0; padding-left:19px; font-size:13.5px; color:#4d3a12}
+  .boundbox li{margin:0 0 5px}
+  .boundbox li:last-child{margin-bottom:0}
+  .side-terms{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px}
+  .side-terms h3{margin-top:14px}
+  .side-terms h3:first-child{margin-top:0}
+  .side-terms dl{margin:0; font-size:13.5px}
+  .side-terms dt{font-weight:800; color:var(--ink); margin-top:8px}
+  .side-terms dd{margin:0; color:var(--ink2)}
+  .side-terms dl div{padding:7px 0; border-bottom:1px dashed var(--line)}
+  .side-terms dl div:last-child{border-bottom:0}
+  .cta-row{display:flex; flex-direction:column; gap:8px; margin-top:16px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:9px;
+    font-weight:800; font-size:15px; text-decoration:none; border:1.5px solid transparent; cursor:pointer; font-family:inherit; line-height:1.25}
+  .btn.primary{background:var(--accent); color:#fff}
+  .btn.primary:hover{background:var(--accent2); color:#fff}
+  .btn.ghost{background:#fff; color:var(--ink); border-color:var(--line2)}
+  .btn.ghost:hover{border-color:var(--ink3); color:var(--ink)}
+  .btn.full{width:100%}
+  .fine{font-size:12px; color:var(--ink3); line-height:1.6}
+  .ctagrid{display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; font-size:13.5px; margin:8px 0 12px}
+  .ctagrid div{border:1px solid var(--line); border-radius:9px; padding:10px 12px; background:#fff}
+  .ctagrid b{display:block; font-size:13.5px; margin-bottom:2px}
+  .ctagrid span{color:var(--ink2)}
+
+  /* 12-test list */
+  ol.grid12{list-style:none; counter-reset:g12; padding:0; margin:8px 0 14px;
+    display:grid; grid-template-columns:1fr 1fr; gap:0 20px}
+  ol.grid12 li{counter-increment:g12; position:relative; padding:6px 0 6px 28px; font-size:13.5px;
+    border-bottom:1px dashed var(--line); line-height:1.45}
+  ol.grid12 li:before{content:counter(g12); position:absolute; left:0; top:6px; width:20px; height:20px; border-radius:5px;
+    background:var(--wh); color:#fff; font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center}
+
+  /* ---------- request form ---------- */
+  .request{border-top:5px solid var(--accent)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px 16px}
+  .field label{display:block; font-size:12.5px; font-weight:800; color:var(--ink2); margin-bottom:5px}
+  input,select,textarea{width:100%; font-family:inherit; font-size:15px; color:var(--ink); background:#fff;
+    border:1px solid var(--line2); border-radius:9px; padding:10px 12px}
+  textarea{resize:vertical; min-height:190px; line-height:1.5}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(138,42,42,.28); border-color:var(--accent)}
+  .hint{font-size:12.5px; color:var(--ink3); margin:6px 0 0}
+  .form-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px}
+  .copied{font-size:13px; font-weight:700; color:var(--good)}
+  .nextbox{margin-top:14px; padding:11px 14px; border-radius:10px; background:#f1f4f8; border:1px solid #dbe3ec; font-size:13.5px; color:#2c3e50}
+  .nextbox b{color:#17202b}
+
+  /* ---------- payment ---------- */
+  .paygrid{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:8px}
+  .paybox{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .paybox h3{margin-top:0}
+  .paybox p:last-child{margin-bottom:0}
+  .payamount{font-family:var(--serif); font-size:20px; font-weight:700}
+  .paytable{margin-top:18px}
+  .paytable td:first-child{white-space:nowrap; font-weight:800}
+
+  /* ---------- legal ---------- */
+  .legal{background:#fbfaf7; border:1px solid var(--line2)}
+  .legalgrid{display:grid; grid-template-columns:1fr 1fr; gap:16px 24px; margin:12px 0 14px}
+  .legalgrid div{border-top:2px solid var(--line2); padding-top:10px}
+  .legalgrid h3{margin:0 0 5px; font-size:15px}
+  .legalgrid p{font-size:13.5px; color:var(--ink2); margin:0}
+
+  /* ---------- footer ---------- */
+  footer.footer{border-top:1px solid var(--line); padding:22px 0 40px; font-size:13px; color:var(--ink3)}
+  footer.footer p{margin:0 0 6px}
+  footer.footer a{color:var(--ink2)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .svc-head,.svc-cols,.paygrid,.legalgrid,.grid2{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr}
+    h1{font-size:34px}
+  }
+  @media (max-width:560px){
+    h1{font-size:29px}
+    h2{font-size:25px}
+    .card{padding:18px 16px}
+    ol.grid12{grid-template-columns:1fr}
+    .ctagrid{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff}
+    nav.rail,.skip,.form-actions,.request textarea{display:none!important}
+    header.hero{background:#0f1c2e!important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .card{box-shadow:none; break-inside:avoid}
+    .svc{break-before:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="topline">
+      <span>B2B Desk · HyeungUk Lee</span>
+      <span>Email <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+    </div>
+    <p class="kicker">Independent documentation services · English · Fixed scope, fixed price</p>
+    <h1>Paperwork that is stalling your business. <em>Fixed scope, fixed price.</em></h1>
+    <p class="lede">Three specialist desk services for small businesses: <b>Google Business Profile rescue</b>, <b>PPAP / 8D quality documentation</b>, and <b>US certified payroll (WH-347)</b>. I prepare and check the documents; you sign and submit. The first check is free.</p>
+    <div class="hero-stats">
+      <a class="stat" href="#gbp">
+        <div class="no">01 · GBP Rescue</div>
+        <div class="nm">Google Business Profile</div>
+        <div class="pr">$99 now + $300 when live</div>
+        <div class="fr">Free four-question diagnosis</div>
+      </a>
+      <a class="stat" href="#ppap">
+        <div class="no">02 · PPAP Desk</div>
+        <div class="nm">8D / PPAP Level 3</div>
+        <div class="pr">$450 (8D) · $750 (PPAP L3)</div>
+        <div class="fr">Free scope check + fixed quote</div>
+      </a>
+      <a class="stat" href="#wh347">
+        <div class="no">03 · WH-347 Desk</div>
+        <div class="nm">Certified payroll</div>
+        <div class="pr">$179–$229 / month</div>
+        <div class="fr">First week free</div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="On this page">
+  <div class="wrap rail-inner">
+    <a class="brand" href="#top">B2B Desk</a>
+    <a class="lnk" href="#glance">At a glance</a>
+    <a class="lnk" href="#gbp">01 GBP Rescue</a>
+    <a class="lnk" href="#ppap">02 PPAP Desk</a>
+    <a class="lnk" href="#wh347">03 WH-347 Desk</a>
+    <a class="lnk req" href="#request">Free first check</a>
+    <a class="lnk" href="#payment">Payment &amp; invoice</a>
+    <a class="lnk" href="#legal">Legal boundaries</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="card" id="glance" aria-labelledby="glance-title">
+      <p class="svc-kicker">At a glance</p>
+      <h2 id="glance-title">Three desks, one page</h2>
+      <div class="tablewrap">
+        <table class="glance">
+          <thead>
+            <tr><th>Desk</th><th>Who it is for</th><th>Fixed price (USD)</th><th>Free first check</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#gbp">01 · GBP Rescue</a></td>
+              <td>Service-area businesses suspended from Google Maps (no storefront, hidden address)</td>
+              <td><b>$99 + $300</b><span class="sub">$399 total; $99 to start</span></td>
+              <td>Four-question email diagnosis: which appeal path you are on and whether it is recoverable</td>
+            </tr>
+            <tr>
+              <td><a href="#ppap">02 · PPAP Desk</a></td>
+              <td>10–60-person manufacturers without a quality engineer, asked for an 8D or PPAP Level 3</td>
+              <td><b>$450 (8D)</b><span class="sub">$750 (PPAP Level 3 core); one part number minimum</span></td>
+              <td>Drawing revision + customer template → scope, rejection risks and a fixed quote the same day</td>
+            </tr>
+            <tr>
+              <td><a href="#wh347">03 · WH-347 Desk</a></td>
+              <td>Small US public-works subcontractors (1–25 workers) on Davis-Bacon jobs</td>
+              <td><b>$179–$229 / month</b><span class="sub">First week free; $89 one-time setup</span></td>
+              <td>One week's WH-347 prepared and checked against the wage determination, plus the 12-test sheet, free</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="steps" style="margin-top:18px">
+        <div class="step">
+          <span class="n">1</span>
+          <b>Send the short checklist</b>
+          <p>Pick a desk, fill in the free-check details on this page, and email them to ddaa2244@gmail.com. Nothing is stored on this page.</p>
+        </div>
+        <div class="step">
+          <span class="n">2</span>
+          <b>Get a written answer — free</b>
+          <p>I reply with the path you are on, which documents apply and whether it is worth doing. If it is not, I say so plainly.</p>
+        </div>
+        <div class="step">
+          <span class="n">3</span>
+          <b>Fixed quote, English invoice</b>
+          <p>If it is worth doing, you get a fixed scope and fee in USD by email, what is not included, and a PayPal link. You pay only after you accept.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 GBP RESCUE ================= -->
+    <section class="card svc gbp" id="gbp" aria-labelledby="gbp-title">
+      <div class="svc-head">
+        <div>
+          <p class="svc-kicker">01 · Google Business Profile · Service-area businesses</p>
+          <h2 id="gbp-title">GBP Rescue</h2>
+          <p class="svc-def">For a <b>service-area business</b> (no storefront, address hidden) whose Google Business Profile has disappeared from Google Maps. I pinpoint the likely suspension trigger, check your documents against the profile line by line, and draft the appeal. You file it from your own account.</p>
+        </div>
+        <div class="pricebox">
+          <div class="big"><em>$99</em> now <span>+</span><br><em>$300</em> when live again</div>
+          <div class="sub"><b style="color:#e9c98a">$399 total</b> · $99 delivered within 48 hours</div>
+          <p class="note">The $300 is due only after your profile is live on Google Maps again, confirmed by your screenshot. Recoverability is checked free before you pay anything.</p>
+        </div>
+      </div>
+
+      <div class="why">
+        <b>Why it matters:</b> Google allows <b>one appeal only</b>. The official decision is up to 5 business days, but contested cases often run 2–6 weeks. A profile that stays down loses calls and bookings every day — and creating a new profile while suspended is not the fix.
+      </div>
+
+      <div class="svc-cols">
+        <div>
+          <h3>What you get for $99 — within 48 hours</h3>
+          <ol class="checks">
+            <li><b>Cause table.</b> The exact wording of your suspension notice, matched to the Google guideline it points at — with the 2–3 candidate triggers that actually fit your profile and a question for each to tell them apart.</li>
+            <li><b>Evidence matching table.</b> Your licence, registration, utility bill and other documents checked against the profile for business name, address, phone, website domain and owner name. Every mismatch is flagged.</li>
+            <li><b>Appeal draft</b> in English (under 500 characters) <b>plus the additional-review letter</b> — written from the start, because an appeal can be submitted only once.</li>
+          </ol>
+
+          <h3>The $300 balance — when it applies</h3>
+          <p class="small">Invoiced only once your profile is live on Google Maps again (you confirm with a screenshot). It includes the post-reinstatement notes: leave the name and address untouched for 30 days, and keep your document set aligned with the profile so a re-review is not triggered.</p>
+
+          <div class="freebox">
+            <span class="tag">Free first check</span>
+            <h3>Four questions by email. A straight answer back.</h3>
+            <p>Send these four answers and I will tell you which appeal path you are on and whether the case is recoverable — free, one reply, no charge for an opinion.</p>
+            <ol>
+              <li>What does the appeals tool say right now: <b>Submitted</b>, <b>Not approved</b>, <b>Can't be appealed</b>, or <b>Eligible for appeal</b>?</li>
+              <li>Was the suspension notice about your <b>address</b>, your <b>business name</b>, your <b>category</b>, or <b>deceptive content</b>?</li>
+              <li>Is your address hidden (service-area business), and how many service areas are listed?</li>
+              <li>Do you have a business licence / registration / utility bill where the business name <b>and</b> address match exactly what is on the profile?</li>
+            </ol>
+            <p class="small"><b>What you get back:</b> which path applies — <i>Eligible for appeal</i> (one shot: fix the trigger first, then appeal once with matching documents) · <i>Not approved</i> (appeal spent: Google's additional review, with evidence you did not send the first time) · <i>Can't be appealed</i> (I tell you straight if it is dead). <b>What the free check does not include:</b> the written evidence pack, appeal draft or filing.</p>
+          </div>
+
+          <div class="boundbox">
+            <h3>Boundaries &amp; honest limits</h3>
+            <ul>
+              <li><b>Independent; not affiliated with Google</b> or endorsed by it. Google's appeal is free and you can file it yourself.</li>
+              <li><b>No outcome is guaranteed.</b> Google makes the decision. I do not promise recovery, a timeline, or that an appeal will be accepted.</li>
+              <li><b>What I will not do:</b> help a fake listing or keyword-stuffed business name stay unchanged, help with review manipulation, forge or alter documents, film video verification for you (I write the shooting script), hold your Google password (use a manager invite if needed), or create a new profile while suspended.</li>
+              <li><b>Video verification:</b> if Google asks for it, someone at your location has to film it on a phone and upload it directly. I provide the filming checklist.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="side-terms" aria-label="GBP Rescue pricing and terms">
+          <h3>Pricing &amp; terms</h3>
+          <dl>
+            <div><dt>$99 — Diagnosis &amp; evidence pack</dt><dd>Due to start; delivered within 48 hours.</dd></div>
+            <div><dt>$300 — Recovery balance</dt><dd>Due only after the profile is live on Maps again.</dd></div>
+            <div><dt>Optional add-ons</dt><dd>Additional review response after a denial: <b>+$150</b>. Monthly suspension-prevention check: <b>$79/month</b>.</dd></div>
+            <div><dt>If not recoverable</dt><dd>You are told in the free first check, before paying anything.</dd></div>
+            <div><dt>Who submits</dt><dd>You, from your own Google account.</dd></div>
+          </dl>
+          <div class="cta-row">
+            <a class="btn primary full svc-jump" href="#request" data-svc="gbp">Request the free first check</a>
+            <a class="btn ghost full" href="#payment">Payment &amp; English invoice</a>
+          </div>
+          <p class="small" style="margin-top:10px">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20first%20check%20%E2%80%94%20GBP%20Rescue">ddaa2244@gmail.com</a> with subject “Free first check — GBP Rescue”.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 02 PPAP DESK ================= -->
+    <section class="card svc ppap" id="ppap" aria-labelledby="ppap-title">
+      <div class="svc-head">
+        <div>
+          <p class="svc-kicker">02 · Quality documentation · Manufacturing</p>
+          <h2 id="ppap-title">PPAP Desk</h2>
+          <p class="svc-def">For 10–60-person manufacturers who have been asked for an <b>8D corrective action report</b> or a <b>PPAP Level 3</b> pack and have no quality engineer to write it. I write the documents from your drawing, process and data; you keep measurement, testing and signature. <b>One part number is enough — no minimum volume.</b></p>
+        </div>
+        <div class="pricebox">
+          <div class="big"><em>$450</em> <span>8D report</span><br><em>$750</em> <span>PPAP Level 3 core</span></div>
+          <div class="sub">8D in 3 business days · PPAP L3 in about 7 business days.</div>
+          <p class="note">Fixed quote valid 14 days. 50% to start, 50% on delivery. Two revisions included. NDA on request; drawings and data deleted 90 days after delivery.</p>
+        </div>
+      </div>
+
+      <div class="why">
+        <b>Why it matters:</b> Consultancies have turned down a 22-part PPAP job as “too small a project”. Published consultant rates start around $1,125 for an 8D and $2,000+ for a PPAP package. A rejected pack costs more than the paperwork — repeated rejections put the supplier relationship at risk.
+      </div>
+
+      <div class="svc-cols">
+        <div>
+          <h3>What you get</h3>
+          <ol class="checks">
+            <li><b>8D report — $450, 3 business days.</b> D1 team · D2 problem description (facts only) · D3 containment · D4 root cause with occurrence and escape separated, plus verification of the root cause · D5 permanent corrective action with owner and due date · D6 implementation and effectiveness · D7 prevent recurrence (PFMEA / Control Plan update, horizontal deployment) · D8 closure. Written in your customer's template and format.</li>
+            <li><b>PPAP Level 3 documentation core — $750, about 7 business days.</b> Process flow chart · PFMEA (AIAG-VDA style) · Control Plan linked row by row to the PFMEA · customer-specific requirements (CSR) matrix · PSW draft · MSA plan and forms · Cpk calculation and interpretation · checking aids list and calibration status · sample / master sample log · AAR where it applies · design record and ECN check.</li>
+          </ol>
+
+          <div class="ctagrid">
+            <div><b>I prepare</b><span>8D D1–D8 · process flow · PFMEA · Control Plan · CSR matrix · PSW draft · MSA plan · Cpk calculation · open-items list</span></div>
+            <div><b>You provide / keep</b><span>Measurement (dimensional / CMM) · material and performance testing · Gage R&amp;R execution · final PSW signature · customer portal submission · drawing, process route, gauge list, customer template, complaint text and photos</span></div>
+          </div>
+
+          <h3>Also available</h3>
+          <ul class="ticks">
+            <li><b>FAI / AS9102 tidy-up</b> — $350, 3–5 days</li>
+            <li><b>PFMEA + Control Plan only</b> — $400, 4 days</li>
+            <li><b>Monthly support</b> — $300/month, up to 2 jobs a month, 48-hour response</li>
+          </ul>
+
+          <div class="freebox">
+            <span class="tag">Free first check</span>
+            <h3>Send the drawing revision and the customer template.</h3>
+            <p>Or the SCAR / NCR text if the job is an 8D. I reply with:</p>
+            <ol>
+              <li>which documents apply to this part — and which items are genuinely “not applicable” (for example, a design record not held by the supplier);</li>
+              <li>the two places packs usually get rejected: a Control Plan not tied row by row to the PFMEA, and a missing CSR matrix;</li>
+              <li>a <b>fixed price</b> for the scope — same day, no charge, no obligation.</li>
+            </ol>
+            <p class="small">The free check does not include writing the documents. If nothing is open right now, send it and keep the quote for the next RFQ or SCAR.</p>
+          </div>
+
+          <div class="boundbox">
+            <h3>Boundaries &amp; honest limits</h3>
+            <ul>
+              <li><b>Documentation only.</b> Not included, on purpose: measurement, CMM programming, material or performance testing, Gage R&amp;R execution, PSW signature and customer portal submission.</li>
+              <li><b>PSW signature stays with your company.</b> I prepare the PSW draft only. The final PSW is reviewed and signed by your company's authorized signatory — never by me.</li>
+              <li><b>No invented data.</b> No made-up measurements, test results or root causes. Anything that cannot be supported goes into a written “open items” list instead.</li>
+              <li><b>No guarantee of customer approval.</b> Your customer makes that decision. If they return comments, two revisions are included in the quote.</li>
+              <li><b>Independent;</b> not affiliated with or endorsed by any automotive OEM or tier-1 customer, and not a certification or audit body.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="side-terms" aria-label="PPAP Desk pricing and terms">
+          <h3>Price list (USD)</h3>
+          <dl>
+            <div><dt>8D (D1–D8, customer format)</dt><dd>$450 · 3 business days</dd></div>
+            <div><dt>PPAP Level 3 documentation core</dt><dd>$750 · about 7 business days</dd></div>
+            <div><dt>FAI / AS9102 tidy-up</dt><dd>$350 · 3–5 days</dd></div>
+            <div><dt>PFMEA + Control Plan only</dt><dd>$400 · 4 days</dd></div>
+            <div><dt>Monthly support</dt><dd>$300/month · up to 2 jobs, 48h response</dd></div>
+            <div><dt>Quote &amp; payment</dt><dd>Fixed quote valid 14 days · 50% to start, 50% on delivery</dd></div>
+            <div><dt>Revisions &amp; confidentiality</dt><dd>Two revisions included · NDA on request · drawings and data deleted 90 days after delivery</dd></div>
+          </dl>
+          <div class="cta-row">
+            <a class="btn primary full svc-jump" href="#request" data-svc="ppap">Request the free scope check</a>
+            <a class="btn ghost full" href="#payment">Payment &amp; English invoice</a>
+          </div>
+          <p class="small" style="margin-top:10px">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20first%20check%20%E2%80%94%20PPAP%20Desk">ddaa2244@gmail.com</a> with subject “Free first check — PPAP Desk”.</p>
+          <p class="small">Inputs to start: drawing (latest rev), process route as it runs, gauge list with calibration status, customer template or CSR, the NCR/SCAR text with photos, and any measurement data you already have.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= 03 WH-347 DESK ================= -->
+    <section class="card svc wh347" id="wh347" aria-labelledby="wh347-title">
+      <div class="svc-head">
+        <div>
+          <p class="svc-kicker">03 · Certified payroll · US public works</p>
+          <h2 id="wh347-title">WH-347 Desk</h2>
+          <p class="svc-def">Weekly <b>WH-347 certified payroll</b> prepared and checked for small US public-works subcontractors (1–25 workers) on Davis-Bacon jobs — federal or state-funded. I fill the form against your wage determination, run the 12-test check, and build the LCPtracker or prime-portal upload file. <b>I prepare and check. You sign.</b></p>
+        </div>
+        <div class="pricebox">
+          <div class="big"><em>$179</em> / month <span>1–10 workers</span><br><em>$229</em> / month <span>11–25 workers</span></div>
+          <div class="sub">One project · first week free · $89 one-time setup.</div>
+          <p class="note">No contract, cancel any time. No-work weeks included. Upload file for LCPtracker or your prime's portal.</p>
+        </div>
+      </div>
+
+      <div class="why">
+        <b>Why it matters:</b> WH-347 is due within <b>7 days of payday</b> (29 CFR 5.5(a)(3)(ii)). Late reports can suspend a progress payment — on Caltrans jobs that is 10% of the monthly payment, minimum $1,000, maximum $10,000. Every week since the start needs a report, including weeks with no work on the job.
+      </div>
+
+      <div class="svc-cols">
+        <div>
+          <h3>What the monthly fee covers</h3>
+          <ul class="ticks">
+            <li><b>Weekly WH-347</b> filled and checked against the wage determination for your contract — classification, base rate, fringe, overtime, deductions and header details.</li>
+            <li><b>12-point check sheet</b> showing what I verified and anything that needs your decision before you sign.</li>
+            <li><b>Upload file</b> for LCPtracker or your prime's portal, and corrections if the portal rejects it.</li>
+            <li><b>No-work weeks included</b>, and no contract — cancel any time.</li>
+            <li><b>Setup ($89 one time):</b> read the contract and wage determination → build the classification / rate / fringe table; map your payroll export to WH-347 columns; confirm the portal and account; check for backlog weeks; explain the signature and 3-year storage steps.</li>
+          </ul>
+
+          <h3>The 12-test check sheet</h3>
+          <ol class="grid12">
+            <li><b>Header</b> — project, contract, week ending and report number continue from the previous week.</li>
+            <li><b>Classification</b> — matches the wage determination word for word (“Laborer” vs “Laborer Group 2” is a different rate).</li>
+            <li><b>Base rate</b> — at least the determination's rate, checked worker by worker.</li>
+            <li><b>Fringe</b> — cash fringe + plan contributions at least the determination's fringe. Fringe is not multiplied for overtime.</li>
+            <li><b>Overtime</b> — 1.5× the base rate only, for hours over 40 in the week.</li>
+            <li><b>Hours</b> — daily totals = weekly total = payroll register.</li>
+            <li><b>Deductions</b> — lawful deductions only; no deductions that erase wages or charge for tools.</li>
+            <li><b>Apprentices</b> — registered, and within the permitted ratio.</li>
+            <li><b>Arithmetic</b> — total = (base × hours) + (overtime hours × 0.5 × base) + fringe.</li>
+            <li><b>Statement of Compliance</b> — the four items are ready for your signature (you sign).</li>
+            <li><b>Missing weeks</b> — none since the start of work, including no-work weeks.</li>
+            <li><b>Form revision</b> — current DOL revision (WH-347 was revised in January 2025) and the portal's required format.</li>
+          </ol>
+
+          <div class="freebox">
+            <span class="tag">Free first check · First week free</span>
+            <h3>Send last week's payroll register. Get one week's WH-347 free.</h3>
+            <p>Send last week's payroll register (CSV, PDF or a photo) and I will prepare one WH-347 with the 12-test check sheet before you pay anything. You get back:</p>
+            <ol>
+              <li>the filled WH-347 draft;</li>
+              <li>a list of findings that need your decision before you sign — for example a fringe shortfall or a classification mismatch, with the dollar effect;</li>
+              <li>the upload file for LCPtracker or your prime's portal.</li>
+            </ol>
+            <p class="small">If it is not useful, you have lost ten minutes. The free week is one filing for one project; it does not include backlog weeks. Then it is $179/month (1–10 workers) or $229/month (11–25), plus the one-time $89 setup.</p>
+          </div>
+
+          <div class="boundbox">
+            <h3>Boundaries &amp; honest limits</h3>
+            <ul>
+              <li><b>I prepare and check. You sign.</b> The Statement of Compliance is signed by your company's owner or authorized officer under penalty of perjury — never by me, and never on your behalf.</li>
+              <li><b>Not a CPA or attorney; not tax or legal advice.</b> I do not run payroll, give tax advice, or lower classifications to reduce wages.</li>
+              <li><b>You upload from your own account.</b> I build the upload file and fix rejections; I never log in to your portal or payroll account.</li>
+              <li><b>SSN and records:</b> last four digits only (what the form allows); encrypted transfer only; working copies deleted within 30 days of signature. The original 3-year recordkeeping duty stays with your company.</li>
+              <li><b>Standard scope:</b> federal Davis-Bacon plus one state. Other state or local forms are quoted after review.</li>
+              <li><b>No guarantee against penalties.</b> Agencies issue those. What I do is get the report filled correctly and filed on time.</li>
+              <li><b>Independent;</b> not affiliated with any government agency, prime contractor or portal provider.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="side-terms" aria-label="WH-347 Desk pricing and terms">
+          <h3>Price list (USD)</h3>
+          <dl>
+            <div><dt>1 project, 1–10 workers</dt><dd><b>$179 / month</b></dd></div>
+            <div><dt>1 project, 11–25 workers</dt><dd><b>$229 / month</b></dd></div>
+            <div><dt>26–50 workers</dt><dd>$399 / month</dd></div>
+            <div><dt>Additional project</dt><dd>+$89 / month</dd></div>
+            <div><dt>Setup (one time, mapping)</dt><dd>$89</dd></div>
+            <div><dt>Backlog week (past missed weeks)</dt><dd>$45 / week</dd></div>
+            <div><dt>No-work month</dt><dd>$19</dd></div>
+            <div><dt>First week</dt><dd><b>Free</b> · no contract, cancel any time</dd></div>
+          </dl>
+          <div class="cta-row">
+            <a class="btn primary full svc-jump" href="#request" data-svc="wh347">Request the free first week</a>
+            <a class="btn ghost full" href="#payment">Payment &amp; English invoice</a>
+          </div>
+          <p class="small" style="margin-top:10px">Or email <a href="mailto:ddaa2244@gmail.com?subject=Free%20first%20week%20%E2%80%94%20WH-347%20Desk">ddaa2244@gmail.com</a> with subject “Free first week — WH-347 Desk”.</p>
+          <p class="small">Weekly rhythm: payroll register to me by Tuesday, signature back by Thursday — that keeps you inside the 7-day window with a day to spare.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= FREE CHECK REQUEST ================= -->
+    <section class="card request" id="request" aria-labelledby="request-title">
+      <p class="svc-kicker">Free first check</p>
+      <h2 id="request-title">Request the free first check</h2>
+      <p class="desc">Fill in what you have and the button below opens a pre-filled email to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a>. This page sends and stores nothing — you send the email from your own account.</p>
+
+      <div class="grid2" style="margin-top:14px">
+        <div class="field">
+          <label for="svc">Service</label>
+          <select id="svc">
+            <option value="gbp" selected>01 · GBP Rescue — free four-question check</option>
+            <option value="ppap">02 · PPAP Desk — free scope check + fixed quote</option>
+            <option value="wh347">03 · WH-347 Desk — free first week</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rname">Your name</label>
+          <input id="rname" type="text" autocomplete="name" placeholder="Jane Smith">
+        </div>
+        <div class="field">
+          <label for="rcompany">Company</label>
+          <input id="rcompany" type="text" autocomplete="organization" placeholder="Smith Painting LLC">
+        </div>
+        <div class="field">
+          <label for="rref" id="refLabel">Business name + Google Maps profile link</label>
+          <input id="rref" type="text" placeholder="e.g. Smith Painting LLC — link to the profile">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:12px">
+        <label for="rnotes">Your answers / details</label>
+        <textarea id="rnotes" spellcheck="true"></textarea>
+        <p class="hint" id="svcHelp"></p>
+      </div>
+
+      <div class="form-actions">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=Free%20first%20check%20%E2%80%94%20GBP%20Rescue">Open email request</a>
+        <button class="btn ghost" type="button" id="copyBtn">Copy request text</button>
+        <button class="btn ghost" type="button" id="printBtn">Print / save as PDF</button>
+        <span class="copied" id="copyMsg" aria-live="polite"></span>
+      </div>
+
+      <div class="nextbox" id="svcNext"></div>
+
+      <p class="small" style="margin-top:12px">Prefer to write directly? Email <a href="mailto:ddaa2244@gmail.com?subject=Free%20first%20check">ddaa2244@gmail.com</a> with the subject “Free first check — [service]”. Email only; there is no phone line.</p>
+    </section>
+
+    <!-- ================= PAYMENT ================= -->
+    <section class="card" id="payment" aria-labelledby="payment-title">
+      <p class="svc-kicker">Contact &amp; payment</p>
+      <h2 id="payment-title">One contact. English invoice. PayPal in USD.</h2>
+      <div class="paygrid">
+        <div class="paybox">
+          <h3>Contact</h3>
+          <p><b style="font-size:18px">HyeungUk Lee</b><br>
+          Email: <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a><br>
+          <span class="small">Email only — there is no phone line.</span></p>
+          <h3 style="margin-top:16px">Pay</h3>
+          <p>PayPal: <a href="https://www.paypal.com/paypalme/RomanticMrB" target="_blank" rel="noopener">paypal.com/paypalme/RomanticMrB</a></p>
+          <p class="small">USD only. Put the invoice number (or your part / project name) in the PayPal note so the payment is matched.</p>
+        </div>
+        <div class="paybox">
+          <h3>English invoice</h3>
+          <p>Before any work starts you get a plain-English invoice (PDF) by email. It states:</p>
+          <ul class="ticks">
+            <li>invoice number, date and your company's billing name;</li>
+            <li>the scope of work and the fixed fee in USD;</li>
+            <li>payment terms and what is not included;</li>
+            <li>the PayPal link and the note to use.</li>
+          </ul>
+          <p class="small">Send your billing name and any purchase-order number with the request and it goes on the invoice. A receipt is issued after payment.</p>
+        </div>
+      </div>
+
+      <div class="tablewrap paytable">
+        <table>
+          <thead><tr><th>Desk</th><th>Payment terms</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>GBP Rescue</td>
+              <td><b>$99</b> on invoice to start. <b>$300</b> invoiced only after your profile is live on Google Maps again (confirmed by your screenshot). If the case is not recoverable, you are told before paying anything.</td>
+            </tr>
+            <tr>
+              <td>PPAP Desk</td>
+              <td><b>50% to start, 50% on delivery</b> of the fixed quote. Quote valid 14 days; two revisions included.</td>
+            </tr>
+            <tr>
+              <td>WH-347 Desk</td>
+              <td><b>First week free.</b> Then $179/month (1–10 workers) or $229/month (11–25 workers) plus the one-time $89 setup, billed monthly in advance. No contract — cancel any time.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= LEGAL ================= -->
+    <section class="card legal" id="legal" aria-labelledby="legal-title">
+      <p class="svc-kicker">Legal &amp; service boundaries</p>
+      <h2 id="legal-title">Read this before you pay</h2>
+      <div class="legalgrid">
+        <div>
+          <h3>Independence — no affiliation</h3>
+          <p>I am an independent service provider. I am not affiliated with, sponsored by, or endorsed by Google, any automotive OEM or tier-1 customer, any government contracting agency, or any payroll or portal provider (including LCPtracker). All names and marks belong to their owners.</p>
+        </div>
+        <div>
+          <h3>No outcome is guaranteed</h3>
+          <p>Google decides on reinstatement; your customer decides on PPAP approval; the contracting agency or prime decides on payroll compliance. Nothing on this page promises recovery, approval, acceptance, savings, or that penalties will not arise, and no timeframe is guaranteed.</p>
+        </div>
+        <div>
+          <h3>Who signs and who submits</h3>
+          <p>You submit from your own accounts. I never ask for your Google, customer-portal or payroll passwords. The <b>final PSW signature belongs to your company's authorized signatory</b> — I supply a draft only. The WH-347 Statement of Compliance is signed by your owner or authorized officer, not by me.</p>
+        </div>
+        <div>
+          <h3>Not professional advice</h3>
+          <p>I am not a CPA, attorney, tax adviser, certified quality engineer or auditor, and I am not a certification body. Nothing on this page or in my deliverables is tax, legal or regulatory advice. I do not perform measurement, testing, Gage R&amp;R execution, or payroll processing.</p>
+        </div>
+        <div>
+          <h3>What I will not do</h3>
+          <p>No forged or altered documents; no invented measurements, test results or root causes; no fake reviews; no helping a fake listing or keyword-stuffed business name stay unchanged; no filing from a client's account; no signing on a client's behalf.</p>
+        </div>
+        <div>
+          <h3>Confidentiality &amp; data</h3>
+          <p>NDA on request. PPAP drawings and data are deleted 90 days after delivery unless you ask otherwise. WH-347 working copies are deleted within 30 days of signature. SSN: last four digits only. This page has no cookies, no tracking and no network calls.</p>
+        </div>
+      </div>
+      <p class="fine">This page is a service description, not a contract or an offer capable of acceptance. Prices are in USD and are confirmed per job in a written quote or invoice; the invoice governs. References to rules and forms (for example 29 CFR 5.5(a)(3)(ii); the DOL WH-347 revised January 2025; Google Business Profile appeal guidelines) are general and can change — your own notice, contract and the issuing agency's current instructions are the authority. Duties, deadlines and penalties are set by the applicable agency or customer, not by me.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>B2B Desk</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> · <a href="https://www.paypal.com/paypalme/RomanticMrB" rel="noopener">PayPal</a></p>
+    <p>Single HTML page — works offline. No cookies, no tracking, no network calls.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SERVICES = {
+    gbp: {
+      short: "GBP Rescue",
+      requestKind: "Free first check",
+      subject: "Free first check — GBP Rescue (Google Business Profile)",
+      refLabel: "Business name + Google Maps profile link",
+      refPlaceholder: "e.g. Smith Painting LLC — link to the profile",
+      help: [
+        "The status line the appeals tool shows today: Submitted / Not approved / Can't be appealed / Eligible for appeal",
+        "What the suspension notice was about (address, business name, category, deceptive content)",
+        "Whether the address is hidden (service-area business) and how many service areas are listed",
+        "Whether you have a licence/registration or utility bill where the business name AND address match the profile exactly"
+      ],
+      template: "1) Appeals-tool status right now (Submitted / Not approved / Can't be appealed / Eligible for appeal):\n\n2) What the suspension notice was about (address / business name / category / deceptive content):\n\n3) Is the address hidden (service-area business)? How many service areas are listed?\n\n4) Do you have a licence/registration or utility bill where the business name AND address match the profile exactly?\n",
+      next: "Next: I reply by email with the appeal path you are on and whether the case is recoverable — free. If you then want the evidence pack and appeal draft, a $99 English invoice follows."
+    },
+    ppap: {
+      short: "PPAP Desk",
+      requestKind: "Free scope check",
+      subject: "Free first check — PPAP Desk (8D / PPAP Level 3)",
+      refLabel: "Part number + drawing revision",
+      refPlaceholder: "e.g. P/N 4567, rev C — SCAR-1234",
+      help: [
+        "Open document: 8D report, PPAP Level 3 documentation core, FAI, or PFMEA + Control Plan",
+        "Part number and drawing revision the customer is quoting against",
+        "Customer template or CSR (name/version), or the SCAR/NCR reference",
+        "What you already have: process route, gauge list, measurement data, complaint text and photos"
+      ],
+      template: "Open document (8D / PPAP Level 3 / FAI / PFMEA + Control Plan):\n\nPart number and drawing revision:\n\nCustomer template or CSR (name/version), or SCAR/NCR reference:\n\nProcess route and gauge list available? (yes/no)\n\nAny measurement data already on hand?\n\nWhat the customer is asking for, in one line:\n",
+      next: "Next: I reply with which documents apply, the gaps that usually cause a rejection, and a fixed price for the scope — same day, free, no obligation."
+    },
+    wh347: {
+      short: "WH-347 Desk",
+      requestKind: "Free first week",
+      subject: "Free first week — WH-347 Desk (certified payroll)",
+      refLabel: "Project name + contract number",
+      refPlaceholder: "e.g. Main St Bridge Rehab — Contract 24-118",
+      help: [
+        "Project name, contract number and whether it is federal or state-funded",
+        "State of the project and how many workers are covered",
+        "Where the report is filed: LCPtracker, the prime's portal, or a state portal",
+        "Last week's payroll register (CSV / PDF / photo) — usually enough for the free first week"
+      ],
+      template: "Project name and contract number:\n\nState of the project (federal / which state):\n\nNumber of workers covered:\n\nWhere the report is filed (LCPtracker / prime's portal / state portal):\n\nLast week's payroll register available as (CSV / PDF / photo):\n\nStatus of last week's WH-347 if already filed:\n",
+      next: "Next: I reply with exactly what to send for your free first week — usually last week's payroll register is enough. You get one WH-347 draft plus the 12-test check sheet before paying anything."
+    }
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  var sel = $("svc"), nameEl = $("rname"), companyEl = $("rcompany"), refEl = $("rref"),
+      notesEl = $("rnotes"), refLabel = $("refLabel"), helpEl = $("svcHelp"),
+      nextEl = $("svcNext"), mailBtn = $("mailBtn"), copyBtn = $("copyBtn"),
+      copyMsg = $("copyMsg"), printBtn = $("printBtn");
+
+  function isTemplate(v){
+    for (var k in SERVICES){
+      if (Object.prototype.hasOwnProperty.call(SERVICES, k) && SERVICES[k].template === v){ return true; }
+    }
+    return v === "";
+  }
+
+  function requestText(){
+    var s = SERVICES[sel.value];
+    var name = nameEl.value.trim() || "[your name]";
+    var company = companyEl.value.trim() || "[company]";
+    var ref = refEl.value.trim() || "[" + s.refLabel + "]";
+    var notes = notesEl.value.trim() || s.template.trim();
+    var lines = [];
+    lines.push("Service: " + s.short + " — " + s.requestKind);
+    lines.push("");
+    lines.push("Name: " + name);
+    lines.push("Company: " + company);
+    lines.push(s.refLabel + ": " + ref);
+    lines.push("");
+    lines.push(notes);
+    lines.push("");
+    lines.push("— Sent from the B2B Desk page. I understand the first check is free and that no outcome is guaranteed.");
+    return lines.join("\n");
+  }
+
+  function syncMail(){
+    var s = SERVICES[sel.value];
+    var company = companyEl.value.trim();
+    var subject = s.subject + (company ? " — " + company : "");
+    mailBtn.href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(requestText());
+  }
+
+  function applyService(){
+    var s = SERVICES[sel.value];
+    if (isTemplate(notesEl.value)){ notesEl.value = s.template; }
+    refLabel.textContent = s.refLabel;
+    refEl.placeholder = s.refPlaceholder;
+    nextEl.innerHTML = "<b>" + esc(s.requestKind) + ".</b> " + esc(s.next);
+    var h = "";
+    for (var i = 0; i < s.help.length; i++){
+      h += "<li>" + esc(s.help[i]) + "</li>";
+    }
+    helpEl.innerHTML = "<b>Useful to include:</b><ol style=\"margin:4px 0 0; padding-left:20px\">" + h + "</ol>";
+    syncMail();
+  }
+
+  sel.addEventListener("change", applyService);
+  [nameEl, companyEl, refEl, notesEl].forEach(function(el){
+    el.addEventListener("input", syncMail);
+  });
+
+  var jumps = document.querySelectorAll(".svc-jump");
+  for (var j = 0; j < jumps.length; j++){
+    jumps[j].addEventListener("click", function(){
+      var k = this.getAttribute("data-svc");
+      if (k && SERVICES[k]){
+        sel.value = k;
+        applyService();
+      }
+      if (window.matchMedia && window.matchMedia("(min-width: 860px)").matches){
+        setTimeout(function(){ nameEl.focus({preventScroll:true}); }, 450);
+      }
+    });
+  }
+
+  copyBtn.addEventListener("click", function(){
+    var s = SERVICES[sel.value];
+    var text = "To: ddaa2244@gmail.com\nSubject: " + s.subject + "\n\n" + requestText();
+    function done(ok){
+      copyMsg.textContent = ok ? "Copied. Paste it into an email to ddaa2244@gmail.com." : "Copy failed — select the text box and copy manually.";
+      setTimeout(function(){ copyMsg.textContent = ""; }, 4000);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  printBtn.addEventListener("click", function(){ window.print(); });
+
+  applyService();
+})();
+</script>
+</body>
+</html>
