@@ -206,6 +206,15 @@
   footer.footer p{margin:0 0 6px}
   footer.footer a{color:var(--ink2)}
 
+  /* ---------- guides ---------- */
+  .guidegrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px}
+  .guidecard{display:block; text-decoration:none; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; color:var(--ink)}
+  .guidecard:hover{border-color:var(--gold); color:var(--ink)}
+  .guidecard .gk{display:block; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--accent); margin-bottom:4px}
+  .guidecard .gt{display:block; font-family:var(--serif); font-size:18px; line-height:1.25; margin-bottom:6px}
+  .guidecard .gd{display:block; font-size:13.5px; color:var(--ink2); line-height:1.5}
+  @media (max-width:860px){.guidegrid{grid-template-columns:minmax(0,1fr)}}
+
   /* ---------- responsive ---------- */
   @media (max-width:860px){
     .svc-head,.svc-cols,.paygrid,.legalgrid,.grid2{grid-template-columns:1fr}
@@ -707,6 +716,25 @@
         </div>
       </div>
       <p class="fine">This page is a service description, not a contract or an offer capable of acceptance. Prices are in USD and are confirmed per job in a written quote or invoice; the invoice governs. References to rules and forms (for example 29 CFR 5.5(a)(3)(ii); the DOL WH-347 revised January 2025; Google Business Profile appeal guidelines) are general and can change — your own notice, contract and the issuing agency's current instructions are the authority. Duties, deadlines and penalties are set by the applicable agency or customer, not by me.</p>
+    </section>
+
+    <!-- ================= GUIDES ================= -->
+    <section class="card" id="guides" aria-labelledby="guides-title">
+      <p class="svc-kicker">Free guides</p>
+      <h2 id="guides-title">Free checklists for the two failures I see most</h2>
+      <p class="desc">Long-form guides written from the same rules the desks work to — the form changes, the evidence, and the errors a reviewer flags first.</p>
+      <div class="guidegrid">
+        <a class="guidecard" href="guides/wh347-certified-payroll-checklist.html">
+          <span class="gk">WH-347 Desk</span>
+          <span class="gt">WH-347 Certified Payroll Common Rejection Errors &amp; 2026 Audit Checklist</span>
+          <span class="gd">2026 form changes, fringe and apprentice mistakes, LCPtracker · eMars · eCPR fixes, and a 16-point audit checklist.</span>
+        </a>
+        <a class="guidecard" href="guides/uk-gbp-reinstatement-checklist.html">
+          <span class="gk">GBP Rescue</span>
+          <span class="gt">UK Google Business Profile Suspension Reinstatement Evidence Checklist (2026)</span>
+          <span class="gd">Companies House, HMRC and utility proof, appeal limits, and the storefront vs service-area address decision.</span>
+        </a>
+      </div>
     </section>
   </div>
 </main>

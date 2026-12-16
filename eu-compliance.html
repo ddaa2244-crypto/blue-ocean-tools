@@ -384,6 +384,14 @@
   footer .disclaimer { margin-top: 14px; max-width: 78ch; line-height: 1.6; }
   footer a { color: var(--muted); }
 
+  /* ---------- guides ---------- */
+  .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+  .guide-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); text-decoration: none; box-shadow: var(--shadow); }
+  .guide-card:hover { border-color: var(--accent); color: var(--ink); }
+  .guide-card .gk { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--accent); }
+  .guide-card strong { font-size: 16.5px; line-height: 1.3; }
+  .guide-card .gd { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 860px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
   @media print {
     :root { --bg: #fff; --panel: #fff; --panel-2: #fff; --ink: #000; --ink-2: #1a1a1a; --muted: #444; --line: #bbb; --line-strong: #999; --accent: #0b5c8a; --accent-soft: #eef4f8; --warn-soft: #fdf4e5; --shadow: none; }
     .site-head, .cta-row, .free .btn, .mail-cta, .theme, .skip, .req-actions, .req-side { display: none !important; }
@@ -1029,6 +1037,34 @@
             <li>Assessment, verification and enrolment fees are paid by you directly to the accredited body.</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDES ================= -->
+  <section id="guides">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Free guides</p>
+        <h2>Working checklists for three of the five files</h2>
+        <p>Each guide sets out the dates, the fields, the common errors and a checklist you can work through — written by the same desk, with no signup.</p>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href="guides/eu-cbam-supplier-checklist.html">
+          <span class="gk">CBAM supplier desk</span>
+          <strong>EU CBAM Supplier Embedded Emissions Data Request Template &amp; Checklist (2026)</strong>
+          <span class="gd">A copy-and-send supplier data request for the 2026 reporting year: the fields EU importers need, verification timing and default-value mark-ups.</span>
+        </a>
+        <a class="guide-card" href="guides/eu-ppwr-doc-checklist.html">
+          <span class="gk">PPWR declaration desk</span>
+          <strong>EU PPWR Packaging Declaration of Conformity &amp; Technical Documentation Checklist</strong>
+          <span class="gd">The Annex VIII declaration field by field, the Annex VII technical file, and the substance and recyclability limits behind them.</span>
+        </a>
+        <a class="guide-card" href="guides/tisax-isa-2027-checklist.html">
+          <span class="gk">TISAX ISA2027 evidence desk</span>
+          <strong>TISAX Assessment Level 2/3 Evidence Preparation Checklist for Tier-2/3 Suppliers</strong>
+          <span class="gd">ISA2027 changes, AL 2 vs AL 3, scope registration, prototype protection records and the 9-month corrective action window.</span>
+        </a>
       </div>
     </div>
   </section>
