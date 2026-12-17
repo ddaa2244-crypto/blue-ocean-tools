@@ -18,6 +18,7 @@
     --serif:Georgia,"Times New Roman",serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--text);
@@ -730,6 +731,16 @@
     return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
   }
   function daysUntil(s){ return Math.round((parseDate(s) - TODAY0) / MS_DAY); }
+  function sortByUrgency(list){
+    return list.sort(function(a, b){
+      var da = a.date ? daysUntil(a.date) : -1, db = b.date ? daysUntil(b.date) : -1;
+      var fa = da >= 0, fb = db >= 0;
+      if (fa && fb) return da - db;
+      if (fa) return -1;
+      if (fb) return 1;
+      return 0;
+    });
+  }
   function fmtDate(s){
     var d = parseDate(s);
     var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -882,7 +893,7 @@
     var order = ["EU","US","JP","KR"];
     for (var o = 0; o < order.length; o++){
       var mk = order[o];
-      var list = hits.filter(function(r){ return r.market === mk; });
+      var list = sortByUrgency(hits.filter(function(r){ return r.market === mk; }));
       if (!list.length) continue;
       html += '<div class="mgroup"><div class="mgroup-head"><span class="flag">' + mk + '</span>' +
               '<span>' + esc(MARKET_NAME[mk]) + '</span><span class="cnt">' + list.length + '</span></div>';
@@ -891,7 +902,7 @@
         html += '<div class="rule"><div class="rule-top"><div class="rule-name">' + esc(r.name) +
                 '<span class="short">' + esc(r.short) + '</span></div>' +
                 '<span class="stamp ' + st.cls + '">' + esc(st.text) + '</span></div>' +
-                '<div class="rule-when">' + (r.date ? "<b>" + esc(fmtDate(r.date)) + "</b> · " : "") + esc(r.dateText) + '</div>' +
+                '<div class="rule-when">' + esc(r.dateText) + '</div>' +
                 '<p class="rule-note">' + esc(r.note) + '</p>' +
                 '<ul class="docs">';
         for (j = 0; j < r.docs.length; j++){ html += '<li>' + esc(r.docs[j]) + '</li>'; }
@@ -929,7 +940,7 @@
     lines.push("");
     var order = ["EU","US","JP","KR"];
     for (var o = 0; o < order.length; o++){
-      var list = hits.filter(function(r){ return r.market === order[o]; });
+      var list = sortByUrgency(hits.filter(function(r){ return r.market === order[o]; }));
       if (!list.length) continue;
       lines.push("== " + MARKET_NAME[order[o]] + " ==");
       for (var i = 0; i < list.length; i++){
