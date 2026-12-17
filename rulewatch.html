@@ -849,6 +849,11 @@
     return { cls:"soon", text:"D-" + d };
   }
 
+  function dateLine(r){
+    var t = r.dateText.replace(/^In force · /, "");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
   function render(){
     var body = $("resultBody"), foot = $("resultFoot"), empty = $("resultEmpty");
     var hits = RULES.filter(match);
@@ -902,7 +907,7 @@
         html += '<div class="rule"><div class="rule-top"><div class="rule-name">' + esc(r.name) +
                 '<span class="short">' + esc(r.short) + '</span></div>' +
                 '<span class="stamp ' + st.cls + '">' + esc(st.text) + '</span></div>' +
-                '<div class="rule-when">' + esc(r.dateText) + '</div>' +
+                '<div class="rule-when">' + esc(dateLine(r)) + '</div>' +
                 '<p class="rule-note">' + esc(r.note) + '</p>' +
                 '<ul class="docs">';
         for (j = 0; j < r.docs.length; j++){ html += '<li>' + esc(r.docs[j]) + '</li>'; }
