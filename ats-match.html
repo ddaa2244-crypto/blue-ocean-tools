@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Resume Matcher — free keyword match score against a job description | HyeungUk Lee</title>
+<meta name="description" content="Paste your resume and a job description: get the keyword match percentage, the exact skills missing from your resume, and an ATS readability checklist. Runs in your browser, nothing uploaded. Free.">
+<style>
+  :root{
+    --bg:#0a0a17; --panel:#111226; --panel2:#181a34; --line:#282b52; --line2:#363a6b;
+    --text:#eef0fb; --dim:#9da3c9; --dim2:#767da6;
+    --violet:#a78bfa; --violet-dim:rgba(167,139,250,.13); --violet-line:rgba(167,139,250,.4);
+    --lime:#a3e635; --lime-dim:rgba(163,230,53,.12); --lime-line:rgba(163,230,53,.35);
+    --green:#4ade80; --amber:#fbbf24; --red:#f87171; --cyan:#38bdf8;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--violet);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+  header.hero{
+    position:relative;overflow:hidden;padding:20px 0 30px;border-bottom:1px solid var(--line);
+    background:radial-gradient(620px 300px at 84% -10%,rgba(167,139,250,.22),transparent 70%),
+               radial-gradient(420px 240px at 4% 0%,rgba(163,230,53,.09),transparent 70%),
+               linear-gradient(180deg,#10112a,#0a0a17);
+  }
+  .topline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  .topline .dot{color:var(--violet)}
+  h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:22px 0 10px;max-width:780px}
+  @media (max-width:600px){h1{font-size:24px}}
+  .lede{color:var(--dim);font-size:16px;margin:0;max-width:740px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);background:rgba(255,255,255,.02)}
+  .badge.on{color:var(--violet);border-color:var(--violet-line);background:var(--violet-dim)}
+  .badge.gold{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
+  main{padding:22px 0 10px}
+  section{margin:0 0 26px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);margin:0 0 6px}
+  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 8px;line-height:1.25}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  label.f{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+  select,input[type="text"],input[type="email"],textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);
+    color:var(--text);font-family:inherit;font-size:15px;line-height:1.45
+  }
+  textarea{min-height:220px;resize:vertical}
+  textarea.small{min-height:96px}
+  select:focus,input:focus,textarea:focus{outline:2px solid rgba(167,139,250,.5);border-color:var(--violet)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:14px;font-weight:700;
+    padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;text-align:center;line-height:1.25}
+  .btn:hover{border-color:var(--violet-line)}
+  .btn.primary{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#0d0a1f;border:0}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1403;border:0}
+  .btn.small{padding:7px 10px;font-size:12.5px}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:720px){.grid3{grid-template-columns:minmax(0,1fr)}}
+  .scorewrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+  @media (max-width:560px){.scorewrap{grid-template-columns:minmax(0,1fr);gap:10px}}
+  .bigscore{font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .bigscore small{font-size:20px;font-weight:700;color:var(--dim);margin-left:2px}
+  .band{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;font-weight:700}
+  .bar{height:12px;border-radius:999px;background:#23264a;overflow:hidden;margin-top:8px}
+  .bar span{display:block;height:100%;border-radius:999px;transition:width .3s}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--dim)}
+  .stat b{color:var(--text);font-size:15px;margin-right:4px;font-variant-numeric:tabular-nums}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+  @media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+  .colbox{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .colbox h3{margin:0 0 8px;font-size:14px}
+  .colbox h3 small{font-weight:500;color:var(--dim);font-size:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .kw{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:4px 9px;border-radius:999px;border:1px solid;line-height:1.35}
+  .kw em{font-style:normal;font-family:var(--mono);font-size:10.5px;opacity:.75}
+  .kw.miss{color:#fecaca;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.1)}
+  .kw.ok{color:#bbf7d0;border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+  .kw.none{color:var(--dim);border-color:var(--line);background:transparent;font-size:12.5px}
+  ul.check{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  ul.check li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.5}
+  ul.check li .mk{font-family:var(--mono);font-weight:800}
+  ul.check li.ok .mk{color:var(--green)}
+  ul.check li.warn .mk{color:var(--amber)}
+  ul.check li.warn{color:#fde68a}
+  ul.check li span small{display:block;color:var(--dim);font-size:12px}
+  .note{background:var(--violet-dim);border:1px solid var(--violet-line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#ddd6fe;margin:14px 0 0;line-height:1.58}
+  .note b{color:#fff}
+  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .tile h4{margin:0 0 5px;font-size:14px}
+  .tile p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  .pricegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;margin-top:12px}
+  @media (max-width:720px){.pricegrid{grid-template-columns:minmax(0,1fr)}}
+  .price{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--panel2)}
+  .price.hot{border-color:rgba(251,191,36,.45);background:linear-gradient(140deg,#1e1a0d,#161230)}
+  .price .amt{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+  .price .amt small{font-size:13px;font-weight:500;color:var(--dim)}
+  .price ul{margin:8px 0 12px;padding-left:18px;font-size:13.5px;color:var(--dim);line-height:1.7}
+  .price li::marker{color:var(--violet)}
+  .request{border-radius:16px;padding:20px;border:1px solid var(--violet-line);background:linear-gradient(140deg,#1b1440,#111226)}
+  .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+  .rgrid .full{grid-column:1/-1}
+  .copied{font-size:12.5px;color:var(--green)}
+  .formnote{font-size:12.5px;color:var(--dim2);margin:10px 0 0;line-height:1.6}
+  .bounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:720px){.bounds{grid-template-columns:minmax(0,1fr)}}
+  .bound{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .bound b{display:block;font-size:14px;margin-bottom:4px}
+  .bound p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  .also{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;color:var(--dim2);font-size:12.5px}
+  footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline"><span>ATS Resume Matcher</span><span>Free tool <span class="dot">·</span> No sign-up <span class="dot">·</span> Runs offline in this tab</span></div>
+    <h1>Find out which job-description keywords your resume is missing — in 10 seconds.</h1>
+    <p class="lede">Paste your resume and the job posting. This page scores the keyword overlap the way an applicant-tracking scan reads it, lists the skills the posting asks for that your resume never mentions, and runs a plain-text readability checklist. Nothing is uploaded.</p>
+    <div class="badges">
+      <span class="badge on">Keyword match score</span>
+      <span class="badge">Missing skills list</span>
+      <span class="badge gold">Free · no account</span>
+      <span class="badge">Not affiliated with any ATS vendor</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= TOOL ================= -->
+  <section id="tool" class="card">
+    <p class="kicker">The tool</p>
+    <h2>Paste both texts, then press Match.</h2>
+    <p class="sub">Copy your resume as plain text (from Word, Google Docs or a text-based PDF), and paste the job description exactly as it was posted. Everything stays in this tab.</p>
+
+    <div class="grid2">
+      <div>
+        <label class="f" for="resume">1 · Your resume (plain text)</label>
+        <textarea id="resume" placeholder="Paste your resume here…"></textarea>
+      </div>
+      <div>
+        <label class="f" for="jd">2 · Job description (JD)</label>
+        <textarea id="jd" placeholder="Paste the full job posting here — duties, requirements, preferred skills…"></textarea>
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn primary" id="goBtn" type="button">Match my resume</button>
+      <button class="btn" id="sampleBtn" type="button">Load a sample</button>
+      <button class="btn" id="clearBtn" type="button">Clear</button>
+      <span class="copied" id="toolMsg" aria-live="polite"></span>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <div class="scorewrap">
+        <div>
+          <div class="bigscore" id="scoreNum">0<small>%</small></div>
+          <div class="band" id="band"></div>
+        </div>
+        <div>
+          <div class="bar"><span id="scoreBar" style="width:0%"></span></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+      <p class="sub" id="verdict" style="margin:12px 0 0"></p>
+
+      <div class="cols">
+        <div class="colbox">
+          <h3>Missing from your resume <small>— add these where they are true</small></h3>
+          <div class="chips" id="missingChips"></div>
+        </div>
+        <div class="colbox">
+          <h3>Already matched <small>— keywords the scan will find</small></h3>
+          <div class="chips" id="matchedChips"></div>
+        </div>
+      </div>
+
+      <div class="colbox" style="margin-top:14px">
+        <h3>ATS readability checklist <small>— read from the text you pasted</small></h3>
+        <ul class="check" id="checks"></ul>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn small" id="copyMissing" type="button">Copy missing keywords</button>
+        <button class="btn small" id="dlReport" type="button">Download report (.txt)</button>
+        <span class="copied" id="resMsg" aria-live="polite"></span>
+      </div>
+      <p class="sub" id="stuffing" style="margin:10px 0 0;font-size:13px" hidden></p>
+    </div>
+
+    <div class="note">
+      <b>How the score is calculated (openly):</b> the job description is broken into keywords — single terms plus a list of about 270 common skill phrases (like <i>project management</i>, <i>CI/CD</i>, <i>patient care</i>). Each keyword is weighted by how often it appears in the posting, with a small boost when it sits on a line saying <i>required / must / minimum</i>. The score is the share of that total weight that also appears in your resume. It is a transparent keyword-coverage estimate, not a simulation of any specific vendor's ranking engine.
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how">
+    <p class="kicker">How to use it</p>
+    <h2>What to do with the result</h2>
+    <div class="grid3">
+      <div class="tile"><h4>1 · Fix the missing list first</h4><p>Take the red keywords that are genuinely true for you and put them in your Skills line and in one bullet that shows them in action. Do not paste a keyword wall — recruiters read the same resume.</p></div>
+      <div class="tile"><h4>2 · Mirror the posting's words</h4><p>If the posting says <i>customer success</i> and your resume says <i>account management</i>, the scan sees no match. Use the employer's exact term once, then explain it in your own words.</p></div>
+      <div class="tile"><h4>3 · Keep the file machine-readable</h4><p>One column, standard headings (Experience, Education, Skills), no tables or text boxes, .docx or a text-based PDF — never a photo or scan of your resume.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section id="limits">
+    <p class="kicker">Limits</p>
+    <h2>What this page is not</h2>
+    <div class="bounds">
+      <div class="bound"><b>Not affiliated with any ATS</b><p>Workday, Greenhouse, Taleo, Lever, iCIMS and others each parse and rank in their own way, and none publishes its scoring. This tool does not connect to them and cannot predict their exact score or a recruiter's decision.</p></div>
+      <div class="bound"><b>A keyword heuristic, not a promise</b><p>A high score does not guarantee an interview; a low score does not mean rejection. Use it to find gaps, not as a verdict on you. No outcome is guaranteed.</p></div>
+      <div class="bound"><b>Skills are not in a vocabulary</b><p>Synonym pairs (e.g. <i>MS Excel</i> vs <i>Microsoft Excel</i>) are not fully understood unless the common phrase list catches them. If a keyword looks wrong or missing, edit the text and run it again.</p></div>
+      <div class="bound"><b>Your text is never sent</b><p>The resume and the posting are read from these two boxes by script in this page only — no fetch, no form post, no cookie, no analytics, nothing stored. Close the tab and it is gone.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <p class="kicker">Pricing</p>
+    <h2>Free to check. $19 if you want the resume rewritten around the posting.</h2>
+    <div class="pricegrid">
+      <div class="price">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Free</div>
+        <div class="amt">$0</div>
+        <ul>
+          <li>Keyword match score and weighted missing list</li>
+          <li>Matched keywords and ATS readability checklist</li>
+          <li>Copy the missing keywords, download the report</li>
+          <li>Unlimited runs, no account, nothing stored</li>
+        </ul>
+        <span class="badge on">You are using it now</span>
+      </div>
+      <div class="price hot">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)">Custom keyword rewrite</div>
+        <div class="amt">$19 <small>one-off</small></div>
+        <ul>
+          <li>E-mail us your current resume and the job posting</li>
+          <li>We send back a rewritten English resume with the true missing keywords placed in the right sections — Skills, Experience bullets, Summary</li>
+          <li>Plus a plain-text (.txt) version most ATS parse cleanly and a short list of what changed and why</li>
+          <li>We confirm scope and delivery time by e-mail first; nothing is charged until you accept</li>
+        </ul>
+        <a class="btn gold" href="#request" onclick="pickPlan('Resume keyword rewrite — $19 one-off')">Request the $19 rewrite</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REQUEST ================= -->
+  <section id="request">
+    <div class="request">
+      <p class="kicker">Request</p>
+      <h2 style="font-size:24px">Ask for the $19 rewrite, or ask a question about your score.</h2>
+      <p class="sub" style="color:#c3d0e2;margin-bottom:4px">The button below opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. This page sends nothing and stores nothing — you send the e-mail, and you keep the record of what you sent. Attach your resume only after we reply and confirm the scope.</p>
+      <div class="rgrid" style="margin-top:14px">
+        <div>
+          <label class="f" for="rname">Your name</label>
+          <input id="rname" type="text" autocomplete="name" placeholder="Name">
+        </div>
+        <div>
+          <label class="f" for="remail">Your e-mail</label>
+          <input id="remail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="f" for="rrole">Target role</label>
+          <input id="rrole" type="text" placeholder="e.g. Customer Support Specialist">
+        </div>
+        <div>
+          <label class="f" for="rplan">What you want</label>
+          <select id="rplan">
+            <option>Resume keyword rewrite — $19 one-off</option>
+            <option>Review my ATS score and missing list</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="f" for="rnotes">Anything else (optional)</label>
+          <textarea id="rnotes" class="small" placeholder="Your current score from this page, the industry and country you are applying in, the deadline."></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=ATS%20Resume%20Matcher%20request">Open the e-mail request</a>
+        <button class="btn" id="formCopyBtn" type="button">Copy the text instead</button>
+        <span class="copied" id="formMsg" aria-live="polite"></span>
+      </div>
+      <p class="formnote">A request is not a subscription and costs nothing. No card details are collected on this page — ever. Payment, if you go ahead, is by an e-mail invoice you pay after you accept the scope.</p>
+    </div>
+  </section>
+
+  <div class="also">
+    <b style="color:var(--text)">More free tools:</b>
+    <a href="passport-photo.html">Passport Photo Desk</a>
+    <a href="pdf-desk.html">Zero-Upload PDF Desk</a>
+    <a href="flight-claim.html">Flight Delay Claim Checker</a>
+    <a href="index.html">All desks</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--dim)">ATS RESUME MATCHER</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Single HTML page — works offline. No cookies, no tracking, no network calls, nothing stored. Keyword score is an estimate for your own editing, not career advice and not a guarantee of any hiring outcome.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+
+  var STOP = ("a about above after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves " +
+    "experience experienced work working team teams role position job candidate candidates ability able strong excellent good great required requirement requirements preferred plus must need needs needed skills skill knowledge year years month months day days time level based related field degree bachelor bachelors master masters equivalent etc etc. using use used new all well who what when where which how many much least one two three various across within per via including include includes ensure ensuring support supporting help helping make making take taking like also may might must should would could will can our your their its this that these those them they we you with without for from into onto upon among between about around through during before after above below under over more most other others such than then there here when where while who whom whose what which why how not no yes and or but if so as at by to of in on at for an a the is are was were be been being has have had do does did done doing " +
+    "responsibilities responsibility duties duty tasks task overview summary description qualifications qualification about us company benefits salary position location type full time part remote hybrid onsite apply application applications applicants equal opportunity employer diversity inclusion inclusive run answer build calls call clearly closely content explain join looking partner partners tools tool familiar familiarity understanding own drive driving deliver delivering create creating develop developing maintain maintaining perform performing provide providing assist assisting coordinate coordinating review reviewing identify identifying").split(/\s+/);
+  var STOPSET = {};
+  STOP.forEach(function(w){ STOPSET[w] = 1; });
+
+  /* common multi-word skill phrases (lower-case; matched after the same normalisation as the texts) */
+  var PHRASES = [
+    "customer service","customer support","customer success","project management","program management","data analysis","data analytics","data science","data engineering","data modeling","data visualization","machine learning","deep learning","natural language processing","computer vision","software engineering","software development","web development","mobile development","full stack","front end","back end","product management","product design","product marketing","user experience","user interface","ux design","ui design","graphic design","motion design","brand design","content marketing","digital marketing","email marketing","social media marketing","social media","search engine optimization","google analytics","a b testing","conversion rate optimization","paid search","paid social","media buying","account management","client management","relationship management","business development","sales pipeline","lead generation","cold calling","contract negotiation","supply chain management","logistics management","inventory management","quality assurance","quality control","process improvement","lean manufacturing","six sigma","project planning","risk management","change management","stakeholder management","rest api","api design","cloud computing","cloud architecture","amazon web services","google cloud platform","microsoft azure","continuous integration","continuous delivery","unit testing","test automation","automated testing","manual testing","regression testing","code review","version control","database design","data warehouse","business intelligence","power bi","financial analysis","financial modeling","budget management","accounts payable","accounts receivable","general ledger","month end close","tax preparation","regulatory compliance","risk assessment","patient care","clinical documentation","electronic health records","medical billing","medical coding","patient scheduling","clinical research","clinical trials","regulatory affairs","quality management system","vendor management","contract manufacturing","bill of materials","injection molding","cnc machining","engineering change","product lifecycle management","people management","team leadership","performance reviews","conflict resolution","written communication","verbal communication","presentation skills","problem solving","time management","attention to detail","cross functional collaboration","microsoft office","microsoft excel","microsoft word","microsoft powerpoint","google workspace","adobe creative suites","adobe creative suite","adobe photoshop","premiere pro","after effects","react native","node js","next js","vue js","google ads","facebook ads","meta ads","tiktok ads","github actions","power automate","salesforce crm","hubspot crm","servicenow","workday","quickbooks","customer relationship management","key performance indicators","service level agreements","standard operating procedures","root cause analysis","corrective and preventive action","iso 9001","iso 13485","iata","bill of lading","purchase orders","request for quotation","accounts reconciliation","bank reconciliation","payroll processing","human resources","talent acquisition","employee onboarding","training and development","health and safety","occupational safety","environmental health and safety","computer aided design","solidworks","autocad","catia","ansys","finite element analysis","statistical process control","measurement systems analysis","design of experiments","production planning","capacity planning","material requirements planning","enterprise resource planning","customer relationship","account executive","sales representative","business analyst","data analyst","project coordinator","project manager","product owner","scrum master","quality engineer","process engineer","manufacturing engineer","mechanical engineer","electrical engineer","software engineer","data engineer","devops engineer","site reliability engineering","technical support","help desk","ticket triage","knowledge base","onboarding","user research","usability testing","wireframing","prototyping","design system","responsive design","html5","css3","javascript","typescript","python","java","c++","c#","dot net","golang","rust","kotlin","swift","php","ruby","sql","mysql","postgresql","mongodb","redis","kafka","spark","hadoop","tensorflow","pytorch","scikit learn","pandas","numpy","matlab","bash","linux","git","github","gitlab","docker","kubernetes","terraform","ansible","jenkins","grafana","prometheus","snowflake","databricks","airflow","looker","amplitude","mixpanel","klaviyo","mailchimp","semrush","ahrefs","wordpress","shopify","woocommerce","stripe","xero","sap","oracle"
+  ];
+
+  function norm(s){
+    return String(s || "").toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[^a-z0-9+#\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function normTerm(t){ return norm(t); }
+  function countTerm(normText, term){
+    var needle = " " + normTerm(term) + " ";
+    if (needle === "  ") return 0;
+    var hay = " " + normText + " ";
+    var c = 0, i = 0;
+    while ((i = hay.indexOf(needle, i)) !== -1){ c++; i += needle.length - 1; }
+    return c;
+  }
+  function hasTerm(normText, term){ return countTerm(normText, term) > 0; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ---------- analysis ---------- */
+  function analyze(){
+    var resumeRaw = $("resume").value || "";
+    var jdRaw = $("jd").value || "";
+    var resumeN = norm(resumeRaw), jdN = norm(jdRaw);
+    if (resumeN.length < 40 || jdN.length < 40){
+      toast("Paste both your resume and the job description first (a few lines each).", true);
+      return null;
+    }
+
+    /* lines that look like hard requirements get a boost */
+    var reqLines = jdRaw.split(/\n+/).filter(function(l){ return /(require|requirement|must|minimum|basic qual|need to|you have|what you bring)/i.test(l); })
+      .map(function(l){ return norm(l); });
+
+    var keywords = [];   /* {term, weight, count, kind} */
+    var phraseWords = {};
+    var jdTokens = jdN ? jdN.split(" ") : [];
+
+    PHRASES.forEach(function(p){
+      var np = normTerm(p);
+      var c = countTerm(jdN, np);
+      if (!c) return;
+      var wt = Math.min(c, 4) * 2;
+      if (reqLines.some(function(l){ return hasTerm(l, np); })) wt *= 1.5;
+      keywords.push({ term: p, norm: np, weight: wt, count: c, kind: "phrase" });
+      np.split(" ").forEach(function(w){ phraseWords[w] = 1; });
+    });
+
+    /* single tokens */
+    var freq = {};
+    jdTokens.forEach(function(t){
+      if (t.length < 3) return;
+      if (STOPSET[t]) return;
+      if (/^\d+$/.test(t)) return;
+      if (phraseWords[t]) return;
+      freq[t] = (freq[t] || 0) + 1;
+    });
+    Object.keys(freq).forEach(function(t){
+      var c = freq[t];
+      if (c < 1) return;
+      if (c === 1 && t.length <= 3) return;
+      var wt = Math.min(c, 5);
+      if (reqLines.some(function(l){ return hasTerm(l, t); })) wt *= 1.5;
+      keywords.push({ term: t, norm: t, weight: wt, count: c, kind: "token" });
+    });
+
+    if (keywords.length < 3){
+      toast("That job description has too little text to score. Paste the full posting.", true);
+      return null;
+    }
+
+    /* match against resume */
+    var total = 0, matchedW = 0;
+    keywords.forEach(function(k){
+      k.inResume = hasTerm(resumeN, k.norm);
+      k.resumeCount = countTerm(resumeN, k.norm);
+      total += k.weight;
+      if (k.inResume) matchedW += k.weight;
+    });
+    var pct = Math.round(100 * matchedW / total);
+    var matched = keywords.filter(function(k){ return k.inResume; }).sort(function(a, b){ return b.weight - a.weight || a.term.localeCompare(b.term); });
+    var missing = keywords.filter(function(k){ return !k.inResume; }).sort(function(a, b){ return b.weight - a.weight || a.term.localeCompare(b.term); });
+
+    /* ---------- render score ---------- */
+    var band, color;
+    if (pct >= 75){ band = "Strong keyword match"; color = "#4ade80"; }
+    else if (pct >= 50){ band = "Fair — close the gaps"; color = "#fbbf24"; }
+    else { band = "Low — most keywords are missing"; color = "#f87171"; }
+    $("scoreNum").innerHTML = pct + "<small>%</small>";
+    $("scoreNum").style.color = color;
+    $("band").textContent = band;
+    $("band").style.color = color;
+    $("scoreBar").style.width = pct + "%";
+    $("scoreBar").style.background = color;
+    $("stats").innerHTML =
+      '<span class="stat"><b>' + keywords.length + '</b>keywords in the posting</span>' +
+      '<span class="stat"><b>' + matched.length + '</b>matched</span>' +
+      '<span class="stat"><b>' + missing.length + '</b>missing</span>';
+
+    var top3 = missing.slice(0, 3).map(function(k){ return k.term; });
+    $("verdict").textContent = missing.length === 0
+      ? "Every keyword this posting uses also appears in your resume. Check the readability checklist below and then send it."
+      : "Your resume covers " + matched.length + " of " + keywords.length + " weighted keywords (" + pct + "%). The most valuable gaps: " + top3.join(", ") + ".";
+
+    /* ---------- chips ---------- */
+    function chip(k, cls){
+      return '<span class="kw ' + cls + '">' + esc(k.term) + (k.count > 1 ? ' <em>×' + k.count + '</em>' : '') + '</span>';
+    }
+    $("missingChips").innerHTML = missing.length
+      ? missing.slice(0, 24).map(function(k){ return chip(k, "miss"); }).join("") +
+        (missing.length > 24 ? '<span class="kw none">+ ' + (missing.length - 24) + ' more</span>' : "")
+      : '<span class="kw none">Nothing missing — every keyword is present.</span>';
+    $("matchedChips").innerHTML = matched.length
+      ? matched.slice(0, 24).map(function(k){ return chip(k, "ok"); }).join("") +
+        (matched.length > 24 ? '<span class="kw none">+ ' + (matched.length - 24) + ' more</span>' : "")
+      : '<span class="kw none">No keyword matched yet.</span>';
+
+    /* ---------- ATS readability checklist ---------- */
+    var wc = (resumeRaw.trim().match(/\S+/g) || []).length;
+    var bullets = (resumeRaw.match(/^\s*[\u2022\-\*\u25aa\u25e6]\s+\S+/gm) || []).length;
+    var checks = [];
+    checks.push(/[\w.+-]+@[\w-]+\.[\w.-]+/.test(resumeRaw)
+      ? { ok: true, t: "E-mail address found", s: "An ATS reads the first e-mail address as the contact." }
+      : { ok: false, t: "No e-mail address found", s: "Put a plain e-mail address at the top — not inside a header image or text box." });
+    checks.push(/(linkedin\.com|https?:\/\/|portfolio|github\.com)/i.test(resumeRaw)
+      ? { ok: true, t: "A link is present", s: "LinkedIn or a portfolio link helps a human skim the same file." }
+      : { ok: false, t: "No LinkedIn or portfolio link", s: "Add your LinkedIn URL as plain text on the contact line." });
+    var hasExp = /(experience|employment|work history|professional background)/i.test(resumeRaw);
+    var hasEdu = /education|academic/i.test(resumeRaw);
+    var hasSkill = /skills|competenc|technologies|tools/i.test(resumeRaw);
+    checks.push(hasExp && hasEdu && hasSkill
+      ? { ok: true, t: "Standard section headings found", s: "Experience, Education and Skills headings help the parser place every line." }
+      : { ok: false, t: "Some standard headings are missing", s: "Use the exact words: Experience, Education, Skills." + (hasExp ? "" : " Experience.") + (hasEdu ? "" : " Education.") + (hasSkill ? "" : " Skills.") });
+    checks.push(bullets >= 3
+      ? { ok: true, t: bullets + " bullet lines found", s: "Bullets parse cleanly and are easy for recruiters to scan." }
+      : { ok: false, t: "Few or no bullet points", s: "Start each achievement line with a hyphen or bullet character." });
+    var quantified = (resumeRaw.match(/\b\d+(\.\d+)?\s?(%|percent|k\b|m\b|users|clients|customers|projects|tickets|calls|people|hours|days|weeks|months|years)\b/gi) || []).length +
+      (resumeRaw.match(/[$€£]\s?\d|\b\d[\d,.]*\s?(usd|eur|gbp)\b/gi) || []).length;
+    checks.push(quantified >= 2
+      ? { ok: true, t: quantified + " quantified figures found", s: "Numbers (%, counts, money, time saved) make each bullet credible." }
+      : { ok: false, t: "Few or no numbers in your bullets", s: "Add a number to at least three bullets: how many, how much, how fast." });
+    checks.push(wc >= 300 && wc <= 1000
+      ? { ok: true, t: "Length looks right (" + wc + " words)", s: "A one-to-two page resume usually lands between 300 and 800 words." }
+      : { ok: false, t: "Unusual length (" + wc + " words)", s: wc < 300 ? "That is short — add detail to your experience bullets." : "That is long — trim older roles and keep the most recent 10 years." });
+    checks.push(/\b(19|20)\d{2}\b/.test(resumeRaw)
+      ? { ok: true, t: "Dates found", s: "Keep dates in one consistent format (e.g. Mar 2022 – Jan 2026)." }
+      : { ok: false, t: "No dates found", s: "Add start and end years to each role — ATS parsers use them to build your timeline." });
+
+    $("checks").innerHTML = checks.map(function(c){
+      return '<li class="' + (c.ok ? "ok" : "warn") + '"><span class="mk">' + (c.ok ? "✓" : "!") + '</span><span>' + esc(c.t) + '<small>' + esc(c.s) + '</small></span></li>';
+    }).join("");
+
+    /* ---------- keyword stuffing warning ---------- */
+    var over = matched.filter(function(k){ return k.resumeCount > Math.max(5, k.count * 3); });
+    if (over.length){
+      $("stuffing").hidden = false;
+      $("stuffing").textContent = "Repetition warning: “" + over[0].term + "” appears " + over[0].resumeCount + " times in your resume. Recruiters notice keyword walls — use it once or twice where it is true.";
+    } else {
+      $("stuffing").hidden = true;
+      $("stuffing").textContent = "";
+    }
+
+    $("result").hidden = false;
+    return { pct: pct, band: band, matched: matched, missing: missing, checks: checks, wc: wc, resumeN: resumeN };
+  }
+
+  var lastReport = null;
+
+  /* ---------- buttons ---------- */
+  function toast(msg, bad){
+    var el = $("toolMsg");
+    el.textContent = msg;
+    el.style.color = bad ? "#fecaca" : "";
+  }
+
+  $("goBtn").addEventListener("click", function(){
+    var r = analyze();
+    if (r){
+      lastReport = r;
+      toast("Scored " + r.pct + "%. Scroll down for the missing list.");
+      $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  $("clearBtn").addEventListener("click", function(){
+    $("resume").value = ""; $("jd").value = "";
+    $("result").hidden = true; lastReport = null; toast("");
+  });
+
+  $("copyMissing").addEventListener("click", function(){
+    if (!lastReport){ $("resMsg").textContent = "Run the match first."; return; }
+    var text = lastReport.missing.map(function(k){ return k.term; }).join(", ");
+    copyText(text, $("resMsg"));
+  });
+
+  $("dlReport").addEventListener("click", function(){
+    if (!lastReport){ $("resMsg").textContent = "Run the match first."; return; }
+    var r = lastReport;
+    var L = [];
+    L.push("ATS Resume Matcher — report");
+    L.push("Generated: " + new Date().toISOString().slice(0, 10));
+    L.push("");
+    L.push("Keyword match score: " + r.pct + "% (" + r.band + ")");
+    L.push("Matched keywords: " + r.matched.length + " · Missing keywords: " + r.missing.length + " · Resume words: " + r.wc);
+    L.push("");
+    L.push("MISSING FROM YOUR RESUME (most important first)");
+    r.missing.slice(0, 60).forEach(function(k){ L.push(" - " + k.term + " (appears " + k.count + "× in the posting)"); });
+    L.push("");
+    L.push("MATCHED");
+    r.matched.slice(0, 60).forEach(function(k){ L.push(" - " + k.term); });
+    L.push("");
+    L.push("ATS READABILITY CHECKLIST");
+    r.checks.forEach(function(c){ L.push(" [" + (c.ok ? "OK" : "!") + "] " + c.t + " — " + c.s); });
+    L.push("");
+    L.push("This is a keyword-coverage estimate from the text you pasted, not a score from any ATS vendor and not a guarantee of an interview.");
+    var blob = new Blob([L.join("\n")], { type: "text/plain" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "ats-match-report.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+    $("resMsg").textContent = "Report downloaded.";
+  });
+
+  /* ---------- sample ---------- */
+  var SAMPLE_RESUME = [
+    "ALEX MORGAN",
+    "alex.morgan@example.com · linkedin.com/in/alexmorgan · Austin, TX",
+    "",
+    "SUMMARY",
+    "Customer support specialist with 4 years of experience in fast-growing software teams. Calm with upset customers, fast with tickets, and comfortable working from a queue.",
+    "",
+    "EXPERIENCE",
+    "Support Specialist — Brightline Software (Mar 2022 – Jan 2026)",
+    "- Handled 60+ email and chat tickets a day in Zendesk, keeping first response under 2 hours.",
+    "- Wrote 35 help center articles and cut repeat contacts by 18%.",
+    "- Trained 4 new hires on our refund policy and escalation process.",
+    "",
+    "Customer Service Associate — Northside Telecom (Jun 2020 – Feb 2022)",
+    "- Resolved billing questions for 80+ customers a week and raised satisfaction from 78% to 91%.",
+    "- Flagged a recurring payment bug to engineering that affected 300+ accounts.",
+    "",
+    "SKILLS",
+    "Zendesk, written communication, ticket triage, Google Workspace, Slack, escalation management",
+    "",
+    "EDUCATION",
+    "B.A. Communications — University of Texas at Austin (2020)"
+  ].join("\n");
+
+  var SAMPLE_JD = [
+    "Customer Success Specialist — SaaS (Remote, US)",
+    "",
+    "About the role",
+    "We are looking for a customer support specialist to join our customer success team. You will own the support queue, run onboarding for new accounts and work closely with sales and product.",
+    "",
+    "Responsibilities",
+    "- Answer customer inquiries by email and chat using Zendesk and Salesforce",
+    "- Run onboarding calls and build help center articles and knowledge base content",
+    "- Track service level agreements, report ticket volume in Excel and Google Sheets",
+    "- Partner with the account management team on renewals and expansion",
+    "- Write SQL queries to pull account usage data and support data analysis",
+    "",
+    "Requirements",
+    "- 2+ years of customer service or customer support experience",
+    "- Strong written communication and verbal communication",
+    "- Experience with Zendesk or a similar ticketing system, and CRM tools such as Salesforce",
+    "- Working knowledge of Excel and Google Sheets; SQL is a plus",
+    "- Experience with customer success metrics, churn analysis and account management",
+    "- Ability to explain technical issues clearly to non-technical customers",
+    "",
+    "Preferred",
+    "- Experience with HubSpot, Jira and Confluence",
+    "- Experience in a remote SaaS startup",
+    "- Familiarity with data visualization tools such as Tableau or Power BI"
+  ].join("\n");
+
+  $("sampleBtn").addEventListener("click", function(){
+    $("resume").value = SAMPLE_RESUME;
+    $("jd").value = SAMPLE_JD;
+    toast("Sample loaded. Press “Match my resume”.");
+  });
+
+  /* ---------- request form ---------- */
+  window.pickPlan = function(label){
+    var sel = $("rplan");
+    for (var i = 0; i < sel.options.length; i++){
+      if (sel.options[i].text === label || sel.options[i].text.indexOf(label.split(" — ")[0]) === 0){ sel.selectedIndex = i; break; }
+    }
+    syncMail();
+  };
+  function requestText(){
+    var L = [];
+    L.push("ATS Resume Matcher — request");
+    L.push("Name: " + ($("rname").value || "(not given)"));
+    L.push("E-mail: " + ($("remail").value || "(not given)"));
+    L.push("Target role: " + ($("rrole").value || "(not given)"));
+    L.push("What I want: " + $("rplan").value);
+    if (lastReport) L.push("My score from the tool: " + lastReport.pct + "% (" + lastReport.band + ")");
+    L.push("Notes: " + ($("rnotes").value || "(none)"));
+    return L.join("\n");
+  }
+  function syncMail(){
+    var subject = "ATS Resume Matcher request — " + $("rplan").value;
+    $("mailBtn").href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(requestText());
+  }
+  function copyText(t, msgEl){
+    function ok(){ if (msgEl) msgEl.textContent = "Copied."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(ok, function(){ fallbackCopy(t, msgEl); });
+    } else { fallbackCopy(t, msgEl); }
+  }
+  function fallbackCopy(t, msgEl){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); if (msgEl) msgEl.textContent = "Copied."; }
+    catch (e) { if (msgEl) msgEl.textContent = "Copy failed — select the text manually."; }
+    ta.remove();
+  }
+  $("formCopyBtn").addEventListener("click", function(){ copyText(requestText(), $("formMsg")); });
+  ["rname","remail","rrole","rnotes"].forEach(function(id){ $(id).addEventListener("input", syncMail); });
+  $("rplan").addEventListener("change", syncMail);
+
+  /* ---------- init ---------- */
+  syncMail();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Delay Claim Checker — EU261, UK261 &amp; US DOT compensation estimate | HyeungUk Lee</title>
+<meta name="description" content="Enter your route, delay and reason: get an instant estimate of EU261 / UK261 compensation (€250–€600), a pre-written claim e-mail and what US DOT rules say. Free, in your browser, no sign-up.">
+<style>
+  :root{
+    --bg:#07101c; --panel:#0d1929; --panel2:#122236; --line:#1f3550; --line2:#2c4766;
+    --text:#e9f1fb; --dim:#90a7c0; --dim2:#6b819a;
+    --sky:#38bdf8; --sky-dim:rgba(56,189,248,.12); --sky-line:rgba(56,189,248,.38);
+    --amber:#fbbf24; --amber-dim:rgba(251,191,36,.12); --amber-line:rgba(251,191,36,.38);
+    --green:#4ade80; --green-dim:rgba(74,222,128,.12); --green-line:rgba(74,222,128,.35);
+    --red:#f87171; --red-dim:rgba(248,113,113,.1); --red-line:rgba(248,113,113,.45);
+    --violet:#a78bfa;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--sky);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+  header.hero{
+    position:relative;overflow:hidden;padding:20px 0 30px;border-bottom:1px solid var(--line);
+    background:radial-gradient(620px 300px at 85% -10%,rgba(56,189,248,.2),transparent 70%),
+               radial-gradient(420px 240px at 3% 0%,rgba(251,191,36,.10),transparent 70%),
+               linear-gradient(180deg,#0a1728,#07101c);
+  }
+  .topline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  .topline .dot{color:var(--sky)}
+  h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:22px 0 10px;max-width:780px}
+  @media (max-width:600px){h1{font-size:24px}}
+  .lede{color:var(--dim);font-size:16px;margin:0;max-width:740px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);background:rgba(255,255,255,.02)}
+  .badge.on{color:var(--sky);border-color:var(--sky-line);background:var(--sky-dim)}
+  .badge.gold{color:var(--amber);border-color:var(--amber-line);background:var(--amber-dim)}
+  main{padding:22px 0 10px}
+  section{margin:0 0 26px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin:0 0 6px}
+  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 8px;line-height:1.25}
+  h3{font-size:16px;margin:18px 0 6px}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  label.f{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+  select,input[type="text"],input[type="email"],input[type="number"],input[type="date"],textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);
+    color:var(--text);font-family:inherit;font-size:15px;line-height:1.4
+  }
+  textarea{min-height:200px;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:2px solid rgba(56,189,248,.45);border-color:var(--sky)}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  @media (max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:680px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:420px){.grid4{grid-template-columns:minmax(0,1fr)}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:14px;font-weight:700;
+    padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;text-align:center;line-height:1.25}
+  .btn:hover{border-color:var(--sky-line)}
+  .btn.primary{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#03121e;border:0}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1403;border:0}
+  .btn.small{padding:7px 10px;font-size:12.5px}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .distinfo{font-family:var(--mono);font-size:12px;color:var(--dim2);margin:8px 0 0}
+  .distinfo b{color:var(--sky)}
+  .result{margin-top:16px}
+  .verdict{border-radius:14px;padding:18px;border:1px solid var(--line2);background:var(--panel2)}
+  .verdict.good{border-color:var(--green-line);background:linear-gradient(140deg,rgba(74,222,128,.14),var(--panel2))}
+  .verdict.mid{border-color:var(--amber-line);background:linear-gradient(140deg,rgba(251,191,36,.12),var(--panel2))}
+  .verdict.bad{border-color:var(--red-line);background:linear-gradient(140deg,rgba(248,113,113,.12),var(--panel2))}
+  .amount{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .amount small{font-size:15px;font-weight:600;color:var(--dim);letter-spacing:0}
+  .vtitle{font-size:18px;font-weight:800;margin:8px 0 4px}
+  .vsub{font-size:14px;color:var(--dim);margin:0;line-height:1.6}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:420px}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600;background:var(--panel2);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.tot{color:#fff;font-size:16px}
+  .note{background:var(--sky-dim);border:1px solid var(--sky-line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#d4e6f7;margin:14px 0 0;line-height:1.58}
+  .note b{color:#fff}
+  .warnbox{background:var(--amber-dim);border:1px solid var(--amber-line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#fde68a;line-height:1.58;margin:14px 0 0}
+  ol.steps{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--dim);line-height:1.7}
+  ol.steps li::marker{color:var(--sky);font-weight:700}
+  ol.steps b{color:var(--text)}
+  ul.plain{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--dim);line-height:1.7}
+  ul.plain li::marker{color:var(--amber)}
+  .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  @media (max-width:680px){.links{grid-template-columns:minmax(0,1fr)}}
+  .linkcard{display:block;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .linkcard b{display:block;font-size:14px;color:var(--text)}
+  .linkcard span{display:block;font-size:12.5px;color:var(--dim);line-height:1.5;margin-top:2px}
+  .linkcard:hover{border-color:var(--sky-line);text-decoration:none}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--dim)}
+  .copied{font-size:12.5px;color:var(--green)}
+  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .tile h4{margin:0 0 5px;font-size:14px}
+  .tile p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  .pricegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;margin-top:12px}
+  @media (max-width:720px){.pricegrid{grid-template-columns:minmax(0,1fr)}}
+  .price{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--panel2)}
+  .price.hot{border-color:rgba(251,191,36,.45);background:linear-gradient(140deg,#1c1a0e,#102136)}
+  .price .amt{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+  .price .amt small{font-size:13px;font-weight:500;color:var(--dim)}
+  .price ul{margin:8px 0 12px;padding-left:18px;font-size:13.5px;color:var(--dim);line-height:1.7}
+  .price li::marker{color:var(--sky)}
+  .request{border-radius:16px;padding:20px;border:1px solid var(--sky-line);background:linear-gradient(140deg,#0c2138,#0d1929)}
+  .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+  .rgrid .full{grid-column:1/-1}
+  .formnote{font-size:12.5px;color:var(--dim2);margin:10px 0 0;line-height:1.6}
+  .bounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:720px){.bounds{grid-template-columns:minmax(0,1fr)}}
+  .bound{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .bound b{display:block;font-size:14px;margin-bottom:4px}
+  .bound p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  .also{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;color:var(--dim2);font-size:12.5px}
+  footer a{color:var(--dim)}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline"><span>Flight Delay Claim Checker</span><span>Free tool <span class="dot">·</span> No sign-up <span class="dot">·</span> EU261 · UK261 · US DOT</span></div>
+    <h1>Was your flight late enough to claim €250–€600? Check in 30 seconds.</h1>
+    <p class="lede">Pick your route, enter how late you arrived and why, and this page works out whether EU261 or UK261 probably applies, the statutory amount per passenger, and what to do next — plus a ready-to-send claim e-mail you can copy. Nothing is uploaded and nothing is stored.</p>
+    <div class="badges">
+      <span class="badge on">EU261 · UK261 · US DOT</span>
+      <span class="badge">€250 – €600 per passenger</span>
+      <span class="badge gold">Free · no account</span>
+      <span class="badge">Not legal advice</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= TOOL ================= -->
+  <section id="tool" class="card">
+    <p class="kicker">The checker</p>
+    <h2>Tell us about the flight.</h2>
+    <p class="sub">Everything is calculated in this tab from the distances between the airports you pick. Use the great-circle distance the regulation uses — the tool computes it for you from the airport list.</p>
+
+    <div class="grid2">
+      <div>
+        <label class="f" for="from">1 · Departure airport</label>
+        <select id="from"></select>
+      </div>
+      <div>
+        <label class="f" for="to">2 · Arrival airport (final destination)</label>
+        <select id="to"></select>
+      </div>
+    </div>
+    <p class="distinfo" id="distInfo"></p>
+    <div id="manualWrap" hidden style="max-width:320px">
+      <label class="f" for="dist">Distance between airports (km)</label>
+      <input id="dist" type="number" min="1" max="20000" step="1" value="1000">
+    </div>
+
+    <div class="grid3">
+      <div>
+        <label class="f" for="carrier">3 · Airline (operating carrier)</label>
+        <select id="carrier">
+          <option value="eu">EU / EEA / Swiss airline</option>
+          <option value="uk">UK airline</option>
+          <option value="us">US airline</option>
+          <option value="other">Other airline (non-EU, non-UK, non-US)</option>
+        </select>
+      </div>
+      <div>
+        <label class="f" for="kind">4 · What happened</label>
+        <select id="kind">
+          <option value="delay">Arrived late (delay)</option>
+          <option value="cancel">Flight cancelled</option>
+          <option value="bump">Denied boarding (bumped)</option>
+        </select>
+      </div>
+      <div>
+        <label class="f" for="pax">5 · Passengers on the booking</label>
+        <input id="pax" type="number" min="1" max="9" step="1" value="1">
+      </div>
+    </div>
+
+    <div class="grid3" id="delayRow">
+      <div>
+        <label class="f" for="delayH">6 · How late did you arrive? (hours)</label>
+        <input id="delayH" type="number" min="0" max="72" step="0.25" value="4">
+      </div>
+      <div>
+        <label class="f" for="reason">7 · Reason the airline gave</label>
+        <select id="reason">
+          <option value="tech">Technical fault or maintenance</option>
+          <option value="crew">Crew shortage or scheduling</option>
+          <option value="airline_strike">Airline's own staff strike</option>
+          <option value="weather">Severe weather (storm, fog, snow, ash)</option>
+          <option value="atc_strike">Air traffic control / airport staff strike</option>
+          <option value="atc">Air traffic restrictions or airspace closure</option>
+          <option value="airport">Airport or runway closure</option>
+          <option value="security">Security alert or police closure</option>
+          <option value="bird">Bird strike or foreign object damage</option>
+          <option value="passenger">Your own lateness / missed connection on a separate ticket</option>
+          <option value="unknown" selected>Not told / no reason given</option>
+        </select>
+      </div>
+      <div></div>
+    </div>
+
+    <div class="grid3" id="cancelRow" hidden>
+      <div>
+        <label class="f" for="noticeDays">6 · How many days before departure were you told? (0 = same day)</label>
+        <input id="noticeDays" type="number" min="0" max="60" step="1" value="2">
+      </div>
+      <div>
+        <label class="f" for="rerouteH">7 · Arrival delay after the airline re-routed you (hours; leave 0 if no alternative was offered)</label>
+        <input id="rerouteH" type="number" min="0" max="72" step="0.25" value="0">
+      </div>
+      <div>
+        <label class="f" for="reason2">8 · Reason the airline gave</label>
+        <select id="reason2">
+          <option value="tech">Technical fault or maintenance</option>
+          <option value="crew">Crew shortage or scheduling</option>
+          <option value="airline_strike">Airline's own staff strike</option>
+          <option value="weather">Severe weather (storm, fog, snow, ash)</option>
+          <option value="atc_strike">Air traffic control / airport staff strike</option>
+          <option value="atc">Air traffic restrictions or airspace closure</option>
+          <option value="airport">Airport or runway closure</option>
+          <option value="security">Security alert or police closure</option>
+          <option value="bird">Bird strike or foreign object damage</option>
+          <option value="passenger">Your own lateness / missed connection on a separate ticket</option>
+          <option value="unknown" selected>Not told / no reason given</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid4" style="margin-top:2px">
+      <div>
+        <label class="f" for="fdate">Flight date (optional)</label>
+        <input id="fdate" type="date">
+      </div>
+      <div>
+        <label class="f" for="fnum">Flight number (optional)</label>
+        <input id="fnum" type="text" placeholder="e.g. LH 123">
+      </div>
+      <div>
+        <label class="f" for="bref">Booking reference (optional)</label>
+        <input id="bref" type="text" placeholder="e.g. ABC123">
+      </div>
+      <div>
+        <label class="f" for="pname">Passenger name (optional)</label>
+        <input id="pname" type="text" placeholder="As on the ticket">
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn primary" id="checkBtn" type="button">Check my claim</button>
+      <button class="btn" id="clearBtn" type="button">Clear details</button>
+      <span class="copied" id="toolMsg" aria-live="polite"></span>
+    </div>
+
+    <div class="result" id="res" hidden>
+      <div class="verdict" id="verdictCard">
+        <p class="kicker" style="margin-bottom:2px">Your result</p>
+        <div class="amount" id="amountBig">€600</div>
+        <div class="vtitle" id="vtitle"></div>
+        <p class="vsub" id="vsub"></p>
+      </div>
+
+      <div class="tablewrap">
+        <table id="breakdown"><tbody></tbody></table>
+      </div>
+
+      <div class="note" id="reasonNote"></div>
+
+      <h3>What to do next</h3>
+      <ol class="steps" id="steps"></ol>
+
+      <h3>Keep these documents</h3>
+      <ul class="plain" id="evidence"></ul>
+
+      <div id="letterBox">
+        <label class="f" for="letter">Ready-to-send claim e-mail (edit the placeholders, then send it to the airline yourself)</label>
+        <textarea id="letter" spellcheck="false"></textarea>
+        <div class="btnrow" style="margin-top:6px">
+          <button class="btn small" id="copyLetter" type="button">Copy the letter</button>
+          <span class="copied" id="letterMsg" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <h3>Official sources and claim services</h3>
+      <div class="links" id="links"></div>
+      <p class="sub" style="font-size:12.5px;margin:10px 0 0" id="affNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= RULES ================= -->
+  <section id="rules">
+    <p class="kicker">Reference</p>
+    <h2>The amounts the rules set</h2>
+    <p class="sub">These are the fixed statutory amounts. They do not depend on the ticket price.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Distance (great-circle)</th><th>EU261 — arrived 3 h or more late</th><th>UK261 — arrived 3 h or more late</th></tr></thead>
+        <tbody>
+          <tr><td>Up to 1,500 km</td><td>€250</td><td>£220</td></tr>
+          <tr><td>1,500 – 3,500 km</td><td>€400</td><td>£350</td></tr>
+          <tr><td>Over 3,500 km — delayed 3 to under 4 h</td><td>€300 (50% reduction)</td><td>£260 (50% reduction)</td></tr>
+          <tr><td>Over 3,500 km — delayed 4 h or more</td><td>€600</td><td>£520</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3" style="margin-top:14px">
+      <div class="tile"><h4>Which flights are covered</h4><p><b>EU261:</b> any flight departing from the EU / EEA / Switzerland, and flights arriving in the EU on an EU carrier. <b>UK261:</b> any flight departing the UK, and flights arriving in the UK on a UK carrier.</p></div>
+      <div class="tile"><h4>Cancellation</h4><p>Told 14 days or more before departure: no compensation (you get a refund or re-routing). Told later: compensation unless the airline re-routed you and you arrived within 2 h (up to 1,500 km), 3 h (1,500–3,500 km) or 4 h (over 3,500 km).</p></div>
+      <div class="tile"><h4>Extraordinary circumstances</h4><p>Airlines do not owe compensation when the disruption was caused by extraordinary circumstances they could not avoid — usually severe weather, an ATC or airport strike, a security closure or a bird strike. Technical faults, crew shortages and the airline's own staff strike usually do not count as extraordinary.</p></div>
+    </div>
+    <div class="note"><b>US DOT:</b> the United States has no federal law requiring cash compensation for a delayed flight. If a US airline cancels your flight or makes a significant schedule change and you do not accept the alternative, you are entitled to a full refund. For controllable delays each airline publishes what it promises (meals, hotel, ground transport) on the DOT Customer Service Dashboard. This page shows that guidance when your route is US-only or on a non-EU/UK carrier arriving in the US.</div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section id="limits">
+    <p class="kicker">Limits</p>
+    <h2>What this page is not</h2>
+    <div class="bounds">
+      <div class="bound"><b>Not legal advice</b><p>This is an educational estimate of how the published rules usually apply. Only an airline, a national enforcement body or a court can decide your actual claim. For a disputed or high-value case, consult a qualified adviser or one of the official enforcement bodies linked above.</p></div>
+      <div class="bound"><b>No guarantee of payment</b><p>The tool cannot know what evidence the airline holds, whether it will argue extraordinary circumstances, or whether your ticket terms add anything. An estimate is not a promise that you will be paid.</p></div>
+      <div class="bound"><b>Simplified for clarity</b><p>Real cases involve details this does not model: multiple legs on one ticket, mixed carriers, UK/EU connections, charter flights, pre-notified schedule changes, strike notice rules and national limitation periods. When in doubt, check the official source for your country.</p></div>
+      <div class="bound"><b>Nothing you type is sent</b><p>Routes, dates and names stay in this tab's memory only. No account, no cookie, no analytics, no storage. The claim e-mail is generated for you to copy — this page never sends an e-mail.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <p class="kicker">Pricing</p>
+    <h2>Free to check. A $9 claim pack if you want the paperwork done.</h2>
+    <div class="pricegrid">
+      <div class="price">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Free</div>
+        <div class="amt">$0</div>
+        <ul>
+          <li>EU261 / UK261 / US DOT coverage check</li>
+          <li>Statutory amount per passenger and in total</li>
+          <li>Ready-to-send claim e-mail you can copy</li>
+          <li>Links to official enforcement bodies</li>
+          <li>Nothing uploaded, no account</li>
+        </ul>
+        <span class="badge on">You are using it now</span>
+      </div>
+      <div class="price hot">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)">Claim letter pack</div>
+        <div class="amt">$9 <small>one-off</small></div>
+        <ul>
+          <li>A tailored PDF claim letter with the regulation articles, amounts and deadline filled in for your flight</li>
+          <li>A one-page evidence checklist and a follow-up letter for when the airline refuses or stays silent</li>
+          <li>The escalation template for your national enforcement body (EU NEB / UK CAA / US DOT)</li>
+          <li>One round of edits by e-mail; we confirm scope first and nothing is charged until you accept</li>
+        </ul>
+        <a class="btn gold" href="#request" onclick="pickPlan('Claim letter pack — $9 one-off')">Request the $9 claim pack</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REQUEST ================= -->
+  <section id="request">
+    <div class="request">
+      <p class="kicker">Request</p>
+      <h2 style="font-size:24px">Ask for the $9 claim pack, or tell us about a tricky case.</h2>
+      <p class="sub" style="color:#c3d0e2;margin-bottom:4px">The button below opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. This page sends nothing and stores nothing — you send the e-mail, and you keep the record of what you sent.</p>
+      <div class="rgrid" style="margin-top:14px">
+        <div>
+          <label class="f" for="rname">Your name</label>
+          <input id="rname" type="text" autocomplete="name" placeholder="Name">
+        </div>
+        <div>
+          <label class="f" for="remail">Your e-mail</label>
+          <input id="remail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="f" for="rroute">Route and flight date</label>
+          <input id="rroute" type="text" placeholder="e.g. LHR → JFK, 12 March 2026">
+        </div>
+        <div>
+          <label class="f" for="rplan">What you want</label>
+          <select id="rplan">
+            <option>Claim letter pack — $9 one-off</option>
+            <option>Check my tricky case (multi-leg, connection, refused claim)</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="f" for="rnotes">Anything else (optional)</label>
+          <textarea id="rnotes" placeholder="What the airline said, how late you arrived, the reason they gave."></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=Flight%20Delay%20Claim%20Checker%20request">Open the e-mail request</a>
+        <button class="btn" id="formCopyBtn" type="button">Copy the text instead</button>
+        <span class="copied" id="formMsg" aria-live="polite"></span>
+      </div>
+      <p class="formnote">A request is not a subscription and costs nothing. No card details are collected on this page — ever. Payment, if you go ahead, is by an e-mail invoice you pay after you accept the scope.</p>
+    </div>
+  </section>
+
+  <div class="also">
+    <b style="color:var(--text)">More free tools:</b>
+    <a href="passport-photo.html">Passport Photo Desk</a>
+    <a href="pdf-desk.html">Zero-Upload PDF Desk</a>
+    <a href="ats-match.html">ATS Resume Matcher</a>
+    <a href="index.html">All desks</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--dim)">FLIGHT DELAY CLAIM CHECKER</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Single HTML page — works offline. No cookies, no tracking, no network calls, nothing stored. Information only — not legal advice, and no outcome is guaranteed. Rules checked 2026-12-17.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- airports: code, name, lat, lon, zone ----------
+     zone: EU = EU / EEA / Switzerland (EU261 departure scope), UK, US, OTHER */
+  var AIRPORTS = [
+    /* EU / EEA / Switzerland */
+    ["AMS","Amsterdam Schiphol",52.3105,4.7683,"EU"],["CDG","Paris Charles de Gaulle",49.0097,2.5479,"EU"],
+    ["FRA","Frankfurt",50.0379,8.5622,"EU"],["MUC","Munich",48.3537,11.7750,"EU"],
+    ["BER","Berlin Brandenburg",52.3667,13.5033,"EU"],["MAD","Madrid Barajas",40.4936,-3.5668,"EU"],
+    ["BCN","Barcelona El Prat",41.2974,2.0833,"EU"],["FCO","Rome Fiumicino",41.8003,12.2389,"EU"],
+    ["MXP","Milan Malpensa",45.6306,8.7281,"EU"],["LIS","Lisbon",38.7742,-9.1342,"EU"],
+    ["VIE","Vienna",48.1103,16.5697,"EU"],["ZRH","Zurich",47.4647,8.5492,"EU"],
+    ["GVA","Geneva",46.2381,6.1089,"EU"],["BRU","Brussels",50.9014,4.4844,"EU"],
+    ["CPH","Copenhagen",55.6180,12.6508,"EU"],["ARN","Stockholm Arlanda",59.6519,17.9186,"EU"],
+    ["OSL","Oslo Gardermoen",60.1939,11.1004,"EU"],["HEL","Helsinki",60.3172,24.9633,"EU"],
+    ["DUB","Dublin",53.4264,-6.2499,"EU"],["KEF","Reykjavik Keflavik",63.9850,-22.6056,"EU"],
+    ["WAW","Warsaw",52.1657,20.9671,"EU"],["PRG","Prague",50.1008,14.2600,"EU"],
+    ["BUD","Budapest",47.4369,19.2556,"EU"],["OTP","Bucharest",44.5711,26.0858,"EU"],
+    ["SOF","Sofia",42.6952,23.4114,"EU"],["ATH","Athens",37.9364,23.9445,"EU"],
+    ["LCA","Larnaca",34.8751,33.6249,"EU"],["MLA","Malta",35.8575,14.4775,"EU"],
+    ["ZAG","Zagreb",45.7429,16.0688,"EU"],["LJU","Ljubljana",46.2237,14.4576,"EU"],
+    ["TLL","Tallinn",59.4133,24.8328,"EU"],["RIX","Riga",56.9236,23.9711,"EU"],
+    ["VNO","Vilnius",54.6372,25.2858,"EU"],["BTS","Bratislava",48.1702,17.2127,"EU"],
+    ["NCE","Nice",43.6584,7.2159,"EU"],["LUX","Luxembourg",49.6233,6.2044,"EU"],
+    /* United Kingdom */
+    ["LHR","London Heathrow",51.4700,-0.4543,"UK"],["LGW","London Gatwick",51.1537,-0.1821,"UK"],
+    ["STN","London Stansted",51.8850,0.2350,"UK"],["LTN","London Luton",51.8747,-0.3683,"UK"],
+    ["MAN","Manchester",53.3537,-2.2750,"UK"],["BHX","Birmingham",52.4539,-1.7480,"UK"],
+    ["EDI","Edinburgh",55.9500,-3.3725,"UK"],["GLA","Glasgow",55.8719,-4.4331,"UK"],
+    ["BRS","Bristol",51.3827,-2.7191,"UK"],["BFS","Belfast International",54.6575,-6.2158,"UK"],
+    ["NCL","Newcastle",55.0375,-1.6917,"UK"],
+    /* United States */
+    ["JFK","New York JFK",40.6413,-73.7781,"US"],["EWR","Newark",40.6895,-74.1745,"US"],
+    ["LAX","Los Angeles",33.9416,-118.4085,"US"],["ORD","Chicago O'Hare",41.9742,-87.9073,"US"],
+    ["SFO","San Francisco",37.6213,-122.3790,"US"],["MIA","Miami",25.7959,-80.2870,"US"],
+    ["BOS","Boston Logan",42.3656,-71.0096,"US"],["ATL","Atlanta",33.6407,-84.4277,"US"],
+    ["DFW","Dallas Fort Worth",32.8998,-97.0403,"US"],["SEA","Seattle",47.4502,-122.3088,"US"],
+    ["IAD","Washington Dulles",38.9531,-77.4565,"US"],["IAH","Houston George Bush",29.9902,-95.3368,"US"],
+    ["DEN","Denver",39.8561,-104.6737,"US"],["LAS","Las Vegas",36.0840,-115.1537,"US"],
+    ["MCO","Orlando",28.4312,-81.3081,"US"],["DTW","Detroit",42.2162,-83.3554,"US"],
+    ["PHX","Phoenix",33.4342,-112.0116,"US"],["MSP","Minneapolis",44.8848,-93.2223,"US"],
+    ["CLT","Charlotte",35.2144,-80.9473,"US"],["SAN","San Diego",32.7338,-117.1933,"US"],
+    ["HNL","Honolulu",21.3187,-157.9225,"US"],["SJU","San Juan",18.4394,-66.0018,"US"],
+    /* Rest of world */
+    ["YYZ","Toronto",43.6777,-79.6248,"OTHER"],["YVR","Vancouver",49.1967,-123.1815,"OTHER"],
+    ["YUL","Montreal",45.4706,-73.7408,"OTHER"],["MEX","Mexico City",19.4361,-99.0719,"OTHER"],
+    ["CUN","Cancun",21.0365,-86.8771,"OTHER"],["GRU","Sao Paulo",-23.4356,-46.4731,"OTHER"],
+    ["EZE","Buenos Aires",-34.8222,-58.5358,"OTHER"],["BOG","Bogota",4.7016,-74.1469,"OTHER"],
+    ["LIM","Lima",-12.0219,-77.1143,"OTHER"],["SCL","Santiago",-33.3930,-70.7858,"OTHER"],
+    ["DXB","Dubai",25.2532,55.3657,"OTHER"],["AUH","Abu Dhabi",24.4330,54.6511,"OTHER"],
+    ["DOH","Doha",25.2731,51.6081,"OTHER"],["RUH","Riyadh",24.9576,46.6988,"OTHER"],
+    ["JED","Jeddah",21.6796,39.1565,"OTHER"],["TLV","Tel Aviv",32.0114,34.8867,"OTHER"],
+    ["CAI","Cairo",30.1219,31.4056,"OTHER"],["JNB","Johannesburg",-26.1367,28.2411,"OTHER"],
+    ["CPT","Cape Town",-33.9715,18.6021,"OTHER"],["LOS","Lagos",6.5774,3.3212,"OTHER"],
+    ["NBO","Nairobi",-1.3192,36.9278,"OTHER"],["ADD","Addis Ababa",8.9779,38.7993,"OTHER"],
+    ["DEL","Delhi",28.5562,77.1000,"OTHER"],["BOM","Mumbai",19.0896,72.8656,"OTHER"],
+    ["BLR","Bengaluru",13.1986,77.7066,"OTHER"],["MAA","Chennai",12.9941,80.1709,"OTHER"],
+    ["CCU","Kolkata",22.6547,88.4467,"OTHER"],["KHI","Karachi",24.9065,67.1608,"OTHER"],
+    ["DAC","Dhaka",23.8433,90.3978,"OTHER"],["CMB","Colombo",7.1808,79.8841,"OTHER"],
+    ["KTM","Kathmandu",27.6966,85.3591,"OTHER"],["BKK","Bangkok",13.6900,100.7501,"OTHER"],
+    ["SIN","Singapore",1.3644,103.9915,"OTHER"],["KUL","Kuala Lumpur",2.7456,101.7099,"OTHER"],
+    ["CGK","Jakarta",-6.1256,106.6559,"OTHER"],["MNL","Manila",14.5086,121.0194,"OTHER"],
+    ["HAN","Hanoi",21.2212,105.8072,"OTHER"],["SGN","Ho Chi Minh City",10.8188,106.6520,"OTHER"],
+    ["HKG","Hong Kong",22.3080,113.9185,"OTHER"],["TPE","Taipei",25.0777,121.2328,"OTHER"],
+    ["PEK","Beijing Capital",40.0799,116.6031,"OTHER"],["PVG","Shanghai Pudong",31.1443,121.8083,"OTHER"],
+    ["CAN","Guangzhou",23.3924,113.2988,"OTHER"],["NRT","Tokyo Narita",35.7720,140.3929,"OTHER"],
+    ["HND","Tokyo Haneda",35.5494,139.7798,"OTHER"],["KIX","Osaka Kansai",34.4273,135.2441,"OTHER"],
+    ["ICN","Seoul Incheon",37.4602,126.4407,"OTHER"],["GMP","Seoul Gimpo",37.5583,126.7906,"OTHER"],
+    ["SYD","Sydney",-33.9399,151.1753,"OTHER"],["MEL","Melbourne",-37.6690,144.8410,"OTHER"],
+    ["BNE","Brisbane",-27.3842,153.1175,"OTHER"],["PER","Perth",-31.9403,115.9669,"OTHER"],
+    ["AKL","Auckland",-37.0082,174.7850,"OTHER"],["CHC","Christchurch",-43.4894,172.5321,"OTHER"],
+    ["IST","Istanbul",41.2753,28.7519,"OTHER"],["TSE","Nur-Sultan",51.0222,71.4669,"OTHER"],
+    ["ALA","Almaty",43.3521,77.0405,"OTHER"],["TAS","Tashkent",41.2579,69.2812,"OTHER"]
+  ];
+  var AP = {};
+  AIRPORTS.forEach(function(a){ AP[a[0]] = { code:a[0], name:a[1], lat:a[2], lon:a[3], zone:a[4] }; });
+
+  var GROUPS = [
+    { key:"EU", label:"EU / EEA / Switzerland" },
+    { key:"UK", label:"United Kingdom" },
+    { key:"US", label:"United States" },
+    { key:"OTHER", label:"Rest of world" }
+  ];
+
+  function buildSelects(){
+    ["from","to"].forEach(function(id){
+      var sel = $(id);
+      GROUPS.forEach(function(g){
+        var og = document.createElement("optgroup");
+        og.label = g.label;
+        AIRPORTS.filter(function(a){ return a[4] === g.key; }).forEach(function(a){
+          var o = document.createElement("option");
+          o.value = a[0];
+          o.textContent = a[0] + " — " + a[1];
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+      var other = document.createElement("option");
+      other.value = "__other__";
+      other.textContent = "Not listed — I will enter the distance";
+      sel.appendChild(other);
+    });
+    $("from").value = "LHR";
+    $("to").value = "JFK";
+  }
+
+  function haversine(a, b){
+    var R = 6371; /* km */
+    var toRad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * toRad;
+    var dLon = (b.lon - a.lon) * toRad;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * toRad) * Math.cos(b.lat * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(2 * R * Math.asin(Math.min(1, Math.sqrt(s))));
+  }
+
+  function currentRoute(){
+    var fc = $("from").value, tc = $("to").value;
+    var manual = fc === "__other__" || tc === "__other__";
+    $("manualWrap").hidden = !manual;
+    if (manual){
+      var d = Math.round(Number($("dist").value) || 0);
+      $("distInfo").innerHTML = "Distance: <b>" + fmt(d) + " km</b> (entered by hand)" +
+        (fc !== "__other__" ? " · from " + fc + " (" + AP[fc].zone + ")" : "") + (tc !== "__other__" ? " · to " + tc + " (" + AP[tc].zone + ")" : "");
+      return { dist:d, from: fc === "__other__" ? null : AP[fc], to: tc === "__other__" ? null : AP[tc] };
+    }
+    var a = AP[fc], b = AP[tc];
+    var dist = haversine(a, b);
+    $("distInfo").innerHTML = a.code + " → " + b.code + " · <b>" + fmt(dist) + " km</b> great-circle";
+    return { dist:dist, from:a, to:b };
+  }
+
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  /* ---------- reason assessments ---------- */
+  var REASON = {
+    tech:  { label:"Technical fault or maintenance", cls:"notexempt",
+             note:"A technical problem is generally <b>not</b> an extraordinary circumstance (CJEU C-257/14, van der Lans). Airlines sometimes argue a hidden manufacturing defect — ask for the engineer's report." },
+    crew:  { label:"Crew shortage or scheduling", cls:"notexempt",
+             note:"Crew rosters are part of an airline's normal operations and are usually <b>not</b> an extraordinary circumstance." },
+    airline_strike: { label:"Airline's own staff strike", cls:"notexempt",
+             note:"A strike by the airline's own staff is generally <b>not</b> an extraordinary circumstance (CJEU C-195/17)." },
+    weather: { label:"Severe weather", cls:"exempt",
+             note:"Severe weather is the classic extraordinary circumstance — but only if the airline can show the specific flight could not have operated safely even with all reasonable measures. Ordinary fog or a routine storm may not be enough." },
+    atc_strike: { label:"Air traffic control or airport staff strike", cls:"exempt",
+             note:"An ATC or airport staff strike is usually treated as an extraordinary circumstance outside the airline's control." },
+    atc: { label:"Air traffic restrictions or airspace closure", cls:"exempt",
+             note:"Air traffic restrictions and airspace closures imposed by authorities are usually extraordinary circumstances." },
+    airport: { label:"Airport or runway closure", cls:"exempt",
+             note:"A closure of the airport or runway imposed by the authorities is usually an extraordinary circumstance." },
+    security: { label:"Security alert or police closure", cls:"exempt",
+             note:"A security alert or police closure is usually an extraordinary circumstance." },
+    bird: { label:"Bird strike or foreign object damage", cls:"exempt",
+             note:"A bird strike is an extraordinary circumstance (CJEU C-315/15) — the airline does not have to pay fixed compensation for the delay it causes." },
+    passenger: { label:"Your own lateness or a missed connection on a separate ticket", cls:"self",
+             note:"If the delay was caused by you (late at the gate, a connection on a separate ticket), the airline does not owe fixed compensation under EU261 or UK261." },
+    unknown: { label:"Not told / no reason given", cls:"unknown",
+             note:"Ask the airline in writing for the reason. If it turns out to be technical, crew-related or the airline's own strike, compensation is likely. If it was weather or an ATC strike, it is not." }
+  };
+
+  var SCHEMES = {
+    EU261: { name:"EU Regulation 261/2004 (EU261)", currency:"€", amounts:[250,400,600], short:"EU261",
+             ref:"Regulation (EC) No 261/2004, Articles 5–7" },
+    UK261: { name:"UK261 (Air Passenger Rights retained rules)", currency:"£", amounts:[220,350,520], short:"UK261",
+             ref:"UK Air Passenger Rights — Regulation 261/2004 as retained in UK law" }
+  };
+
+  function thresholds(band){ return [2,3,4][band]; }
+
+  function bandOf(dist){
+    if (dist <= 1500) return 0;
+    if (dist <= 3500) return 1;
+    return 2;
+  }
+  function bandLabel(band){
+    return band === 0 ? "Up to 1,500 km" : band === 1 ? "1,500 – 3,500 km" : "Over 3,500 km";
+  }
+
+  /* ---------- evaluate ---------- */
+  function evaluate(){
+    var route = currentRoute();
+    var dist = route.dist;
+    if (!dist || dist < 1){ $("toolMsg").textContent = "Enter the distance between the two airports."; return null; }
+    var from = route.from, to = route.to;
+    var depZone = from ? from.zone : null, arrZone = to ? to.zone : null;
+    var carrier = $("carrier").value;
+    var kind = $("kind").value;
+    var pax = Math.max(1, Math.min(9, Number($("pax").value) || 1));
+
+    /* which scheme applies? */
+    var schemeKey = null;
+    if (depZone === "EU") schemeKey = "EU261";
+    else if (arrZone === "EU" && carrier === "eu") schemeKey = "EU261";
+    else if (depZone === "UK") schemeKey = "UK261";
+    else if (arrZone === "UK" && carrier === "uk") schemeKey = "UK261";
+
+    if (!schemeKey){
+      return renderNotCovered(dist, from, to, depZone, arrZone, carrier, kind, pax);
+    }
+
+    var S = SCHEMES[schemeKey];
+    var band = bandOf(dist);
+    var amount = S.amounts[band];
+    var reason = kind === "cancel" ? $("reason2").value : $("reason").value;
+    var R = REASON[reason];
+
+    var eligible = "yes", eligibleNote = "";
+    var delay = 0, reduction = false;
+
+    if (kind === "delay"){
+      delay = Number($("delayH").value) || 0;
+      if (delay < 3){
+        eligible = "no"; eligibleNote = "You arrived " + delay + " h late. The threshold is 3 hours or more at the final destination.";
+      } else {
+        if (band === 2 && delay < 4){ reduction = true; amount = Math.round(amount / 2); }
+        eligibleNote = "Arrived " + delay + " h late — at or above the 3-hour threshold.";
+      }
+    } else if (kind === "cancel"){
+      var notice = Number($("noticeDays").value);
+      if (isNaN(notice)) notice = 0;
+      var reh = Number($("rerouteH").value) || 0;
+      var th = thresholds(band);
+      if (notice >= 14){
+        eligible = "no"; eligibleNote = "You were told " + notice + " days before departure. With 14 days or more notice the airline owes no fixed compensation — only a refund or re-routing.";
+      } else if (reh > 0 && reh < th){
+        eligible = "no"; eligibleNote = "You were re-routed and arrived " + reh + " h late, which is under the " + th + "-hour threshold for this distance. No fixed compensation, but you can still claim a refund of any extra costs.";
+      } else if (reh > 0){
+        eligibleNote = "Told " + notice + " day" + (notice === 1 ? "" : "s") + " before departure; re-routed with " + reh + " h arrival delay — above the " + th + "-hour threshold.";
+      } else {
+        eligibleNote = "Told " + notice + " day" + (notice === 1 ? "" : "s") + " before departure, with no alternative flight offered in time.";
+      }
+    } else { /* denied boarding */
+      eligibleNote = "Denied boarding is treated like a cancellation when no volunteers were found — you are entitled to compensation unless you volunteered your seat.";
+      if (band === 2) eligibleNote += " On a flight over 3,500 km, compensation may be halved if you were re-routed and arrived less than 4 hours late.";
+    }
+
+    /* reason layer */
+    var verdictClass = "good", verdictTitle = "", verdictSub = "";
+    if (eligible === "no"){
+      verdictClass = "bad";
+      verdictTitle = "No fixed compensation under " + S.short;
+    } else if (R.cls === "self"){
+      eligible = "no"; verdictClass = "bad";
+      verdictTitle = "No compensation — the delay was not the airline's responsibility";
+    } else if (R.cls === "exempt"){
+      eligible = "unlikely"; verdictClass = "mid";
+      verdictTitle = "Probably not eligible — this reason is usually an extraordinary circumstance";
+    } else if (R.cls === "unknown"){
+      eligible = "uncertain"; verdictClass = "mid";
+      verdictTitle = "Uncertain — the airline gave no reason";
+    } else {
+      verdictClass = "good";
+      verdictTitle = "Likely eligible — " + S.short + " applies";
+    }
+
+    var amountPer = amount, total = amountPer * pax;
+    var currency = S.currency;
+
+    /* headline number */
+    if (eligible === "no") { $("amountBig").innerHTML = currency + "0 <small>per passenger</small>"; }
+    else if (eligible === "unlikely" || eligible === "uncertain"){ $("amountBig").innerHTML = currency + fmt(amountPer) + " <small>per passenger · if compensation is owed</small>"; }
+    else { $("amountBig").innerHTML = currency + fmt(amountPer) + " <small>per passenger · " + currency + fmt(total) + " total</small>"; }
+
+    $("vtitle").textContent = verdictTitle;
+    $("vsub").textContent = eligibleNote + " " + (eligible === "no" ? "" : (R.cls === "exempt" ? "The airline will likely refuse; you can still claim and ask it to prove the circumstances were unavoidable. " : ""));
+    $("verdictCard").className = "verdict " + verdictClass;
+
+    /* breakdown */
+    var rows = [];
+    var routeTxt = (from ? from.code : "?") + " → " + (to ? to.code : "?");
+    rows.push(["Route", routeTxt]);
+    rows.push(["Distance (great-circle)", fmt(dist) + " km"]);
+    rows.push(["Rule that applies", S.name]);
+    rows.push(["Distance band", bandLabel(band)]);
+    rows.push(["Compensation per passenger", currency + fmt(amountPer) + (reduction ? " (50% reduction)" : "")]);
+    rows.push(["Passengers", "× " + pax]);
+    rows.push(["Total claim", currency + fmt(total)]);
+    if (reduction) rows.push(["Why reduced", "Over 3,500 km and arrived under 4 h late — the rule halves the amount in this case"]);
+    rows.push(["Reason given", R.label]);
+    rows.push(["Your claim looks", eligible === "yes" ? "Eligible (likely)" : eligible === "unlikely" ? "Not eligible (likely extraordinary)" : eligible === "uncertain" ? "Uncertain — ask for the reason" : "Not eligible"]);
+
+    var tb = document.querySelector("#breakdown tbody");
+    tb.innerHTML = "";
+    rows.forEach(function(r, i){
+      var tr = document.createElement("tr");
+      var isTotal = r[0] === "Total claim";
+      tr.innerHTML = "<th scope='row' style='background:transparent;font-family:inherit;letter-spacing:0;text-transform:none;font-size:13px;color:var(--dim);font-weight:500;white-space:normal'>" + esc(r[0]) + "</th>" +
+        "<td class='" + (isTotal ? "tot" : "") + "'>" + esc(r[1]) + "</td>";
+      if (isTotal){ tr.children[0].style.color = "#fff"; tr.children[0].style.fontWeight = "700"; }
+      tb.appendChild(tr);
+    });
+
+    /* reason note */
+    var reasonCls = R.cls === "notexempt" ? "default" : R.cls === "unknown" ? "default" : R.cls === "self" ? "default" : "default";
+    $("reasonNote").innerHTML = "<b>Reason assessment — " + esc(R.label) + ":</b> " + R.note +
+      (eligible === "no" ? "" : " <br><b>Reminder:</b> the airline bears the burden of proving an extraordinary circumstance, and it must also show it took all reasonable measures to avoid the delay.");
+
+    /* next steps */
+    var steps = [];
+    if (eligible === "no"){
+      steps.push("<b>If the flight was cancelled or you were re-routed</b>, you can still ask for a full refund of the ticket, or a refund of reasonable extra costs (hotel, meals, calls) if you were left waiting — keep every receipt.");
+      steps.push("<b>Read the airline's reply</b> carefully: if it cites a reason you believe is wrong, ask for the specific evidence.");
+    } else if (eligible === "unlikely"){
+      steps.push("<b>Still claim in writing</b> — the airline has to prove the extraordinary circumstance and that it took every reasonable measure. Ask for the exact reason in writing if it has not given one.");
+      steps.push("<b>Escalate to the enforcement body</b> for your country if the airline refuses without evidence.");
+    } else {
+      steps.push("<b>Send the claim e-mail below</b> to the airline's customer relations address (not just the web form) and keep a copy. Do it as soon as you can — the time limit varies by country (commonly 2–3 years from the flight date).");
+      steps.push("<b>Attach your booking confirmation, boarding pass and a screenshot of the arrival time</b> (from the airport board, the airline's app or a flight-tracking site).");
+      steps.push("<b>Give the airline 4–8 weeks.</b> If it refuses or stays silent, escalate to the national enforcement body (EU), the UK CAA or the US DOT — links below.");
+      steps.push("<b>Optional: a claim service</b> such as AirHelp will handle the case for a share of the payout (often 25–35%). The free route above is usually faster to understand; read their fee and terms before you sign.");
+    }
+    $("steps").innerHTML = steps.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+
+    /* evidence */
+    var ev = ["Booking confirmation and the e-ticket (passenger names, booking reference)",
+              "Boarding pass or a screenshot of the airline app / e-mail",
+              "Proof of the arrival time — airport screen photo, flight-tracker screenshot, or the airline's own notice",
+              "Any message from the airline stating the reason for the delay or cancellation",
+              "Receipts for hotel, meals and transport if you had to stay overnight",
+              "The claim e-mail and the airline's reply (keep the full e-mail threads)"];
+    $("evidence").innerHTML = ev.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
+
+    /* links */
+    var links = [];
+    if (schemeKey === "EU261"){
+      links.push(["EUR-Lex — Regulation (EC) No 261/2004", "The full text of EU261 on the official EU law site.", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261"]);
+      links.push(["European Commission — air passenger rights", "Your rights, the national enforcement bodies (NEB) list and the official complaint route.", "https://transport.ec.europa.eu/topics/transport-rights/passenger-rights_en"]);
+    } else {
+      links.push(["UK Civil Aviation Authority — passenger advice", "How to claim and how to escalate to the CAA in the UK.", "https://www.caa.co.uk/passengers/"]);
+      links.push(["GOV.UK — Flight delays and cancellations", "The UK government guide to UK261 rights.", "https://www.gov.uk/flight-delays"]);
+    }
+    links.push(["US DOT — Airline customer service dashboard", "What each US airline promises for controllable cancellations and delays (meals, hotel, rebooking).", "https://www.transportation.gov/airconsumer/airline-customer-service-dashboard"]);
+    links.push(["AirHelp — claim service (third party)", "A commercial service that takes a fee from the payout. Optional — the free claim letter above works without them.", "https://www.airhelp.com/"]);
+    $("links").innerHTML = links.map(function(l){
+      return '<a class="linkcard" href="' + l[2] + '" target="_blank" rel="noopener"><b>' + esc(l[0]) + ' ↗</b><span>' + esc(l[1]) + '</span></a>';
+    }).join("");
+    $("affNote").textContent = "AirHelp and similar claim firms are independent businesses — if you use one, their fee and terms apply. Nothing on this page is a paid placement unless labelled.";
+
+    /* letter */
+    $("letterBox").hidden = false;
+    var d = $("fdate").value ? formatDate($("fdate").value) : "[flight date]";
+    var fn = $("fnum").value.trim() || "[flight number]";
+    var br = $("bref").value.trim() || "[booking reference]";
+    var pn = $("pname").value.trim() || "[your full name]";
+    var dfc = from ? (from.code + " — " + from.name) : "[departure airport]";
+    var dtc = to ? (to.code + " — " + to.name) : "[arrival airport]";
+    var L = [];
+    L.push("Subject: " + S.short + " compensation claim — " + fn + ", " + d + ", " + (from ? from.code : "[origin]") + " → " + (to ? to.code : "[destination]"));
+    L.push("");
+    L.push("Dear Customer Relations team,");
+    L.push("");
+    L.push("I am writing to claim fixed compensation under " + S.name + " for flight " + fn + " on " + d + " from " + dfc + " to " + dtc + ", booked under reference " + br + ".");
+    L.push("");
+    if (kind === "delay"){
+      L.push("My flight arrived " + $("delayH").value + " hours late at its final destination. The delay was " + R.label.toLowerCase() + ".");
+    } else if (kind === "cancel"){
+      L.push("My flight was cancelled and I was told " + $("noticeDays").value + " day(s) before departure." +
+        ((Number($("rerouteH").value) || 0) > 0 ? " I was re-routed and arrived " + $("rerouteH").value + " hours later than my original arrival time." : " No alternative flight was offered in time."));
+      L.push("The reason given was " + R.label.toLowerCase() + ".");
+    } else {
+      L.push("I was denied boarding on this flight, and I did not volunteer to give up my seat.");
+    }
+    L.push("");
+    L.push("Under the regulation I am entitled to " + currency + amountPer + " per passenger for a flight in the " + bandLabel(band).toLowerCase() + " band. There were " + pax + " passenger(s) on this booking, so the total claim is " + currency + total + ".");
+    L.push("");
+    L.push("I believe the disruption was not caused by extraordinary circumstances, or that the airline did not take all reasonable measures to avoid it. I attach my booking confirmation, boarding pass and evidence of the arrival time.");
+    L.push("");
+    L.push("Please pay " + currency + total + " within 14 days, or reply with your reasons if you refuse this claim. I am happy to provide payment details once you confirm the amount you will pay.");
+    L.push("");
+    L.push("Yours faithfully,");
+    L.push(pn);
+    L.push("");
+    $("letter").value = L.join("\n");
+
+    $("res").hidden = false;
+    return true;
+  }
+
+  function formatDate(iso){
+    try {
+      var d = new Date(iso + "T12:00:00");
+      return d.toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" });
+    } catch (e){ return iso; }
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ---------- US DOT / out of scope ---------- */
+  function renderNotCovered(dist, from, to, depZone, arrZone, carrier, kind, pax){
+    var usTouch = depZone === "US" || arrZone === "US";
+    if (usTouch){
+      $("verdictCard").className = "verdict mid";
+      $("amountBig").innerHTML = "US DOT <small>no fixed cash compensation for delays</small>";
+      $("vtitle").textContent = "EU261 / UK261 does not apply to this route — here is what US DOT rules say";
+      $("vsub").textContent = "The United States has no federal law that requires cash compensation for a delayed domestic or international flight. " +
+        (kind === "delay" ? "If your flight was controllable and delayed, check the airline's dashboard promise (meals, hotel, ground transport)."
+          : "If the airline cancelled your flight or made a significant schedule change and you do not accept the alternative, you are entitled to a full refund — even on a non-refundable ticket.");
+      var tb = document.querySelector("#breakdown tbody");
+      tb.innerHTML = "";
+      var why;
+      if (depZone === "US") why = "The flight leaves the US. EU261 covers flights leaving the EU / EEA / Switzerland and flights arriving in the EU on an EU carrier; UK261 covers flights leaving the UK and flights arriving in the UK on a UK carrier. This flight does neither.";
+      else why = "The flight arrives in the US on an airline that is not an EU or UK carrier. EU261 needs an EU carrier when the flight arrives in the EU, and UK261 needs a UK carrier when it arrives in the UK.";
+      var rows = [
+        ["Route", (from ? from.code : "?") + " → " + (to ? to.code : "?")],
+        ["Distance", fmt(dist) + " km"],
+        ["Why EU261 / UK261 does not apply", why],
+        ["US DOT — delay", "No fixed cash compensation. Airline dashboard commitments apply to controllable delays."],
+        ["US DOT — cancellation", "Full refund if the airline cancels or makes a significant change and you decline the alternative."],
+        ["Next step", "File a complaint with the US DOT or check the airline dashboard (links below)"]
+      ];
+      rows.forEach(function(r){
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<th scope='row' style='background:transparent;font-family:inherit;letter-spacing:0;text-transform:none;font-size:13px;color:var(--dim);font-weight:500;white-space:normal'>" + esc(r[0]) + "</th><td style='text-align:left;white-space:normal'>" + esc(r[1]) + "</td>";
+        tb.appendChild(tr);
+      });
+      $("reasonNote").innerHTML = "<b>US DOT dashboard (2024 rule):</b> airlines commit in writing to meals, hotel accommodation and ground transport for controllable cancellations and delays, and to rebooking on the same or a partner airline. A refund is owed if the airline cancels or significantly changes the schedule and you choose not to travel.";
+      $("steps").innerHTML = [
+        "<b>Check the airline's promise</b> on the US DOT Customer Service Dashboard (link below) — if the delay is controllable (mechanical, crew, scheduling) the airline has committed to specific care.",
+        "<b>For a cancellation or big schedule change</b>, ask for a full refund to your original form of payment — a voucher is not a refund unless you accept it.",
+        "<b>Keep receipts</b> for meals, hotel and transport and ask the airline to reimburse what its policy promises.",
+        "<b>Unresolved?</b> File a complaint with the US DOT Aviation Consumer Protection office (link below)."
+      ].map(function(s){ return "<li>" + s + "</li>"; }).join("");
+      $("evidence").innerHTML = ["Booking confirmation and e-ticket", "Boarding pass or app screenshot", "Airline's cancellation or delay notice", "Receipts for meals, hotel and ground transport", "Screenshots of the airline's dashboard promise"].map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
+      $("links").innerHTML = [
+        ["US DOT — Airline customer service dashboard", "What each airline promises for controllable cancellations and delays.", "https://www.transportation.gov/airconsumer/airline-customer-service-dashboard"],
+        ["US DOT — File a consumer complaint", "Official complaint form for delayed or cancelled US flights.", "https://www.transportation.gov/airconsumer/file-consumer-complaint"]
+      ].map(function(l){ return '<a class="linkcard" href="' + l[2] + '" target="_blank" rel="noopener"><b>' + esc(l[0]) + ' ↗</b><span>' + esc(l[1]) + '</span></a>'; }).join("");
+      $("affNote").textContent = "No US agency awards fixed cash compensation for delay; do not pay a service for a promise of it.";
+      $("letterBox").hidden = true;
+      $("res").hidden = false;
+      return true;
+    }
+
+    $("verdictCard").className = "verdict bad";
+    $("amountBig").innerHTML = "Not covered <small>by EU261 / UK261</small>";
+    $("vtitle").textContent = "This route is outside EU261 and UK261";
+    $("vsub").textContent = "EU261 covers flights leaving the EU / EEA / Switzerland and flights arriving in the EU on an EU carrier. UK261 covers flights leaving the UK and flights arriving in the UK on a UK carrier. For your route, check the rules of the country of departure, the airline's conditions of carriage and your travel insurance.";
+    var tb2 = document.querySelector("#breakdown tbody");
+    tb2.innerHTML = "";
+    [["Route", (from ? from.code : "?") + " → " + (to ? to.code : "?")], ["Distance", fmt(dist) + " km"], ["EU261 / UK261", "Not applicable on these facts"], ["What to check instead", "Local passenger-rights rules, conditions of carriage, travel insurance"]].forEach(function(r){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<th scope='row' style='background:transparent;font-family:inherit;letter-spacing:0;text-transform:none;font-size:13px;color:var(--dim);font-weight:500;white-space:normal'>" + esc(r[0]) + "</th><td style='text-align:left;white-space:normal'>" + esc(r[1]) + "</td>";
+      tb2.appendChild(tr);
+    });
+    $("reasonNote").innerHTML = "<b>Tip:</b> if your trip connects through an EU or UK airport on one ticket, the rules can still apply to the whole journey — check the whole itinerary, not just one leg.";
+    $("steps").innerHTML = ["Read the airline's conditions of carriage for its delay and cancellation policy.", "Check your travel insurance for delay cover.", "If an EU or UK airport was your departure point or connection, re-check the route on this page."].map(function(s){ return "<li>" + s + "</li>"; }).join("");
+    $("evidence").innerHTML = ["Booking confirmation", "Boarding pass", "Airline's notice about the delay or cancellation", "Receipts for extra costs"];
+    $("links").innerHTML = '<a class="linkcard" href="https://transport.ec.europa.eu/topics/transport-rights/passenger-rights_en" target="_blank" rel="noopener"><b>European Commission — passenger rights ↗</b><span>Which rules apply on which routes.</span></a><a class="linkcard" href="https://www.caa.co.uk/passengers/" target="_blank" rel="noopener"><b>UK CAA — passenger advice ↗</b><span>UK261 routes and how to claim.</span></a>';
+    $("affNote").textContent = "";
+    $("letterBox").hidden = true;
+    $("res").hidden = false;
+    return true;
+  }
+
+  /* ---------- wire up ---------- */
+  buildSelects();
+  currentRoute();
+
+  ["from","to","dist"].forEach(function(id){ $(id).addEventListener("input", currentRoute); $(id).addEventListener("change", currentRoute); });
+  $("kind").addEventListener("change", function(){
+    var cancel = this.value === "cancel";
+    $("cancelRow").hidden = !cancel;
+    $("delayRow").hidden = cancel;
+  });
+
+  $("checkBtn").addEventListener("click", function(){
+    try {
+      var ok = evaluate();
+      if (ok){
+        $("toolMsg").textContent = "";
+        $("res").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } catch (err){
+      $("toolMsg").textContent = "Something went wrong: " + ((err && err.message) || err);
+    }
+  });
+
+  $("clearBtn").addEventListener("click", function(){
+    $("res").hidden = true;
+    $("fdate").value = ""; $("fnum").value = ""; $("bref").value = ""; $("pname").value = "";
+    $("delayH").value = 4; $("noticeDays").value = 2; $("rerouteH").value = 0; $("pax").value = 1;
+    $("kind").value = "delay"; $("cancelRow").hidden = true; $("delayRow").hidden = false;
+    $("reason").value = "unknown"; $("reason2").value = "unknown";
+    $("toolMsg").textContent = "Cleared.";
+  });
+
+  $("copyLetter").addEventListener("click", function(){
+    var t = $("letter").value || "";
+    function ok(){ $("letterMsg").textContent = "Copied."; }
+    function fb(){
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e){ $("letterMsg").textContent = "Copy failed — select the text manually."; }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(ok, fb);
+    } else fb();
+  });
+
+  /* ---------- request form ---------- */
+  window.pickPlan = function(label){
+    var sel = $("rplan");
+    for (var i = 0; i < sel.options.length; i++){
+      if (sel.options[i].text === label || sel.options[i].text.indexOf(label.split(" — ")[0]) === 0){ sel.selectedIndex = i; break; }
+    }
+    syncMail();
+  };
+  function requestText(){
+    var L = [];
+    L.push("Flight Delay Claim Checker — request");
+    L.push("Name: " + ($("rname").value || "(not given)"));
+    L.push("E-mail: " + ($("remail").value || "(not given)"));
+    L.push("Route and flight date: " + ($("rroute").value || "(not given)"));
+    L.push("What I want: " + $("rplan").value);
+    L.push("Notes: " + ($("rnotes").value || "(none)"));
+    return L.join("\n");
+  }
+  function syncMail(){
+    var subject = "Flight Delay Claim Checker request — " + $("rplan").value;
+    $("mailBtn").href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(requestText());
+  }
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ $("formMsg").textContent = "Copied."; }, function(){ fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); $("formMsg").textContent = "Copied."; }
+    catch (e) { $("formMsg").textContent = "Copy failed — select the text manually."; }
+    ta.remove();
+  }
+  $("formCopyBtn").addEventListener("click", function(){ copyText(requestText()); });
+  ["rname","remail","rroute","rnotes"].forEach(function(id){ $(id).addEventListener("input", syncMail); });
+  $("rplan").addEventListener("change", syncMail);
+  syncMail();
+})();
+</script>
+</body>
+</html>

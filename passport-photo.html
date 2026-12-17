@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Photo Desk — free passport &amp; visa photo cropper (US, EU, UK, Japan, Korea, India) | HyeungUk Lee</title>
+<meta name="description" content="Crop a passport or visa photo to the official size in your browser: 12 built-in specifications, a head-height guide, a 300 dpi download and a 4×6 print sheet. Your photo is never uploaded.">
+<style>
+  :root{
+    --bg:#07101d; --panel:#0d1a2c; --panel2:#12233a; --line:#213651; --line2:#2c4666;
+    --text:#eaf1fb; --dim:#92a6be; --dim2:#6d829c;
+    --sky:#38bdf8; --sky-dim:rgba(56,189,248,.12); --sky-line:rgba(56,189,248,.38);
+    --gold:#f5c26b; --gold-dim:rgba(245,194,107,.12);
+    --green:#4ade80; --green-dim:rgba(74,222,128,.12); --green-line:rgba(74,222,128,.35);
+    --amber:#fbbf24; --red:#f87171;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--sky);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+  header.hero{
+    position:relative;overflow:hidden;padding:20px 0 30px;border-bottom:1px solid var(--line);
+    background:radial-gradient(620px 300px at 85% -10%,rgba(56,189,248,.18),transparent 70%),
+               radial-gradient(420px 240px at 5% 0%,rgba(245,194,107,.10),transparent 70%),
+               linear-gradient(180deg,#0a1526,#07101d);
+  }
+  .topline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  .topline .dot{color:var(--sky)}
+  h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:22px 0 10px;max-width:760px}
+  @media (max-width:600px){h1{font-size:24px}}
+  .lede{color:var(--dim);font-size:16px;margin:0;max-width:720px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);background:rgba(255,255,255,.02)}
+  .badge.on{color:var(--sky);border-color:var(--sky-line);background:var(--sky-dim)}
+  .badge.gold{color:var(--gold);border-color:rgba(245,194,107,.4);background:var(--gold-dim)}
+  main{padding:22px 0 10px}
+  section{margin:0 0 26px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin:0 0 6px}
+  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 8px;line-height:1.25}
+  h3{font-size:16px;margin:18px 0 6px}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .toolgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  @media (max-width:780px){.toolgrid{grid-template-columns:minmax(0,1fr)}}
+  label.f{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+  label.f:first-child{margin-top:0}
+  select,input[type="text"],input[type="email"],textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);
+    color:var(--text);font-family:inherit;font-size:15px;line-height:1.4
+  }
+  textarea{min-height:96px;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:2px solid rgba(56,189,248,.45);border-color:var(--sky)}
+  .file-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .file-row input[type="file"]{font-size:13px;color:var(--dim);max-width:100%}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:14px;font-weight:700;
+    padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;text-align:center;line-height:1.25}
+  .btn:hover{border-color:var(--sky-line)}
+  .btn.primary{background:linear-gradient(135deg,#0ea5e9,#38bdf8);color:#04121e;border:0}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.gold{background:linear-gradient(135deg,#f5c26b,#fbbf24);color:#1c1403;border:0}
+  .btn.small{padding:7px 10px;font-size:12.5px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .specinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+  .chip b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);font-weight:600}
+  .chip span{font-size:14px;font-weight:600;display:block;overflow-wrap:anywhere}
+  .stagewrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .stage{position:relative;width:100%;max-width:330px;background:#0a1626;border:1px solid var(--line2);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+  .stage.dragging{cursor:grabbing}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage #guide{pointer-events:none}
+  .emptyhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--dim);font-size:13.5px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 10px,transparent 10px 20px)}
+  .legend{font-size:12.5px;color:var(--dim);margin:0;text-align:center;line-height:1.6}
+  .legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--sky);vertical-align:middle;margin-right:5px}
+  .legend i.dash{border-top:2px dashed var(--gold)}
+  .zoombar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;max-width:330px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  input[type="range"]{width:100%;accent-color:var(--sky)}
+  .status{font-size:13px;color:var(--dim);margin-top:10px;line-height:1.55}
+  .status.ok{color:#a7f3d0}
+  .status.warn{color:#fde68a}
+  .status.bad{color:#fecaca}
+  .note{background:var(--sky-dim);border:1px solid var(--sky-line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#d4e6f7;margin:14px 0 0;line-height:1.58}
+  .note b{color:#fff}
+  .warnbox{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#fde68a;line-height:1.58;margin:14px 0 0}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600;background:var(--panel2);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td small{color:var(--dim2);display:block;font-size:11.5px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:720px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .tile h4{margin:0 0 5px;font-size:14px}
+  .tile p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  .pricegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;margin-top:12px}
+  @media (max-width:720px){.pricegrid{grid-template-columns:minmax(0,1fr)}}
+  .price{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--panel2)}
+  .price.hot{border-color:rgba(245,194,107,.45);background:linear-gradient(140deg,#1d1a10,#132033)}
+  .price .amt{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+  .price .amt small{font-size:13px;font-weight:500;color:var(--dim)}
+  .price ul{margin:8px 0 12px;padding-left:18px;font-size:13.5px;color:var(--dim);line-height:1.7}
+  .price li::marker{color:var(--sky)}
+  .request{border-radius:16px;padding:20px;border:1px solid var(--sky-line);background:linear-gradient(140deg,#0c2138,#0d1a2c)}
+  .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+  .rgrid .full{grid-column:1/-1}
+  .copied{font-size:12.5px;color:var(--green)}
+  .formnote{font-size:12.5px;color:var(--dim2);margin:10px 0 0;line-height:1.6}
+  .bounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:720px){.bounds{grid-template-columns:minmax(0,1fr)}}
+  .bound{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .bound b{display:block;font-size:14px;margin-bottom:4px}
+  .bound p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  .also{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;color:var(--dim2);font-size:12.5px}
+  footer a{color:var(--dim)}
+  ul.plain{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--dim);line-height:1.75}
+  ul.plain li::marker{color:var(--sky)}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline"><span>Passport Photo Desk</span><span>Free tool <span class="dot">·</span> No sign-up <span class="dot">·</span> No upload</span></div>
+    <h1>Crop a passport photo that fits the official spec — in your browser.</h1>
+    <p class="lede">Pick the document you are applying for, drop in a photo, move it behind the head guide and download it at 300 dpi — plus a 4×6 in print sheet with six copies. The photo stays on your device; this page sends nothing.</p>
+    <div class="badges">
+      <span class="badge on">12 built-in specs</span>
+      <span class="badge">US · EU · UK · Korea · Japan · India · Canada · Australia · China</span>
+      <span class="badge gold">Free · no watermark</span>
+      <span class="badge">Specs checked 2026-12-17</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= TOOL ================= -->
+  <section id="tool" class="card">
+    <p class="kicker">The tool</p>
+    <h2>Frame it, check the guide, download.</h2>
+    <p class="sub">Step 1 — choose the document. Step 2 — add a photo taken on a plain, light background. Step 3 — drag and zoom so the crown and chin sit on the blue and gold lines.</p>
+
+    <div class="toolgrid">
+      <div>
+        <label class="f" for="doc">1 · Document or country specification</label>
+        <select id="doc"></select>
+
+        <div class="specinfo" id="specInfo"></div>
+        <p class="status" id="specNote" style="margin:8px 0 0"></p>
+
+        <label class="f" for="file">2 · Your photo (stays on this device)</label>
+        <div class="file-row">
+          <input type="file" id="file" accept="image/*">
+          <button class="btn small" id="demoBtn" type="button">Try a demo photo</button>
+        </div>
+
+        <label class="f">Fine tune</label>
+        <div class="btnrow" style="margin-top:0">
+          <button class="btn small" id="rotL" type="button" title="Rotate left">⟲ Rotate left</button>
+          <button class="btn small" id="rotR" type="button" title="Rotate right">⟳ Rotate right</button>
+          <button class="btn small" id="resetBtn" type="button">Reset position</button>
+        </div>
+
+        <label class="f">Export</label>
+        <div class="btnrow" style="margin-top:0">
+          <button class="btn primary" id="dlJpg" type="button" disabled>Download JPEG · 300 dpi</button>
+          <button class="btn" id="dlSheet" type="button" disabled>4×6 in print sheet</button>
+        </div>
+        <p class="status" id="exportMsg" aria-live="polite">Add a photo to enable the download.</p>
+      </div>
+
+      <div class="stagewrap">
+        <div class="stage" id="stage">
+          <canvas id="photo" width="413" height="531"></canvas>
+          <canvas id="guide" width="413" height="531"></canvas>
+          <div class="emptyhint" id="emptyHint">Add a photo or try the demo<br><small>No photo leaves this browser</small></div>
+        </div>
+        <div class="zoombar">
+          <span>Zoom</span>
+          <input type="range" id="zoom" min="100" max="300" value="100" step="1" aria-label="Zoom">
+          <span id="zoomVal">100%</span>
+        </div>
+        <p class="legend"><i></i> crown line · top of head &nbsp;·&nbsp; <i class="dash"></i> chin lines · chin must fall between them</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>What this tool checks:</b> output pixels match the document · file size fits the published upload limit where one exists · your source photo is at least as large as the output. <b>What no tool can check for you:</b> expression, glasses, shadows, head tilt, background uniformity or whether the photo is recent (usually within 6 months). Those are decided by the authority reviewing your application — see the notes below the table.
+    </div>
+  </section>
+
+  <!-- ================= SPEC TABLE ================= -->
+  <section id="specs">
+    <p class="kicker">Reference</p>
+    <h2>Built-in specifications</h2>
+    <p class="sub">Print sizes in millimetres, pixels at 300 dpi, and the head height (bottom of chin to top of head) that most authorities publish. Last checked 2026-12-17; always confirm on the official page for the exact form you are filling in.</p>
+    <div class="tablewrap">
+      <table id="specTable">
+        <thead>
+          <tr><th>Document</th><th>Print size</th><th>Pixels @300 dpi</th><th>Head height</th><th>Guide top margin</th><th>Background</th><th>Authority (checked 2026-12-17)</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how">
+    <p class="kicker">How it works</p>
+    <h2>Three steps, no account, nothing uploaded.</h2>
+    <div class="grid3">
+      <div class="tile"><h4>1 · Choose the document</h4><p>The spec fixes the photo's aspect ratio, its pixel size at 300 dpi and the head-height band the guide is drawn from.</p></div>
+      <div class="tile"><h4>2 · Line up the head guide</h4><p>Drag the photo; the crown (top of the hair) should touch the solid blue line and the chin should sit between the two dashed gold lines.</p></div>
+      <div class="tile"><h4>3 · Download &amp; print</h4><p>Save the JPEG at 300 dpi, or tile six copies on a 4×6 in sheet (1200×1800 px) and print at a photo lab or at home.</p></div>
+    </div>
+    <div class="note" style="margin-top:12px"><b>Privacy by construction:</b> the image is read with a local file input and drawn on a canvas in this tab. There is no upload code on this page — no fetch, no XHR, no form post, no cookie, no analytics. You can turn off the internet after the page has loaded and it still works.</div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section id="limits">
+    <p class="kicker">Limits</p>
+    <h2>What this page is not</h2>
+    <div class="bounds">
+      <div class="bound"><b>Not an official service</b><p>This is an independent tool. It is not affiliated with any government, embassy, passport office or visa centre, and it does not submit anything on your behalf.</p></div>
+      <div class="bound"><b>No liability for rejected photos</b><p>Specifications are a summary of published rules read on 2026-12-17. If an authority rejects a photo — for size, quality, background, expression or any other reason — that decision is theirs and this page takes no responsibility for it. Always check the official requirement before you submit.</p></div>
+      <div class="bound"><b>No background replacement</b><p>This tool crops, rotates and resizes. It does not remove or replace a background, straighten a tilted face or fix shadows. Use a photo already taken against a plain, light background.</p></div>
+      <div class="bound"><b>Some documents need a professional</b><p>Some authorities (for example Canada for passport photos) require the photo to be taken and printed by a commercial photographer and not altered in any way. A self-cropped photo would be refused — the spec is shown for reference only.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <p class="kicker">Pricing</p>
+    <h2>Free tool. A $5.90 hand-checked pack if you want it done for you.</h2>
+    <div class="pricegrid">
+      <div class="price">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Free</div>
+        <div class="amt">$0</div>
+        <ul>
+          <li>All 12 document specifications</li>
+          <li>Unlimited crops, rotation and zoom</li>
+          <li>300 dpi JPEG download, no watermark</li>
+          <li>4×6 in print sheet (6 or more copies)</li>
+          <li>Nothing uploaded, no account</li>
+        </ul>
+        <span class="badge on">You are using it now</span>
+      </div>
+      <div class="price hot">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)">Spec pack + retouch request</div>
+        <div class="amt">$5.90 <small>one-off</small></div>
+        <ul>
+          <li>All 12 document specs in one printable PDF guide (checklists for each authority)</li>
+          <li>Send us the photo: we check it against the documents you are applying for, clean the background and crop it by hand, then send a print-ready set</li>
+          <li>Step-by-step e-mail with what to print, what to write on the back and what to bring</li>
+          <li>No payment until you have seen the scope by e-mail and said yes</li>
+        </ul>
+        <a class="btn gold" href="#request" onclick="pickPlan('Spec pack + retouch — $5.90 one-off')">Request the $5.90 pack</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REQUEST ================= -->
+  <section id="request">
+    <div class="request">
+      <p class="kicker">Request</p>
+      <h2 style="font-size:24px">Ask for the $5.90 spec pack, or ask which document fits.</h2>
+      <p class="sub" style="color:#c3d0e2;margin-bottom:4px">The button below opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. This page sends nothing and stores nothing — you send the e-mail, and you keep the record of what you sent. Please do not attach your photo until we reply and confirm the scope.</p>
+      <div class="rgrid" style="margin-top:14px">
+        <div>
+          <label class="f" for="rname">Your name</label>
+          <input id="rname" type="text" autocomplete="name" placeholder="Name">
+        </div>
+        <div>
+          <label class="f" for="remail">Your e-mail</label>
+          <input id="remail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="f" for="rdoc">Document / country</label>
+          <input id="rdoc" type="text" placeholder="e.g. Schengen visa, US passport">
+        </div>
+        <div>
+          <label class="f" for="rplan">What you want</label>
+          <select id="rplan">
+            <option>Spec pack + retouch — $5.90 one-off</option>
+            <option>Which document spec fits my photo?</option>
+            <option>Print-size question before I apply</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="f" for="rnotes">Anything else (optional)</label>
+          <textarea id="rnotes" placeholder="The country you are applying to, the form or portal you are uploading to, the deadline."></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=Passport%20Photo%20Desk%20request">Open the e-mail request</a>
+        <button class="btn" id="formCopyBtn" type="button">Copy the text instead</button>
+        <span class="copied" id="formMsg" aria-live="polite"></span>
+      </div>
+      <p class="formnote">A request is not a subscription and costs nothing. No card details are collected on this page — ever. Payment, if you go ahead, is by an e-mail invoice you pay after you accept the scope.</p>
+    </div>
+  </section>
+
+  <div class="also">
+    <b style="color:var(--text)">More free tools:</b>
+    <a href="pdf-desk.html">Zero-Upload PDF Desk</a>
+    <a href="ats-match.html">ATS Resume Matcher</a>
+    <a href="flight-claim.html">Flight Delay Claim Checker</a>
+    <a href="index.html">All desks</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--dim)">PASSPORT PHOTO DESK</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Single HTML page — works offline. No cookies, no tracking, no network calls, nothing stored. Specifications are a reference summary, not legal advice and not an official service.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- specifications ----------
+     w/h: print size in mm · pxW/pxH: output pixels at 300 dpi
+     headMin/headMax: chin-to-crown range in mm · top: guide margin above the crown in mm
+     maxKB/minKB: published online upload limits where the authority states them */
+  var SPECS = [
+    {id:"us-passport", group:"United States", name:"US passport", w:51, h:51, pxW:600, pxH:600,
+      headMin:25, headMax:35, top:4, bg:"Plain white or off-white", maxKB:10240, minKB:54,
+      note:"Online renewal upload: 600×600 to 1200×1200 px, 54 KB–10 MB. Taken within the last 6 months.",
+      auth:"U.S. Department of State"},
+    {id:"us-visa", group:"United States", name:"US visa (DS-160)", w:51, h:51, pxW:600, pxH:600,
+      headMin:25, headMax:35, top:4, bg:"White or off-white", maxKB:240, minKB:54,
+      note:"Digital photo: 600×600 to 1200×1200 px, 54 KB–240 KB; head 50–69% of the photo height.",
+      auth:"U.S. Department of State"},
+    {id:"eu-schengen", group:"Europe", name:"EU / Schengen visa", w:35, h:45, pxW:413, pxH:531,
+      headMin:32, headMax:36, top:3, bg:"Plain light (ideally light grey)", maxKB:0, minKB:0,
+      note:"ICAO-style photo used by Schengen missions: 35×45 mm, head 32–36 mm.",
+      auth:"Schengen / ICAO guidelines"},
+    {id:"germany", group:"Europe", name:"Germany passport", w:35, h:45, pxW:413, pxH:531,
+      headMin:32, headMax:36, top:3, bg:"Single colour, preferably light grey", maxKB:0, minKB:0,
+      note:"Biometric photo: 35×45 mm, face 70–80% of the photo height.",
+      auth:"German Federal Ministry of the Interior"},
+    {id:"uk-printed", group:"United Kingdom", name:"UK passport (printed photo)", w:35, h:45, pxW:413, pxH:531,
+      headMin:29, headMax:34, top:3, bg:"Plain cream or light grey", maxKB:0, minKB:0,
+      note:"Printed photo: 35×45 mm, chin-to-crown 29–34 mm. For online applications GOV.UK crops your photo itself and asks for at least 600×750 px, 50 KB–10 MB.",
+      auth:"HM Passport Office (GOV.UK)"},
+    {id:"korea", group:"Asia-Pacific", name:"South Korea passport", w:35, h:45, pxW:413, pxH:531,
+      headMin:32, headMax:36, top:3, bg:"Uniform white", maxKB:0, minKB:0,
+      note:"35×45 mm, chin-to-crown 32–36 mm, plain white background, taken within 6 months.",
+      auth:"Korea Passport (Ministry of Foreign Affairs)"},
+    {id:"japan", group:"Asia-Pacific", name:"Japan passport", w:35, h:45, pxW:413, pxH:531,
+      headMin:32, headMax:36, top:5, bg:"Plain white (or light)", maxKB:0, minKB:0,
+      note:"35×45 mm, head 34±2 mm, with 4–6 mm of space above the head. Digital applications have their own pixel rules — check MOFA.",
+      auth:"Ministry of Foreign Affairs of Japan"},
+    {id:"india-passport", group:"Asia-Pacific", name:"India passport", w:35, h:45, pxW:630, pxH:810,
+      headMin:36, headMax:38, top:2, bg:"White", maxKB:250, minKB:0,
+      note:"Print 35×45 mm. Online upload: JPEG exactly 630×810 px, under 250 KB; face 80–85% of the photo height.",
+      auth:"passportindia.gov.in / Passport Seva"},
+    {id:"india-oci", group:"Asia-Pacific", name:"India OCI / visa photo", w:51, h:51, pxW:600, pxH:600,
+      headMin:25, headMax:35, top:4, bg:"Plain light", maxKB:0, minKB:0,
+      note:"2×2 in (51×51 mm), head 1 to 1⅜ in (25–35 mm). Used for OCI cards and several Indian visa forms.",
+      auth:"Government of India"},
+    {id:"canada-visa", group:"North America", name:"Canada visitor visa / permit", w:35, h:45, pxW:413, pxH:531,
+      headMin:31, headMax:36, top:3, bg:"Plain white or light", maxKB:0, minKB:0,
+      note:"Frame at least 35×45 mm, face 31–36 mm. Canada passport photos must be taken by a commercial photographer and must not be altered — do not use this crop for a passport.",
+      auth:"Government of Canada (IRCC)"},
+    {id:"australia", group:"Asia-Pacific", name:"Australia passport", w:35, h:45, pxW:413, pxH:531,
+      headMin:32, headMax:36, top:3, bg:"Plain white or light grey", maxKB:0, minKB:0,
+      note:"35×45 mm, chin-to-crown 32–36 mm, plain light background.",
+      auth:"Australian Passport Office"},
+    {id:"china-visa", group:"Asia-Pacific", name:"China visa", w:33, h:48, pxW:390, pxH:567,
+      headMin:28, headMax:33, top:3, bg:"White or close to white, no border", maxKB:0, minKB:0,
+      note:"33×48 mm, head 28–33 mm, white background with no border. The online form has its own crop tool and pixel limits.",
+      auth:"Chinese Visa Application Service Centre"}
+  ];
+
+  var photo = $("photo"), guide = $("guide"), stage = $("stage");
+  var ctx = photo.getContext("2d"), gctx = guide.getContext("2d");
+  var img = null, imgName = "photo";
+  var state = { zoom:1, rot:0, ox:0, oy:0 };
+  var current = SPECS[0];
+
+  function findSpec(id){ for (var i=0;i<SPECS.length;i++){ if (SPECS[i].id===id) return SPECS[i]; } return SPECS[0]; }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  /* ---------- document select + spec table ---------- */
+  function buildSelect(){
+    var sel = $("doc"), lastGroup = null, og = null;
+    SPECS.forEach(function(s){
+      if (s.group !== lastGroup){
+        og = document.createElement("optgroup");
+        og.label = s.group;
+        sel.appendChild(og);
+        lastGroup = s.group;
+      }
+      var o = document.createElement("option");
+      o.value = s.id;
+      o.textContent = s.name + " — " + s.w + "×" + s.h + " mm, " + s.pxW + "×" + s.pxH + " px";
+      og.appendChild(o);
+    });
+    sel.value = SPECS[0].id;
+
+    var tb = document.querySelector("#specTable tbody");
+    SPECS.forEach(function(s){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td><b>" + s.name + "</b><small>" + s.group + "</small></td>" +
+        "<td>" + s.w + "×" + s.h + " mm</td>" +
+        "<td>" + s.pxW + "×" + s.pxH + " px</td>" +
+        "<td>" + s.headMin + "–" + s.headMax + " mm<small>" + Math.round(s.headMin/s.h*100) + "–" + Math.round(s.headMax/s.h*100) + "% of height</small></td>" +
+        "<td>" + s.top + " mm</td>" +
+        "<td>" + s.bg + "</td>" +
+        "<td>" + s.auth + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderSpecInfo(){
+    var s = current;
+    $("specInfo").innerHTML =
+      '<div class="chip"><b>Print size</b><span>' + s.w + ' × ' + s.h + ' mm</span></div>' +
+      '<div class="chip"><b>Output pixels</b><span>' + s.pxW + ' × ' + s.pxH + ' px @300 dpi</span></div>' +
+      '<div class="chip"><b>Head (chin → crown)</b><span>' + s.headMin + '–' + s.headMax + ' mm</span></div>' +
+      '<div class="chip"><b>Background</b><span>' + s.bg + '</span></div>';
+    $("specNote").textContent = s.note;
+  }
+
+  /* ---------- canvas sizing ---------- */
+  function applySpec(){
+    current = findSpec($("doc").value);
+    photo.width = current.pxW; photo.height = current.pxH;
+    guide.width = current.pxW; guide.height = current.pxH;
+    stage.style.aspectRatio = current.w + " / " + current.h;
+    state.ox = 0; state.oy = 0; state.zoom = 1; state.rot = 0;
+    $("zoom").value = 100; $("zoomVal").textContent = "100%";
+    renderSpecInfo();
+    drawGuide();
+    render();
+  }
+
+  function drawGuide(){
+    var W = guide.width, H = guide.height;
+    gctx.clearRect(0, 0, W, H);
+    var k = H / current.h;                 /* px per mm */
+    var yTop = current.top * k;
+    var yMin = (current.top + current.headMin) * k;
+    var yMax = (current.top + current.headMax) * k;
+    var lw = Math.max(1.5, H * 0.0045);
+
+    /* head band tint */
+    gctx.fillStyle = "rgba(56,189,248,.10)";
+    gctx.fillRect(0, yTop, W, yMax - yTop);
+
+    /* centre line */
+    gctx.strokeStyle = "rgba(255,255,255,.28)";
+    gctx.lineWidth = lw;
+    gctx.setLineDash([lw * 4, lw * 4]);
+    gctx.beginPath(); gctx.moveTo(W / 2, 0); gctx.lineTo(W / 2, H); gctx.stroke();
+
+    /* crown line (solid, sky) */
+    gctx.setLineDash([]);
+    gctx.strokeStyle = "#38bdf8";
+    gctx.lineWidth = lw * 1.6;
+    gctx.beginPath(); gctx.moveTo(0, yTop); gctx.lineTo(W, yTop); gctx.stroke();
+
+    /* chin lines (dashed, gold) */
+    gctx.strokeStyle = "#f5c26b";
+    gctx.lineWidth = lw * 1.4;
+    gctx.setLineDash([lw * 6, lw * 4]);
+    gctx.beginPath(); gctx.moveTo(0, yMin); gctx.lineTo(W, yMin); gctx.stroke();
+    gctx.beginPath(); gctx.moveTo(0, yMax); gctx.lineTo(W, yMax); gctx.stroke();
+    gctx.setLineDash([]);
+
+    /* small labels drawn at guide resolution */
+    var fs = Math.round(W * 0.042);
+    gctx.font = "600 " + fs + "px -apple-system,Segoe UI,Arial,sans-serif";
+    gctx.textBaseline = "bottom";
+    gctx.fillStyle = "#38bdf8";
+    gctx.fillText("crown", lw * 2, yTop - lw * 1.5);
+    gctx.textBaseline = "top";
+    gctx.fillStyle = "#f5c26b";
+    gctx.fillText("chin", lw * 2, yMax + lw * 1.5);
+  }
+
+  function render(){
+    var W = photo.width, H = photo.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+    if (!img) return;
+    var rad = state.rot * Math.PI / 180;
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var swap = (state.rot % 180) !== 0;
+    var effW = swap ? ih : iw, effH = swap ? iw : ih;
+    var cover = Math.max(W / effW, H / effH);
+    var s = cover * state.zoom;
+    ctx.save();
+    ctx.translate(W / 2 + state.ox, H / 2 + state.oy);
+    ctx.rotate(rad);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, -iw * s / 2, -ih * s / 2, iw * s, ih * s);
+    ctx.restore();
+  }
+
+  /* ---------- image loading ---------- */
+  function setImage(src, name){
+    var im = new Image();
+    im.onload = function(){
+      img = im; imgName = name || "photo";
+      state.ox = 0; state.oy = 0; state.zoom = 1; state.rot = 0;
+      $("zoom").value = 100; $("zoomVal").textContent = "100%";
+      $("emptyHint").hidden = true;
+      $("dlJpg").disabled = false; $("dlSheet").disabled = false;
+      $("exportMsg").className = "status";
+      $("exportMsg").textContent = "Photo loaded (" + im.naturalWidth + "×" + im.naturalHeight + " px). Drag it behind the guide, then download.";
+      render();
+    };
+    im.onerror = function(){
+      $("exportMsg").className = "status bad";
+      $("exportMsg").textContent = "That file could not be read as an image. Try a JPEG or PNG.";
+    };
+    im.src = src;
+  }
+
+  function loadFile(file){
+    if (!file) return;
+    if (!/^image\//.test(file.type)){ 
+      $("exportMsg").className = "status bad";
+      $("exportMsg").textContent = "Please choose an image file (JPEG or PNG).";
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function(){ setImage(fr.result, file.name); };
+    fr.readAsDataURL(file);
+  }
+
+  function makeDemoPhoto(){
+    var c = document.createElement("canvas");
+    c.width = 900; c.height = 1200;
+    var x = c.getContext("2d");
+    var g = x.createLinearGradient(0, 0, 0, 1200);
+    g.addColorStop(0, "#f4f6f8"); g.addColorStop(1, "#e6eaee");
+    x.fillStyle = g; x.fillRect(0, 0, 900, 1200);
+    /* shoulders */
+    x.fillStyle = "#25405c";
+    x.beginPath(); x.ellipse(450, 1190, 340, 300, 0, Math.PI, 0); x.fill();
+    /* neck */
+    x.fillStyle = "#d9a583";
+    x.fillRect(385, 760, 130, 150);
+    /* head */
+    x.fillStyle = "#e6b592";
+    x.beginPath(); x.ellipse(450, 520, 180, 235, 0, 0, Math.PI * 2); x.fill();
+    /* hair */
+    x.fillStyle = "#2b2119";
+    x.beginPath(); x.ellipse(450, 400, 190, 140, 0, Math.PI, 0); x.fill();
+    x.fillRect(260, 400, 380, 70);
+    x.fillStyle = "#e6b592";
+    x.beginPath(); x.ellipse(450, 500, 150, 175, 0, 0, Math.PI * 2); x.fill();
+    /* eyes, brows, nose, mouth */
+    x.fillStyle = "#2b2119";
+    x.beginPath(); x.ellipse(385, 490, 20, 9, 0, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.ellipse(515, 490, 20, 9, 0, 0, Math.PI * 2); x.fill();
+    x.fillRect(340, 448, 90, 10); x.fillRect(470, 448, 90, 10);
+    x.strokeStyle = "#c08d6b"; x.lineWidth = 8; x.beginPath();
+    x.moveTo(450, 500); x.lineTo(450, 590); x.stroke();
+    x.strokeStyle = "#9c4a4a"; x.lineWidth = 9; x.beginPath();
+    x.arc(450, 650, 52, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke();
+    return c.toDataURL("image/jpeg", 0.92);
+  }
+
+  /* ---------- interaction ---------- */
+  var drag = null;
+  stage.addEventListener("pointerdown", function(e){
+    if (!img) return;
+    drag = { x: e.clientX, y: e.clientY, ox: state.ox, oy: state.oy };
+    stage.classList.add("dragging");
+    if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (err) {} }
+    e.preventDefault();
+  });
+  stage.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    var rect = stage.getBoundingClientRect();
+    var k = photo.width / (rect.width || 1);
+    state.ox = drag.ox + (e.clientX - drag.x) * k;
+    state.oy = drag.oy + (e.clientY - drag.y) * k;
+    render();
+  });
+  function endDrag(){ drag = null; stage.classList.remove("dragging"); }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("wheel", function(e){
+    if (!img) return;
+    e.preventDefault();
+    var z = state.zoom + (e.deltaY < 0 ? 0.05 : -0.05);
+    z = Math.max(1, Math.min(3, z));
+    state.zoom = z; $("zoom").value = Math.round(z * 100); $("zoomVal").textContent = Math.round(z * 100) + "%";
+    render();
+  }, { passive: false });
+
+  $("zoom").addEventListener("input", function(){
+    state.zoom = Number(this.value) / 100;
+    $("zoomVal").textContent = this.value + "%";
+    render();
+  });
+  $("rotL").addEventListener("click", function(){ state.rot = (state.rot + 270) % 360; render(); });
+  $("rotR").addEventListener("click", function(){ state.rot = (state.rot + 90) % 360; render(); });
+  $("resetBtn").addEventListener("click", function(){
+    state.ox = 0; state.oy = 0; state.zoom = 1; state.rot = 0;
+    $("zoom").value = 100; $("zoomVal").textContent = "100%";
+    render();
+  });
+  $("doc").addEventListener("change", applySpec);
+  $("file").addEventListener("change", function(){ loadFile(this.files && this.files[0]); });
+  $("demoBtn").addEventListener("click", function(){ setImage(makeDemoPhoto(), "demo"); });
+
+  /* ---------- export ---------- */
+  function toBlob(canvas, quality){
+    return new Promise(function(resolve){ canvas.toBlob(function(b){ resolve(b); }, "image/jpeg", quality); });
+  }
+  function download(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000);
+  }
+  function kB(b){ return Math.round(b / 1024); }
+
+  async function exportJpeg(){
+    if (!img) return;
+    var s = current;
+    var q = 0.95, blob = await toBlob(photo, q);
+    /* step quality down until inside a published upload limit */
+    if (s.maxKB && blob.size > s.maxKB * 1024){
+      var tries = [0.92, 0.88, 0.82, 0.75, 0.65, 0.55, 0.45];
+      for (var i = 0; i < tries.length; i++){
+        if (blob.size <= s.maxKB * 1024) break;
+        q = tries[i];
+        blob = await toBlob(photo, q);
+      }
+    }
+    var name = "passport-photo-" + s.id + "-" + s.pxW + "x" + s.pxH + ".jpg";
+    download(blob, name);
+
+    var msgs = [];
+    msgs.push("Downloaded " + name + " — " + s.pxW + "×" + s.pxH + " px at 300 dpi, " + kB(blob.size) + " KB (quality " + Math.round(q * 100) + "%).");
+    if (s.maxKB){
+      var okMax = blob.size <= s.maxKB * 1024;
+      var okMin = !s.minKB || blob.size >= s.minKB * 1024;
+      msgs.push((okMax ? "Size is under" : "Size is ABOVE") + " the published limit of " + fmt(s.maxKB) + " KB" +
+        (s.minKB ? " (min " + s.minKB + " KB)" : "") + (okMax && okMin ? " ✓" : " — adjust and try again."));
+    }
+    var low = img.naturalWidth < s.pxW || img.naturalHeight < s.pxH;
+    msgs.push("Source photo " + img.naturalWidth + "×" + img.naturalHeight + " px — " + (low ? "smaller than the output: it is scaled up and may look soft." : "at or above the output size ✓") + " Head guide is a visual check only.");
+    $("exportMsg").className = "status " + ((s.maxKB && blob.size > s.maxKB * 1024) || low ? "warn" : "ok");
+    $("exportMsg").textContent = msgs.join(" ");
+  }
+
+  async function exportSheet(){
+    if (!img) return;
+    var s = current, pw = s.pxW, ph = s.pxH;
+    var sheet = document.createElement("canvas");
+    sheet.width = 1200; sheet.height = 1800;
+    var x = sheet.getContext("2d");
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, 1200, 1800);
+    var gap = 36;
+    var cols = Math.max(1, Math.floor(1200 / (pw + gap)));
+    var rows = Math.max(1, Math.floor(1800 / (ph + gap)));
+    var gridW = cols * pw + (cols - 1) * gap;
+    var gridH = rows * ph + (rows - 1) * gap;
+    var sx = (1200 - gridW) / 2, sy = (1800 - gridH) / 2;
+    x.strokeStyle = "#c9cfd6"; x.lineWidth = 2; x.setLineDash([10, 8]);
+    for (var r = 0; r < rows; r++){
+      for (var c = 0; c < cols; c++){
+        var dx = sx + c * (pw + gap), dy = sy + r * (ph + gap);
+        x.drawImage(photo, dx, dy, pw, ph);
+        x.strokeRect(dx, dy, pw, ph);
+      }
+    }
+    x.setLineDash([]);
+    x.fillStyle = "#6b7280";
+    x.font = "600 22px -apple-system,Segoe UI,Arial,sans-serif";
+    x.fillText("4×6 in · 300 dpi · " + cols * rows + " × " + s.name + " (" + s.w + "×" + s.h + " mm) — cut on the dashed lines", 40, 1790);
+    var blob = await toBlob(sheet, 0.92);
+    var name = "passport-photo-sheet-" + s.id + "-" + (cols * rows) + "up.jpg";
+    download(blob, name);
+    $("exportMsg").className = "status ok";
+    $("exportMsg").textContent = "Downloaded " + name + " — 1200×1800 px, " + cols * rows + " copies on one 4×6 in sheet (" + kB(blob.size) + " KB). Print at 300 dpi or take it to a photo lab.";
+  }
+
+  $("dlJpg").addEventListener("click", exportJpeg);
+  $("dlSheet").addEventListener("click", exportSheet);
+
+  /* ---------- request form ---------- */
+  window.pickPlan = function(label){
+    var sel = $("rplan");
+    for (var i = 0; i < sel.options.length; i++){
+      if (sel.options[i].text === label || sel.options[i].text.indexOf(label.split(" — ")[0]) === 0){ sel.selectedIndex = i; break; }
+    }
+    syncMail();
+  };
+  function requestText(){
+    var L = [];
+    L.push("Passport Photo Desk — request");
+    L.push("Name: " + ($("rname").value || "(not given)"));
+    L.push("E-mail: " + ($("remail").value || "(not given)"));
+    L.push("Document / country: " + ($("rdoc").value || "(not given)"));
+    L.push("What I want: " + $("rplan").value);
+    L.push("Notes: " + ($("rnotes").value || "(none)"));
+    return L.join("\n");
+  }
+  function syncMail(){
+    var subject = "Passport Photo Desk request — " + $("rplan").value;
+    $("mailBtn").href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(requestText());
+  }
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ $("formMsg").textContent = "Copied."; }, function(){ fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); $("formMsg").textContent = "Copied."; }
+    catch (e) { $("formMsg").textContent = "Copy failed — select the text manually."; }
+    ta.remove();
+  }
+  $("formCopyBtn").addEventListener("click", function(){ copyText(requestText()); });
+  ["rname","remail","rdoc","rnotes"].forEach(function(id){ $(id).addEventListener("input", syncMail); });
+  $("rplan").addEventListener("change", syncMail);
+
+  /* ---------- init ---------- */
+  buildSelect();
+  applySpec();
+  syncMail();
+})();
+</script>
+</body>
+</html>

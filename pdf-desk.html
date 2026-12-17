@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Upload PDF Desk — merge, split, delete &amp; rotate PDF pages in your browser | HyeungUk Lee</title>
+<meta name="description" content="Merge, split, extract, delete and rotate PDF pages entirely inside your browser. 0 bytes uploaded, no account, no watermark. Free with pdf-lib; a $9 Pro batch pack is available on request.">
+<style>
+  :root{
+    --bg:#06110f; --panel:#0c1a18; --panel2:#112622; --line:#1f3a35; --line2:#2b4b45;
+    --text:#e9f5f2; --dim:#8fb0a9; --dim2:#6a8781;
+    --em:#34d399; --em-dim:rgba(52,211,153,.12); --em-line:rgba(52,211,153,.38);
+    --teal:#2dd4bf; --amber:#fbbf24; --red:#f87171; --sky:#38bdf8;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+  header.hero{
+    position:relative;overflow:hidden;padding:20px 0 30px;border-bottom:1px solid var(--line);
+    background:radial-gradient(620px 300px at 82% -10%,rgba(52,211,153,.18),transparent 70%),
+               radial-gradient(420px 240px at 4% 0%,rgba(45,212,191,.10),transparent 70%),
+               linear-gradient(180deg,#081713,#06110f);
+  }
+  .topline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+  .topline .dot{color:var(--em)}
+  h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:22px 0 10px;max-width:780px}
+  @media (max-width:600px){h1{font-size:24px}}
+  .lede{color:var(--dim);font-size:16px;margin:0;max-width:740px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);background:rgba(255,255,255,.02)}
+  .badge.on{color:var(--em);border-color:var(--em-line);background:var(--em-dim)}
+  .badge.gold{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
+  main{padding:22px 0 10px}
+  section{margin:0 0 26px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--em);margin:0 0 6px}
+  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 8px;line-height:1.25}
+  h3{font-size:16px;margin:18px 0 6px}
+  .sub{color:var(--dim);font-size:15px;margin:0 0 14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  label.f{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+  select,input[type="text"],input[type="email"],textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);
+    color:var(--text);font-family:inherit;font-size:15px;line-height:1.4
+  }
+  textarea{min-height:96px;resize:vertical}
+  select:focus,input:focus,textarea:focus{outline:2px solid rgba(52,211,153,.45);border-color:var(--em)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:14px;font-weight:700;
+    padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer;text-align:center;line-height:1.25}
+  .btn:hover{border-color:var(--em-line)}
+  .btn.primary{background:linear-gradient(135deg,#059669,#34d399);color:#04140f;border:0}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1c1403;border:0}
+  .btn.small{padding:6px 9px;font-size:12.5px}
+  .btn[disabled]{opacity:.4;cursor:not-allowed}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .drop{border:1.5px dashed var(--line2);border-radius:14px;padding:22px 16px;text-align:center;background:rgba(255,255,255,.015);transition:border-color .15s,background .15s}
+  .drop.over{border-color:var(--em);background:var(--em-dim)}
+  .drop p{margin:0 0 6px;font-size:14px;color:var(--dim)}
+  .drop b{color:var(--text)}
+  .drop input[type="file"]{font-size:13px;color:var(--dim);max-width:100%}
+  .libstate{font-family:var(--mono);font-size:12px;color:var(--dim2);margin:10px 0 0}
+  .libstate.ok{color:var(--em)}
+  .libstate.bad{color:#fecaca}
+  ul.flist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .fitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .fnum{width:28px;height:28px;border-radius:8px;background:var(--em-dim);border:1px solid var(--em-line);color:var(--em);font-family:var(--mono);font-size:12.5px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .fmeta{min-width:0}
+  .fmeta b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmeta span{display:block;font-size:12px;color:var(--dim);font-family:var(--mono)}
+  .fmeta span.err{color:#fecaca}
+  .fbtns{display:flex;gap:4px}
+  .fbtns button{width:30px;height:30px;padding:0;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--dim);cursor:pointer;font-size:13px;font-family:inherit}
+  .fbtns button:hover{border-color:var(--em-line);color:var(--text)}
+  .fbtns button.del:hover{border-color:rgba(248,113,113,.5);color:#fecaca}
+  .panel2{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+  .panel2 h3{margin:0 0 4px;font-size:15px}
+  .panel2 .hint{margin:0 0 8px;font-size:12.5px;color:var(--dim);line-height:1.55}
+  .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+  @media (max-width:680px){.row2,.row3{grid-template-columns:minmax(0,1fr)}}
+  .result{margin-top:14px;border:1px solid var(--em-line);background:var(--em-dim);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+  .result.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.1);color:#fecaca}
+  .result b{color:#fff}
+  .result a{font-weight:700}
+  .note{background:var(--em-dim);border:1px solid var(--em-line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#cdeee4;margin:14px 0 0;line-height:1.58}
+  .note b{color:#fff}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:720px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+  .tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .tile h4{margin:0 0 5px;font-size:14px}
+  .tile p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  .pricegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;margin-top:12px}
+  @media (max-width:720px){.pricegrid{grid-template-columns:minmax(0,1fr)}}
+  .price{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--panel2)}
+  .price.hot{border-color:rgba(251,191,36,.45);background:linear-gradient(140deg,#1b1a0e,#0e2420)}
+  .price .amt{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0}
+  .price .amt small{font-size:13px;font-weight:500;color:var(--dim)}
+  .price ul{margin:8px 0 12px;padding-left:18px;font-size:13.5px;color:var(--dim);line-height:1.7}
+  .price li::marker{color:var(--em)}
+  .request{border-radius:16px;padding:20px;border:1px solid var(--em-line);background:linear-gradient(140deg,#0c2620,#0c1a18)}
+  .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+  .rgrid .full{grid-column:1/-1}
+  .copied{font-size:12.5px;color:var(--em)}
+  .formnote{font-size:12.5px;color:var(--dim2);margin:10px 0 0;line-height:1.6}
+  .bounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:720px){.bounds{grid-template-columns:minmax(0,1fr)}}
+  .bound{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .bound b{display:block;font-size:14px;margin-bottom:4px}
+  .bound p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+  details summary{cursor:pointer;font-weight:700;font-size:14px}
+  details p{margin:8px 0 0;font-size:13.5px;color:var(--dim);line-height:1.6}
+  .also{display:flex;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;color:var(--dim2);font-size:12.5px}
+  footer a{color:var(--dim)}
+  code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the tool</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline"><span>Zero-Upload PDF Desk</span><span>Free tool <span class="dot">·</span> No sign-up <span class="dot">·</span> 0 bytes uploaded</span></div>
+    <h1>Merge, split, rotate and delete PDF pages — without uploading anything.</h1>
+    <p class="lede">Everything happens inside this browser tab. Your PDFs are read from disk, edited with an open-source library that runs on your device, and saved straight back to your downloads. No server ever sees a byte of them.</p>
+    <div class="badges">
+      <span class="badge on">0 bytes uploaded</span>
+      <span class="badge">Merge · Extract · Delete · Rotate</span>
+      <span class="badge gold">Free · no watermark</span>
+      <span class="badge">PDF library: pdf-lib (MIT)</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= TOOL ================= -->
+  <section id="tool" class="card">
+    <p class="kicker">The tool</p>
+    <h2>Add PDFs → choose what to do → download.</h2>
+    <p class="sub">Add one or several PDFs. Merge keeps the order in the list (use ↑ ↓ to change it). To extract, delete or rotate pages inside one file, pick it in the "Single-file actions" box.</p>
+
+    <div class="drop" id="drop">
+      <p><b>Drop PDF files here</b> or choose them from your device.</p>
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple>
+      <p class="libstate" id="libState">Loading the pdf-lib library…</p>
+    </div>
+
+    <ul class="flist" id="list" aria-live="polite"></ul>
+
+    <div class="btnrow">
+      <button class="btn primary" id="mergeBtn" type="button" disabled>Merge all in this order &amp; download</button>
+      <button class="btn" id="clearBtn" type="button">Clear list</button>
+    </div>
+
+    <div class="panel2">
+      <h3>Single-file actions</h3>
+      <p class="hint">Pick one PDF from the list, then enter page numbers. Ranges use commas: <code>1-3, 5, 8-10</code>.</p>
+      <div class="row3">
+        <div>
+          <label class="f" for="targetFile" style="margin-top:0">PDF</label>
+          <select id="targetFile"></select>
+        </div>
+        <div>
+          <label class="f" for="orgMode" style="margin-top:0">Action</label>
+          <select id="orgMode">
+            <option value="extract">Extract pages into a new PDF</option>
+            <option value="delete">Delete these pages</option>
+            <option value="rotate">Rotate these pages</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="ranges" style="margin-top:0">Pages</label>
+          <input id="ranges" type="text" inputmode="numeric" placeholder="e.g. 1-3, 5">
+        </div>
+      </div>
+      <div class="row2" style="margin-top:10px">
+        <div id="angleWrap" hidden>
+          <label class="f" for="angle" style="margin-top:0">Rotation</label>
+          <select id="angle">
+            <option value="90">90° clockwise</option>
+            <option value="180">180°</option>
+            <option value="270">90° counter-clockwise</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn primary" id="applyBtn" type="button" disabled style="width:100%">Process &amp; download</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="result" hidden aria-live="polite"></div>
+
+    <div class="note">
+      <b>Zero-upload check you can do yourself:</b> open your browser's developer tools → Network tab, then add and process a PDF. You will see no request that carries your file — the only outside request this page makes is downloading the pdf-lib script (with an integrity hash) from the jsDelivr CDN. The page has no upload code: no fetch, no XMLHttpRequest, no form post, no cookie and no analytics.
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how">
+    <p class="kicker">What is inside</p>
+    <h2>Four jobs, one page, no account.</h2>
+    <div class="grid3">
+      <div class="tile"><h4>Merge</h4><p>Combine any number of PDFs into one file, in the order of the list. Page numbers are recalculated for you.</p></div>
+      <div class="tile"><h4>Extract / split</h4><p>Pull out the pages you need — one range or several — into a new PDF. The original stays untouched on your disk.</p></div>
+      <div class="tile"><h4>Delete pages</h4><p>Remove pages you do not want and get a clean copy with the remaining pages renumbered.</p></div>
+      <div class="tile"><h4>Rotate pages</h4><p>Turn chosen pages 90°, 180° or 270° clockwise without re-encoding the page content.</p></div>
+      <div class="tile"><h4>Works with real files</h4><p>Uses pdf-lib, the same MIT-licensed library used by many PDF tools — opened in the browser, not on a server.</p></div>
+      <div class="tile"><h4>Nothing stored</h4><p>No upload, no cloud, no localStorage, no file names kept after you close the tab.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section id="limits">
+    <p class="kicker">Limits</p>
+    <h2>What this page cannot do</h2>
+    <div class="bounds">
+      <div class="bound"><b>Encrypted PDFs</b><p>Password-protected PDFs cannot be opened here (the library cannot decrypt them). The file is marked <i>encrypted</i> in the list so you can skip it. Remove the password in a viewer first if you have the right to do so.</p></div>
+      <div class="bound"><b>Very large files</b><p>Work is limited by your device's memory, not by a server. A few hundred MB can be slow on a phone; a normal document or scanned letter is instant.</p></div>
+      <div class="bound"><b>Not everything is carried over</b><p>When pages are copied (merge and extract), bookmarks, attached files, form fields, tags and digital signatures are not preserved. For rotate and delete the page content is kept but signatures will no longer validate — as with any edit.</p></div>
+      <div class="bound"><b>No OCR, compression or conversion</b><p>This is a page-assembly desk: it does not turn scans into text, shrink photos or convert to Word. Scanned PDFs work fine as images.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <p class="kicker">Pricing</p>
+    <h2>Free for every file. A $9 batch pack for people who live in PDFs.</h2>
+    <div class="pricegrid">
+      <div class="price">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)">Free</div>
+        <div class="amt">$0</div>
+        <ul>
+          <li>Unlimited merges, extracts, deletes and rotations</li>
+          <li>No watermark, no page limit, no sign-up</li>
+          <li>Nothing uploaded — works on your device</li>
+          <li>No file names stored anywhere</li>
+        </ul>
+        <span class="badge on">You are using it now</span>
+      </div>
+      <div class="price hot">
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)">Pro / batch pack</div>
+        <div class="amt">$9 <small>one-off</small></div>
+        <ul>
+          <li>Offline copy: this whole desk as one HTML file you can keep on a USB stick or intranet with no internet at all</li>
+          <li>Batch recipes: split a PDF every N pages into separate documents, rotate every landscape page, remove blank pages — scripted for you</li>
+          <li>A one-page team guide (which actions preserve signatures, what to check before printing)</li>
+          <li>Commercial-use licence for your office</li>
+          <li>No payment until you have confirmed the scope by e-mail</li>
+        </ul>
+        <a class="btn gold" href="#request" onclick="pickPlan('Pro / batch pack — $9 one-off')">Request the $9 batch pack</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <p class="kicker">FAQ</p>
+    <h2>Short answers</h2>
+    <details><summary>Are my files really not uploaded?</summary><p>Yes. The file input uses the browser's local File API, the bytes are read into the tab's memory, pdf-lib edits them there, and the result is saved with a local object URL. There is no server to send them to — this site is a single static HTML page. The developer tools Network tab will show only the library download.</p></details>
+    <details><summary>Why does the page touch the internet at all?</summary><p>To load the pdf-lib script from jsDelivr (pinned to version 1.17.1, with a SHA-384 integrity hash so a changed file would be refused). The script is editable code, not your data. After it has loaded once, the page keeps working offline.</p></details>
+    <details><summary>Can I merge a PDF and rotate one of its pages?</summary><p>Yes: extract or rotate inside a single file first, then add the result and merge. Extra steps but no upload.</p></details>
+    <details><summary>Will my digital signature survive?</summary><p>No. Any change to page order, rotation or content invalidates a digital signature. The signature field itself is not copied on merge or extract.</p></details>
+  </section>
+
+  <!-- ================= REQUEST ================= -->
+  <section id="request">
+    <div class="request">
+      <p class="kicker">Request</p>
+      <h2 style="font-size:24px">Ask for the $9 batch pack or the offline copy.</h2>
+      <p class="sub" style="color:#c3d0e2;margin-bottom:4px">The button below opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. This page sends nothing and stores nothing — you send the e-mail, and you keep the record of what you sent.</p>
+      <div class="rgrid" style="margin-top:14px">
+        <div>
+          <label class="f" for="rname">Your name</label>
+          <input id="rname" type="text" autocomplete="name" placeholder="Name">
+        </div>
+        <div>
+          <label class="f" for="remail">Your e-mail</label>
+          <input id="remail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="f" for="rwhat">What you work with</label>
+          <input id="rwhat" type="text" placeholder="e.g. invoices, scanned contracts, 200-page reports">
+        </div>
+        <div>
+          <label class="f" for="rplan">What you want</label>
+          <select id="rplan">
+            <option>Pro / batch pack — $9 one-off</option>
+            <option>Offline single-file copy of this tool</option>
+            <option>Custom batch recipe (split / rotate / blank pages)</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="f" for="rnotes">Anything else (optional)</label>
+          <textarea id="rnotes" placeholder="The job you need done, how many files, how often."></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=Zero-Upload%20PDF%20Desk%20request">Open the e-mail request</a>
+        <button class="btn" id="formCopyBtn" type="button">Copy the text instead</button>
+        <span class="copied" id="formMsg" aria-live="polite"></span>
+      </div>
+      <p class="formnote">A request is not a subscription and costs nothing. No card details are collected on this page — ever. Payment, if you go ahead, is by an e-mail invoice you pay after you accept the scope.</p>
+    </div>
+  </section>
+
+  <div class="also">
+    <b style="color:var(--text)">More free tools:</b>
+    <a href="passport-photo.html">Passport Photo Desk</a>
+    <a href="ats-match.html">ATS Resume Matcher</a>
+    <a href="flight-claim.html">Flight Delay Claim Checker</a>
+    <a href="index.html">All desks</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--dim)">ZERO-UPLOAD PDF DESK</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Single HTML page — works offline after the library has loaded. No cookies, no tracking, no uploads. PDF library: <a href="https://github.com/Hopding/pdf-lib" rel="noopener">pdf-lib</a> (MIT), loaded from jsDelivr with an integrity hash.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+        integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI"
+        crossorigin="anonymous"></script>
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  var items = [];   /* { id, name, size, bytes, pages, error } */
+  var seq = 0;
+  var lastUrl = null;
+  var libState = "loading";
+
+  function fmtSize(b){
+    if (b < 1024) return b + " B";
+    if (b < 1024 * 1024) return (b / 1024).toFixed(0) + " KB";
+    return (b / 1024 / 1024).toFixed(1) + " MB";
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ---------- library state ---------- */
+  function libReady(){
+    return typeof window.PDFLib !== "undefined" && window.PDFLib.PDFDocument;
+  }
+  function setLibState(){
+    var el = $("libState");
+    if (libReady()){
+      libState = "ok";
+      el.className = "libstate ok";
+      el.textContent = "pdf-lib " + (window.PDFLib.PDFDocument ? "loaded" : "") + " on this device — ready. 0 bytes of your files are sent anywhere.";
+      $("mergeBtn").disabled = items.filter(function(i){ return !i.error; }).length === 0;
+      $("applyBtn").disabled = items.filter(function(i){ return !i.error; }).length === 0;
+    } else if (libState === "loading"){
+      el.className = "libstate";
+      el.textContent = "Loading the pdf-lib library from jsDelivr… (the library file only — never your documents)";
+    } else {
+      el.className = "libstate bad";
+      el.textContent = "The pdf-lib library could not be loaded. Check your connection or content blocker and reload — no file has been sent anywhere.";
+    }
+  }
+  var libPoll = setInterval(function(){
+    if (libReady()){ setLibState(); clearInterval(libPoll); }
+  }, 150);
+  window.addEventListener("load", function(){
+    if (libReady()){ setLibState(); clearInterval(libPoll); }
+    else if (libState === "loading"){
+      setTimeout(function(){ if (!libReady()){ libState = "fail"; setLibState(); } }, 6000);
+    }
+  });
+
+  /* ---------- list rendering ---------- */
+  function renderList(){
+    var ul = $("list");
+    ul.innerHTML = "";
+    items.forEach(function(it, idx){
+      var li = document.createElement("li");
+      li.className = "fitem";
+      li.innerHTML =
+        '<div class="fnum">' + (idx + 1) + '</div>' +
+        '<div class="fmeta"><b>' + esc(it.name) + '</b>' +
+          (it.error
+            ? '<span class="err">' + esc(it.error) + '</span>'
+            : '<span>' + fmtSize(it.size) + ' · ' + it.pages + ' page' + (it.pages === 1 ? '' : 's') + '</span>') +
+        '</div>' +
+        '<div class="fbtns">' +
+          '<button type="button" data-act="up" data-id="' + it.id + '" aria-label="Move up" title="Move up">↑</button>' +
+          '<button type="button" data-act="down" data-id="' + it.id + '" aria-label="Move down" title="Move down">↓</button>' +
+          '<button type="button" class="del" data-act="del" data-id="' + it.id + '" aria-label="Remove" title="Remove">✕</button>' +
+        '</div>';
+      ul.appendChild(li);
+    });
+    var valid = items.filter(function(i){ return !i.error; });
+    var sel = $("targetFile");
+    var prev = sel.value;
+    sel.innerHTML = "";
+    valid.forEach(function(it){
+      var o = document.createElement("option");
+      o.value = it.id; o.textContent = it.name + " (" + it.pages + " p)";
+      sel.appendChild(o);
+    });
+    if (prev && valid.some(function(i){ return String(i.id) === prev; })) sel.value = prev;
+    $("mergeBtn").disabled = !(libReady() && valid.length > 0);
+    $("applyBtn").disabled = !(libReady() && valid.length > 0);
+    $("clearBtn").disabled = items.length === 0;
+    $("targetFile").disabled = valid.length === 0;
+  }
+
+  $("list").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-act]") : null;
+    if (!b) return;
+    var id = Number(b.getAttribute("data-id"));
+    var i = items.findIndex(function(x){ return x.id === id; });
+    if (i < 0) return;
+    var act = b.getAttribute("data-act");
+    if (act === "up" && i > 0){ var t = items[i - 1]; items[i - 1] = items[i]; items[i] = t; }
+    else if (act === "down" && i < items.length - 1){ var t2 = items[i + 1]; items[i + 1] = items[i]; items[i] = t2; }
+    else if (act === "del") items.splice(i, 1);
+    renderList();
+  });
+
+  /* ---------- adding files ---------- */
+  function addFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    if (!libReady()){
+      showResult("The PDF library is still loading — try again in a second.", true);
+      return;
+    }
+    files.forEach(function(f){
+      var it = { id: ++seq, name: f.name || ("file-" + seq + ".pdf"), size: f.size, bytes: null, pages: 0, error: null };
+      items.push(it);
+      var reader = new FileReader();
+      reader.onload = async function(){
+        try {
+          it.bytes = new Uint8Array(reader.result);
+          var doc = await window.PDFLib.PDFDocument.load(it.bytes, { updateMetadata: false });
+          it.pages = doc.getPageCount();
+          if (!it.pages) it.error = "No pages found.";
+        } catch (err){
+          var msg = String((err && err.message) || err);
+          if (/encrypt/i.test(msg)) it.error = "Encrypted PDF — password-protected files cannot be opened here.";
+          else it.error = "Could not read this PDF (" + msg.slice(0, 60) + ").";
+          it.bytes = null;
+        }
+        renderList();
+      };
+      reader.onerror = function(){ it.error = "The file could not be read."; renderList(); };
+      reader.readAsArrayBuffer(f);
+    });
+    renderList();
+  }
+
+  $("fileInput").addEventListener("change", function(){ addFiles(this.files); this.value = ""; });
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  $("clearBtn").addEventListener("click", function(){ items = []; renderList(); });
+
+  /* ---------- result + download ---------- */
+  function showResult(html, bad){
+    var el = $("result");
+    el.hidden = false;
+    el.className = "result" + (bad ? " bad" : "");
+    el.innerHTML = html;
+  }
+  function finish(bytes, name, pageCount, note){
+    var blob = bytes instanceof Blob ? bytes : new Blob([bytes], { type: "application/pdf" });
+    if (lastUrl) { try { URL.revokeObjectURL(lastUrl); } catch (e) {} }
+    lastUrl = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = lastUrl; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    showResult("<b>Done:</b> " + esc(name) + " · " + pageCount + " page" + (pageCount === 1 ? "" : "s") + " · " + fmtSize(blob.size) +
+      ". " + (note || "") + ' <a href="' + lastUrl + '" download="' + esc(name) + '">Download it again</a> (the file was made on your device — 0 bytes uploaded).');
+  }
+  function showResultError(err){
+    showResult("<b>Could not finish:</b> " + esc(String((err && err.message) || err)), true);
+  }
+
+  /* ---------- merge ---------- */
+  $("mergeBtn").addEventListener("click", async function(){
+    var valid = items.filter(function(i){ return !i.error && i.bytes; });
+    if (!valid.length) return;
+    if (valid.length === 1){
+      showResult("Add at least two PDFs to merge — or use Single-file actions below for one file.", true);
+      return;
+    }
+    var btn = this; btn.disabled = true; btn.textContent = "Merging…";
+    try {
+      var out = await window.PDFLib.PDFDocument.create();
+      for (var i = 0; i < valid.length; i++){
+        var src = await window.PDFLib.PDFDocument.load(valid[i].bytes, { updateMetadata: false });
+        var pages = await out.copyPages(src, src.getPageIndices());
+        pages.forEach(function(p){ out.addPage(p); });
+      }
+      var bytes = await out.save();
+      var skipped = items.length - valid.length;
+      finish(bytes, "merged-" + valid.length + "-files-" + out.getPageCount() + "p.pdf", out.getPageCount(),
+        "Merged " + valid.length + " files" + (skipped ? " (skipped " + skipped + " unreadable)" : "") + ".");
+    } catch (err){ showResultError(err); }
+    btn.textContent = "Merge all in this order & download"; btn.disabled = false;
+  });
+
+  /* ---------- page ranges ---------- */
+  function parseRanges(str, max){
+    var out = [], seen = {};
+    var parts = String(str || "").split(",");
+    for (var i = 0; i < parts.length; i++){
+      var part = parts[i].trim();
+      if (!part) continue;
+      var m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m){
+        var a = Number(m[1]), b = Number(m[2]);
+        if (a > b){ var t = a; a = b; b = t; }
+        if (a < 1 || b > max) throw new Error("Page " + (b > max ? b : a) + " is outside 1–" + max + ".");
+        for (var p = a; p <= b; p++){ if (!seen[p]){ seen[p] = 1; out.push(p); } }
+      } else if (/^\d+$/.test(part)){
+        var n = Number(part);
+        if (n < 1 || n > max) throw new Error("Page " + n + " is outside 1–" + max + ".");
+        if (!seen[n]){ seen[n] = 1; out.push(n); }
+      } else {
+        throw new Error("Check the page format: use numbers and ranges like 1-3, 5, 8-10.");
+      }
+    }
+    if (!out.length) throw new Error("Enter at least one page number, e.g. 1-3, 5.");
+    return out;
+  }
+
+  $("orgMode").addEventListener("change", function(){
+    $("angleWrap").hidden = this.value !== "rotate";
+    $("ranges").placeholder = this.value === "delete" ? "e.g. 2, 5-6 (pages to remove)" : this.value === "rotate" ? "e.g. 1-3 (pages to rotate)" : "e.g. 1-3, 5";
+  });
+
+  /* ---------- single-file actions ---------- */
+  $("applyBtn").addEventListener("click", async function(){
+    var id = Number($("targetFile").value);
+    var it = items.find(function(x){ return x.id === id && !x.error; });
+    if (!it) { showResult("Pick a PDF from the list first.", true); return; }
+    if (!it.pages) { showResult("This PDF is still loading — try again in a second.", true); return; }
+    var mode = $("orgMode").value, rangesEl = $("ranges");
+    var btn = this; btn.disabled = true; btn.textContent = "Working…";
+    try {
+      var pages = parseRanges(rangesEl.value, it.pages);
+      var src = await window.PDFLib.PDFDocument.load(it.bytes, { updateMetadata: false });
+      var base = it.name.replace(/\.pdf$/i, "");
+      var out, bytes, name, note;
+      if (mode === "extract"){
+        out = await window.PDFLib.PDFDocument.create();
+        var copied = await out.copyPages(src, pages.map(function(p){ return p - 1; }));
+        copied.forEach(function(p){ out.addPage(p); });
+        bytes = await out.save();
+        name = base + "-extracted-" + pages.length + "p.pdf";
+        note = "Extracted page" + (pages.length === 1 ? " " : "s ") + pages.join(", ") + " of " + it.pages + ".";
+        finish(bytes, name, out.getPageCount(), note);
+      } else if (mode === "delete"){
+        var remove = {}; pages.forEach(function(p){ remove[p] = 1; });
+        var keep = []; for (var i = 1; i <= it.pages; i++){ if (!remove[i]) keep.push(i - 1); }
+        if (!keep.length){ throw new Error("You cannot delete every page of the file."); }
+        out = await window.PDFLib.PDFDocument.create();
+        var kept = await out.copyPages(src, keep);
+        kept.forEach(function(p){ out.addPage(p); });
+        bytes = await out.save();
+        name = base + "-deleted-" + pages.length + "p.pdf";
+        note = "Removed page" + (pages.length === 1 ? " " : "s ") + pages.join(", ") + "; " + keep.length + " of " + it.pages + " pages remain.";
+        finish(bytes, name, out.getPageCount(), note);
+      } else {
+        var angle = Number($("angle").value) % 360;
+        var doc = await window.PDFLib.PDFDocument.load(it.bytes, { updateMetadata: false });
+        var dp = doc.getPages();
+        pages.forEach(function(p){
+          var page = dp[p - 1];
+          if (!page) return;
+          var cur = page.getRotation().angle || 0;
+          page.setRotation(window.PDFLib.degrees((cur + angle) % 360));
+        });
+        bytes = await doc.save();
+        name = base + "-rotated-" + angle + ".pdf";
+        note = "Rotated page" + (pages.length === 1 ? " " : "s ") + pages.join(", ") + " by " + angle + "°.";
+        finish(bytes, name, doc.getPageCount(), note);
+      }
+    } catch (err){ showResultError(err); }
+    btn.textContent = "Process & download"; btn.disabled = false;
+  });
+
+  /* ---------- request form ---------- */
+  window.pickPlan = function(label){
+    var sel = $("rplan");
+    for (var i = 0; i < sel.options.length; i++){
+      if (sel.options[i].text === label || sel.options[i].text.indexOf(label.split(" — ")[0]) === 0){ sel.selectedIndex = i; break; }
+    }
+    syncMail();
+  };
+  function requestText(){
+    var L = [];
+    L.push("Zero-Upload PDF Desk — request");
+    L.push("Name: " + ($("rname").value || "(not given)"));
+    L.push("E-mail: " + ($("remail").value || "(not given)"));
+    L.push("What I work with: " + ($("rwhat").value || "(not given)"));
+    L.push("What I want: " + $("rplan").value);
+    L.push("Notes: " + ($("rnotes").value || "(none)"));
+    return L.join("\n");
+  }
+  function syncMail(){
+    var subject = "Zero-Upload PDF Desk request — " + $("rplan").value;
+    $("mailBtn").href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(requestText());
+  }
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ $("formMsg").textContent = "Copied."; }, function(){ fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  }
+  function fallbackCopy(t){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); $("formMsg").textContent = "Copied."; }
+    catch (e) { $("formMsg").textContent = "Copy failed — select the text manually."; }
+    ta.remove();
+  }
+  $("formCopyBtn").addEventListener("click", function(){ copyText(requestText()); });
+  ["rname","remail","rwhat","rnotes"].forEach(function(id){ $(id).addEventListener("input", syncMail); });
+  $("rplan").addEventListener("change", syncMail);
+
+  /* ---------- init ---------- */
+  renderList();
+  setLibState();
+  syncMail();
+})();
+</script>
+</body>
+</html>
