@@ -101,6 +101,11 @@
     background:rgba(255,255,255,.55); line-height:1.3; text-align:center}
   .callout{display:flex; gap:8px; align-items:center; font-family:var(--mono); font-size:10px; color:var(--ink3); margin-top:10px; letter-spacing:.06em}
   .callout .ln{flex:1; height:1px; background:var(--line2)}
+  .promise{margin-top:16px; background:var(--paper2); border:1px solid var(--line); border-radius:6px; padding:12px 14px}
+  .promise .k{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink3); margin-bottom:7px}
+  .promise ul{margin:0; padding:0; list-style:none; font-size:12.5px; color:var(--ink2); line-height:1.5}
+  .promise li{position:relative; padding:2px 0 2px 14px}
+  .promise li:before{content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:1px; background:var(--blue2)}
 
   /* ---------- rail ---------- */
   nav.rail{position:sticky; top:0; z-index:60; background:rgba(247,244,236,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(6px)}
@@ -314,6 +319,15 @@
         <div class="stamp">FIRST PIECE<br>REV 0 · OK/NG</div>
       </div>
       <div class="callout"><span class="ln"></span><span>637 LIVE FORMULAS · 0 MACROS</span><span class="ln"></span></div>
+      <div class="promise">
+        <div class="k">What you get in the file</div>
+        <ul>
+          <li>Real formulas you can read and change — nothing hidden, no macro to trust</li>
+          <li>Shop columns, not a generic tracker: cavity balance, gate vestige, downtime reason</li>
+          <li>Fictional sample data only — no customer name, drawing or part number of anyone's</li>
+          <li>One shop, internal use · free, and it stays free</li>
+        </ul>
+      </div>
     </div>
   </div>
 </header>
