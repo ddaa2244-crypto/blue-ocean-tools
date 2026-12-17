@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRSTPIECE — the paperwork a mold leaves behind, in one Excel file | HyeungUk Lee</title>
+<meta name="description" content="A free 4-tab Excel starter for mold and injection shops: job board with due-date flags, first-shot cavity check with automatic OK/NG, defect and rework log, weekly output. No sign-up, no upload. Paid packs add the full form set and the Level-3 submission file.">
+<meta name="author" content="HyeungUk Lee">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/blue-ocean-tools/firstpiece.html">
+<style>
+  :root{
+    --paper:#f7f4ec; --paper2:#fffdf6; --card:#fffef9;
+    --ink:#15181c; --ink2:#3c444f; --ink3:#6f7885;
+    --line:#d8d1c0; --line2:#c2b9a4;
+    --blue:#0f3d6e; --blue2:#1b5c9e; --blue-dim:#e7eef7;
+    --amber:#b97b06; --amber-dim:#fbf0d6; --amber-line:#e3c483;
+    --red:#a92a1f; --red-dim:#fbe7e3;
+    --green:#1f6b3b; --green-dim:#e8f3ec;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6;
+    background:
+      linear-gradient(var(--paper),var(--paper)),
+      repeating-linear-gradient(0deg,rgba(15,61,110,.055) 0 1px,transparent 1px 24px),
+      repeating-linear-gradient(90deg,rgba(15,61,110,.055) 0 1px,transparent 1px 24px);
+    background-blend-mode:normal;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  }
+  a{color:var(--blue2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:8px; top:8px; background:#fff; border:2px solid var(--blue); padding:8px 12px; z-index:200}
+
+  /* ---------- top strip ---------- */
+  .strip{background:var(--ink); color:#e9e4d8; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase}
+  .strip .wrap{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px}
+  .strip a{color:#e9e4d8; text-transform:none; letter-spacing:0}
+  .strip b{color:#f6c96b; font-weight:700}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:26px 0 34px; border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:34px; align-items:start}
+  .markrow{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .mark{width:46px; height:46px; flex:0 0 auto; background:var(--blue); color:#fff; display:grid; place-items:center; border-radius:4px;
+    box-shadow:0 3px 0 rgba(15,61,110,.28)}
+  .mark svg{width:28px; height:28px; display:block}
+  .wordmark{font-family:var(--mono); font-size:22px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; margin:0; color:var(--ink)}
+  .wordmark span{color:var(--blue2)}
+  .tagline{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3); margin-top:3px}
+  h1{font-family:var(--serif); font-size:40px; line-height:1.1; letter-spacing:-.015em; margin:20px 0 14px; max-width:24ch}
+  h1 em{font-style:italic; color:var(--blue)}
+  .lede{font-size:17px; color:var(--ink2); max-width:60ch; margin:0 0 18px}
+  .lede b{color:var(--ink)}
+  .badges{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 20px; padding:0; list-style:none}
+  .badges li{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    border:1px solid var(--line2); background:var(--paper2); color:var(--ink2); border-radius:3px; padding:4px 8px}
+  .hero-cta{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .btn{appearance:none; font-family:var(--sans); font-size:15px; font-weight:700; border-radius:5px; padding:12px 18px;
+    border:1px solid var(--blue); background:var(--blue); color:#fff; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; line-height:1.2}
+  .btn:hover{background:#0b3057; text-decoration:none}
+  .btn.ghost{background:transparent; color:var(--blue); border-color:var(--line2)}
+  .btn.ghost:hover{background:var(--blue-dim); border-color:var(--blue2)}
+  .btn.amber{background:var(--amber); border-color:var(--amber); color:#fff}
+  .btn.amber:hover{background:#9d6704}
+  .btn.small{font-size:13px; padding:9px 14px}
+  .cta-note{font-size:12.5px; color:var(--ink3); margin:10px 0 0; max-width:46ch}
+
+  /* sheet mock */
+  .sheet{background:var(--card); border:1px solid var(--line2); border-radius:6px; box-shadow:0 1px 0 #fff inset, 0 8px 22px rgba(24,30,38,.09); overflow:hidden; position:relative}
+  .sheet-head{background:var(--ink); color:#f2ecdd; font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+    padding:8px 10px; display:flex; justify-content:space-between; gap:8px}
+  .sheet-head b{color:#f6c96b}
+  .tabs{display:flex; border-bottom:1px solid var(--line); background:#f1ece0; overflow-x:auto; scrollbar-width:none}
+  .tabs span{font-family:var(--mono); font-size:9.5px; letter-spacing:.04em; padding:7px 8px; color:var(--ink3); white-space:nowrap; border-right:1px solid var(--line)}
+  .tabs span:first-child{background:var(--card); color:var(--blue); font-weight:700; box-shadow:inset 0 2px 0 var(--blue)}
+  .mini{padding:10px; display:flex; flex-direction:column; gap:5px}
+  .mini-row{display:grid; grid-template-columns:1.5fr 1fr .8fr .9fr; gap:5px}
+  .mini-row span{height:11px; border-radius:2px; background:#ece6d8}
+  .mini-row.head span{background:#cfd8e4; height:9px}
+  .mini-row span.flag{background:var(--red-dim); border:1px solid #e3b9b2}
+  .mini-row span.ok{background:var(--green-dim); border:1px solid #bcd8c5}
+  .mini-row span.warn{background:var(--amber-dim); border:1px solid var(--amber-line)}
+  .stamp{position:absolute; right:8px; bottom:8px; transform:rotate(-7deg); border:2px solid var(--red); color:var(--red);
+    font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:3px 6px; border-radius:3px;
+    background:rgba(255,255,255,.55); line-height:1.3; text-align:center}
+  .callout{display:flex; gap:8px; align-items:center; font-family:var(--mono); font-size:10px; color:var(--ink3); margin-top:10px; letter-spacing:.06em}
+  .callout .ln{flex:1; height:1px; background:var(--line2)}
+
+  /* ---------- rail ---------- */
+  nav.rail{position:sticky; top:0; z-index:60; background:rgba(247,244,236,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(6px)}
+  .rail-in{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 12px; min-width:0}
+  .rail-in a{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3);
+    padding:11px 10px; white-space:nowrap; border-bottom:2px solid transparent}
+  .rail-in a:hover{color:var(--blue); border-bottom-color:var(--blue); text-decoration:none}
+
+  /* ---------- sections ---------- */
+  main{padding:8px 0 10px}
+  section{padding:40px 0; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  .kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin:0 0 8px; font-weight:700}
+  h2{font-family:var(--serif); font-size:29px; line-height:1.2; margin:0 0 10px; letter-spacing:-.01em}
+  .sub{font-size:15.5px; color:var(--ink2); max-width:66ch; margin:0 0 6px}
+  .sub b{color:var(--ink)}
+
+  /* download block */
+  .dl{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:18px; margin-top:20px}
+  .dl-card{background:var(--card); border:1px solid var(--line2); border-radius:8px; padding:20px}
+  .dl-file{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .xls{width:42px; height:42px; flex:0 0 auto; background:var(--green-dim); border:1px solid #bcd8c5; border-radius:5px; display:grid; place-items:center}
+  .xls svg{width:24px; height:24px; display:block}
+  .fname{font-family:var(--mono); font-size:13.5px; font-weight:700; color:var(--ink); word-break:break-all}
+  .fmeta{font-family:var(--mono); font-size:11px; color:var(--ink3); letter-spacing:.04em}
+  .dl-list{margin:14px 0 0; padding:0; list-style:none; font-size:14px; color:var(--ink2)}
+  .dl-list li{padding:5px 0 5px 20px; position:relative}
+  .dl-list li:before{content:""; position:absolute; left:2px; top:12px; width:9px; height:9px; border:1.5px solid var(--green); border-radius:2px; background:var(--green-dim)}
+  .steps{counter-reset:st; margin:12px 0 0; padding:0; list-style:none}
+  .steps li{counter-increment:st; font-size:13.5px; color:var(--ink2); padding:6px 0 6px 26px; position:relative}
+  .steps li:before{content:counter(st); position:absolute; left:0; top:7px; width:18px; height:18px; border-radius:50%;
+    background:var(--blue); color:#fff; font-family:var(--mono); font-size:10px; display:grid; place-items:center; font-weight:700}
+  .privacy-line{font-family:var(--mono); font-size:11px; color:var(--ink3); margin:14px 0 0; padding-top:12px; border-top:1px dashed var(--line2); line-height:1.5}
+  .privacy-line b{color:var(--ink2)}
+
+  /* table */
+  .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:6px; background:var(--card); margin-top:14px; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; min-width:520px; font-size:13.5px}
+  caption{caption-side:top; text-align:left; font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3); padding:10px 12px 0}
+  th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{background:#efe9dc; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); font-weight:700; white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{font-family:var(--mono); white-space:nowrap; color:var(--ink2)}
+  .tagc{display:inline-block; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; border-radius:3px; padding:2px 6px; border:1px solid var(--line2); color:var(--ink3); background:#fff}
+  .tagc.auto{border-color:#bcd8c5; background:var(--green-dim); color:var(--green)}
+  .tagc.type{border-color:#cdd8e6; background:var(--blue-dim); color:var(--blue)}
+
+  /* cards */
+  .cards4{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px}
+  .card{background:var(--card); border:1px solid var(--line2); border-radius:8px; padding:18px; min-width:0}
+  .card .n{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--blue2); font-weight:700}
+  .card h3{margin:5px 0 6px; font-size:17px; font-family:var(--mono); letter-spacing:.02em}
+  .card p{margin:0; font-size:13.5px; color:var(--ink2)}
+  .card .calc{display:block; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line); font-family:var(--mono); font-size:11px; color:var(--green); letter-spacing:.03em}
+
+  /* why */
+  .why{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:20px}
+  .why div{border-left:3px solid var(--amber); padding:2px 0 2px 14px}
+  .why h3{margin:0 0 5px; font-size:15.5px}
+  .why p{margin:0; font-size:13.5px; color:var(--ink2)}
+  .quotebox{margin:22px 0 0; background:var(--blue-dim); border:1px solid #cdd8e6; border-radius:8px; padding:16px 18px; font-size:14px; color:var(--ink2)}
+  .quotebox b{color:var(--ink)}
+
+  /* pricing */
+  .price{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:20px}
+  .tier{background:var(--card); border:1px solid var(--line2); border-radius:8px; padding:18px; display:flex; flex-direction:column; min-width:0}
+  .tier.mid{border:2px solid var(--blue); box-shadow:0 6px 18px rgba(15,61,110,.10)}
+  .tier .lvl{font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3)}
+  .tier .amt{font-family:var(--serif); font-size:34px; font-weight:700; line-height:1; margin:8px 0 2px}
+  .tier .amt small{font-size:12px; font-family:var(--mono); color:var(--ink3); font-weight:400; letter-spacing:.04em}
+  .tier h3{margin:6px 0 8px; font-size:16px}
+  .tier ul{margin:0 0 14px; padding:0; list-style:none; font-size:13px; color:var(--ink2)}
+  .tier li{padding:3px 0 3px 16px; position:relative}
+  .tier li:before{content:"–"; position:absolute; left:0; color:var(--ink3)}
+  .tier .btn{margin-top:auto; justify-content:center}
+  .ribbon{display:inline-block; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; background:var(--blue); color:#fff; border-radius:3px; padding:2px 6px; margin-bottom:6px}
+  .service{margin-top:14px; background:var(--ink); color:#efe9dc; border-radius:8px; padding:18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:space-between}
+  .service p{margin:0; font-size:14.5px; max-width:60ch; color:#ddd6c8}
+  .service b{color:#fff}
+  .service .btn{background:#f6c96b; border-color:#f6c96b; color:#241c07}
+  .service .btn:hover{background:#ffd98b}
+  .license{font-size:12.5px; color:var(--ink3); margin:14px 0 0; line-height:1.55}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line); padding:12px 0}
+  details:first-of-type{border-top:1px solid var(--line); margin-top:16px}
+  summary{cursor:pointer; font-size:15.5px; font-weight:700; list-style:none; display:flex; gap:10px; align-items:flex-start}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"+"; font-family:var(--mono); color:var(--blue2); font-weight:700; flex:0 0 auto}
+  details[open] summary:before{content:"–"}
+  details p{margin:8px 0 2px 22px; font-size:14px; color:var(--ink2)}
+
+  /* request */
+  .req-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.62fr); gap:20px; margin-top:18px; align-items:start}
+  .form{background:var(--card); border:1px solid var(--line2); border-radius:8px; padding:18px}
+  .fld{display:flex; flex-direction:column; gap:4px; margin-bottom:11px; min-width:0}
+  .fld label{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3)}
+  .fld input,.fld select,.fld textarea{font-family:var(--sans); font-size:14.5px; color:var(--ink); background:#fff;
+    border:1px solid var(--line2); border-radius:4px; padding:9px 10px; width:100%; min-width:0}
+  .fld textarea{min-height:88px; resize:vertical}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--blue2); outline-offset:1px; border-color:var(--blue2)}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+  .formnote{font-size:12px; color:var(--ink3); margin:10px 0 0; line-height:1.5}
+  .msg{font-family:var(--mono); font-size:11.5px; color:var(--green); min-height:16px}
+  .aside{background:var(--blue-dim); border:1px solid #cdd8e6; border-radius:8px; padding:16px}
+  .aside h3{margin:0 0 8px; font-size:15px}
+  .aside p{font-size:13.5px; color:var(--ink2); margin:0 0 10px}
+  .aside ul{margin:0; padding:0; list-style:none; font-size:13px; color:var(--ink2)}
+  .aside li{padding:4px 0 4px 16px; position:relative}
+  .aside li:before{content:">"; position:absolute; left:0; font-family:var(--mono); color:var(--blue2)}
+
+  /* footer */
+  footer{background:var(--ink); color:#cfc8b8; padding:30px 0 calc(34px + env(safe-area-inset-bottom)); font-size:13px}
+  footer a{color:#e9e4d8}
+  .fnav{display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:16px; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase}
+  .fnav a{color:#e9e4d8}
+  footer p{margin:0 0 8px; max-width:76ch; line-height:1.55}
+  footer .fine{color:#9c9484; font-size:12px}
+  footer b{color:#fff}
+
+
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:26px}
+    .dl{grid-template-columns:1fr}
+    .price{grid-template-columns:1fr}
+    .why{grid-template-columns:1fr; gap:12px}
+    .req-grid{grid-template-columns:1fr}
+    h1{font-size:33px}
+  }
+  @media (max-width:640px){
+    .cards4{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    h1{font-size:29px}
+    h2{font-size:24px}
+    section{padding:32px 0}
+    .strip .wrap{font-size:10px}
+    .tier .amt{font-size:30px}
+  }
+  @media print{
+    body{background:#fff}
+    nav.rail,.strip,.hero-cta,.btn{display:none}
+    .sheet,.card,.tier{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b>FIRSTPIECE</b> · mold shop paperwork · rev 0 · 17 Dec 2026</span>
+    <span>HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="markrow">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/>
+            <path d="M12 12v8M4 8.5 12 12l8-3.5"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="wordmark">FIRST<span>PIECE</span></h1>
+          <div class="tagline">The paperwork a mold leaves behind — in one file</div>
+        </div>
+      </div>
+
+      <h1>Four sheets that a mold shop actually fills in — <em>already built</em>.</h1>
+
+      <p class="lede">A new tool lands and the same paper starts again: the tryout report, the first-piece sheet, the defect log, the PM card, the customer submission. This is that set with the formulas already in it. <b>Start with the four free tabs today; the other forms are there when the customer asks for them.</b></p>
+
+      <ul class="badges">
+        <li>No sign-up</li>
+        <li>Excel + Google Sheets</li>
+        <li>Works offline</li>
+        <li>Written by a mold shop owner</li>
+      </ul>
+
+      <div class="hero-cta">
+        <a class="btn" href="assets/firstpiece-starter-4tab.xlsx" download="firstpiece-starter-4tab.xlsx">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+          Download the free .xlsx
+        </a>
+        <a class="btn ghost" href="#whats">What is in the four tabs</a>
+      </div>
+      <p class="cta-note">26 KB, opens in Excel, LibreOffice and Google Sheets. No e-mail address asked, nothing to create, no watermark on your sheet.</p>
+    </div>
+
+    <div>
+      <div class="sheet">
+        <div class="sheet-head"><span>firstpiece-starter-4tab.xlsx</span><b>4 tabs</b></div>
+        <div class="tabs">
+          <span>Job_Board</span><span>First_Shot</span><span>Defect</span><span>Weekly</span>
+        </div>
+        <div class="mini" aria-hidden="true">
+          <div class="mini-row head"><span></span><span></span><span></span><span></span></div>
+          <div class="mini-row"><span></span><span></span><span class="ok"></span><span></span></div>
+          <div class="mini-row"><span></span><span></span><span class="flag"></span><span></span></div>
+          <div class="mini-row"><span></span><span></span><span class="warn"></span><span></span></div>
+          <div class="mini-row"><span></span><span></span><span class="ok"></span><span></span></div>
+          <div class="mini-row"><span></span><span></span><span></span><span></span></div>
+          <div class="mini-row head"><span></span><span></span><span></span><span></span></div>
+          <div class="mini-row"><span></span><span></span><span class="ok"></span><span></span></div>
+          <div class="mini-row"><span></span><span></span><span class="flag"></span><span></span></div>
+        </div>
+        <div class="stamp">FIRST PIECE<br>REV 0 · OK/NG</div>
+      </div>
+      <div class="callout"><span class="ln"></span><span>637 LIVE FORMULAS · 0 MACROS</span><span class="ln"></span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <div class="wrap rail-in">
+    <a href="#free">Free file</a>
+    <a href="#whats">The four tabs</a>
+    <a href="#why">Why a system</a>
+    <a href="#pricing">Packs</a>
+    <a href="#faq">FAQ</a>
+    <a href="#request">Request</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- ==== FREE ==== -->
+    <section id="free">
+      <p class="kicker">Free · no account</p>
+      <h2>Take the four working tabs now</h2>
+      <p class="sub">This is not a sample with half the cells blanked out. It is the file a shop can open on Monday morning: ten example jobs, six ballooned characteristics measured on eight cavities, a defect log with a roll-up, and one line per week of output. Delete the example rows and it is yours.</p>
+
+      <div class="dl">
+        <div class="dl-card">
+          <div class="dl-file">
+            <span class="xls" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1f6b3b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>
+              </svg>
+            </span>
+            <div>
+              <div class="fname">firstpiece-starter-4tab.xlsx</div>
+              <div class="fmeta">26 KB · 4 sheets · 637 formulas · English, mm, yyyy-mm-dd</div>
+            </div>
+          </div>
+          <a class="btn" href="assets/firstpiece-starter-4tab.xlsx" download="firstpiece-starter-4tab.xlsx">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+            Download .xlsx (free)
+          </a>
+          <ul class="dl-list">
+            <li><b>Job_Board</b> — due date in, D-day and a LATE / DUE SOON / ON TIME flag out, plus a stage summary.</li>
+            <li><b>First_Shot_Cavity</b> — tolerances become lower and upper limits; each of 8 cavities is judged OK/NG, and the part verdict is the worst cavity.</li>
+            <li><b>Defect_Rework_Log</b> — defect % per entry, and a roll-up by defect code with rework hours and cost.</li>
+            <li><b>Weekly_Output</b> — plan against actual, attainment %, availability, on-time delivery, and downtime by reason.</li>
+          </ul>
+          <p class="privacy-line"><b>No account, no upload:</b> the file is a static download from this page — there is no form, no e-mail gate and no tracker on it. Only this page's view is counted anonymously (GA4).</p>
+        </div>
+
+        <div class="dl-card">
+          <h3 style="margin:0 0 4px; font-size:16px">Prefer Google Sheets?</h3>
+          <p style="margin:0; font-size:13.5px; color:var(--ink2)">No copy link to click — a sheet is a file, and you keep your own copy. Three steps:</p>
+          <ol class="steps">
+            <li>Download the .xlsx above.</li>
+            <li>In Google Sheets: <b>File → Import → Upload</b>, then pick <b>Replace spreadsheet</b> (or “Create new spreadsheet”).</li>
+            <li>Share it inside your shop. Formulas (IF, COUNTIF, SUMIF, INDEX/MATCH, TODAY) work the same in Sheets.</li>
+          </ol>
+          <p class="license">Why not a “Make a copy” link? Because that link lives in someone else’s Drive and changes under you. This file is yours the moment it is on your disk, and it keeps working with the network off.</p>
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <caption>The free file, tab by tab</caption>
+          <thead>
+            <tr><th scope="col">Tab</th><th scope="col">You type</th><th scope="col">It calculates</th><th scope="col">Rows ready</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Job_Board</b></td>
+              <td>Job no. · customer initials · mold/part · part no. · qty · due date · stage · owner · next action · risk</td>
+              <td>D-day, delay flag <span class="tagc auto">auto</span>, open jobs per stage, late count, high-risk count</td>
+              <td class="num">30</td>
+            </tr>
+            <tr>
+              <td><b>First_Shot_Cavity</b></td>
+              <td>Balloon no. · requirement · nominal · tol + · tol − · measured value per cavity (8) · instrument · note</td>
+              <td>Lower/upper limit, OK/NG per cavity <span class="tagc auto">auto</span>, part verdict, NG count per cavity</td>
+              <td class="num">40 × 8 cavities</td>
+            </tr>
+            <tr>
+              <td><b>Defect_Rework_Log</b></td>
+              <td>Date · job · process · defect code (7, drop-down) · defect qty · produced qty · cause · containment · corrective action · rework min · cost</td>
+              <td>Defect % per entry <span class="tagc auto">auto</span>, overall rate, rework hours and cost, qty by defect code, top code</td>
+              <td class="num">50</td>
+            </tr>
+            <tr>
+              <td><b>Weekly_Output</b></td>
+              <td>Week starting · planned pcs · actual pcs · run hours · downtime hours · main reason (drop-down) · jobs on time · jobs shipped</td>
+              <td>Attainment %, OTD % <span class="tagc auto">auto</span>, roll-up plan/actual, availability, downtime by reason, top reason</td>
+              <td class="num">17 weeks</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==== WHAT ==== -->
+    <section id="whats">
+      <p class="kicker">The four tabs</p>
+      <h2>What each tab answers, in one line</h2>
+      <p class="sub">Every tab exists because somebody asks the question on a Friday afternoon. The formulas do the arithmetic so the answer is not a guess.</p>
+      <div class="cards4">
+        <div class="card">
+          <div class="n">TAB 01</div>
+          <h3>Job_Board</h3>
+          <p>“What is late, what is due this week, and who is holding it?” One row per tool from design to production, with the customer’s initials only — no part drawings, no customer document anywhere near the file.</p>
+          <span class="calc">= due date − today → LATE / DUE SOON / ON TIME</span>
+        </div>
+        <div class="card">
+          <div class="n">TAB 02</div>
+          <h3>First_Shot_Cavity</h3>
+          <p>“Which cavity is out, and by how much?” A ballooned characteristic, its nominal and both tolerances, then one measured value per cavity. The part is NG if any cavity is NG — which is exactly how the customer reads it.</p>
+          <span class="calc">= lower/upper limit · OK/NG per cavity · worst-cavity verdict</span>
+        </div>
+        <div class="card">
+          <div class="n">TAB 03</div>
+          <h3>Defect_Rework_Log</h3>
+          <p>“Is this the same defect as last week?” Defect code, cause, containment and corrective action on one line, with the rework time it cost. Twice on the same code is a process problem, not a cavity problem.</p>
+          <span class="calc">= defect % · rework hours and cost · qty by code · top code</span>
+        </div>
+        <div class="card">
+          <div class="n">TAB 04</div>
+          <h3>Weekly_Output</h3>
+          <p>“Did we hit the plan, and if not, where did the hours go?” Plan, actual, run hours and downtime reason per week. This is the page a customer asks for when delivery slips — answer it with numbers you already have.</p>
+          <span class="calc">= attainment % · OTD % · availability · downtime by reason</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== WHY ==== -->
+    <section id="why">
+      <p class="kicker">Why not a free form</p>
+      <h2>A form is a page. A mold is a sequence.</h2>
+      <p class="sub">There are good free first-article and PPAP forms on the internet, and if one form is all you need, use one. What is missing everywhere is the <b>order</b>: which paper is written when, what it feeds, and what the customer will ask for two weeks later.</p>
+      <div class="why">
+        <div>
+          <h3>One tool, one trail</h3>
+          <p>The tryout report, the first-piece sheet, the defect line and the weekly number are the same story told four times. In these tabs the job number is the thread, so a defect can be traced back to the cavity and the shot.</p>
+        </div>
+        <div>
+          <h3>Written where the work happens</h3>
+          <p>The columns come from a shop that runs molds, not from a template catalogue: cavity balance, gate vestige, clamp tonnage drift, vent depth. The awkward fields are there because they get asked for.</p>
+        </div>
+        <div>
+          <h3>Nothing to install, nothing to upload</h3>
+          <p>No app, no account, no cloud the customer can ask about. An .xlsx opens on the office PC, in the meeting room and on a phone through Sheets — and it still opens in five years.</p>
+        </div>
+      </div>
+      <div class="quotebox"><b>What this is not:</b> it is not a quality system, a certification or a substitute for your customer’s forms. Your customer’s CSR, drawing and specification always win — these tabs are prepared for you to fill in and sign as your own record.</div>
+    </section>
+
+    <!-- ==== PRICING ==== -->
+    <section id="pricing">
+      <p class="kicker">When the customer asks for more</p>
+      <h2>Three packs, each one a finished file set</h2>
+      <p class="sub">The free tabs stay free. The packs add the paperwork around them — the report the customer reads, the extra registers, and the submission file. Ordered by e-mail; you approve the total before anything is paid.</p>
+
+      <div class="price">
+        <div class="tier">
+          <span class="lvl">L1 · entry</span>
+          <div class="amt">$9 <small>one-time</small></div>
+          <h3>First-Shot Report</h3>
+          <ul>
+            <li>Tryout / first-shot report — Word and PDF, one page plus photos</li>
+            <li>6-page how-to: what to photograph, what to measure, what to write when a cavity is out</li>
+            <li>3 customer notification e-mails: first shot done, deviation found, rework plan</li>
+            <li>Editable in Word and Google Docs</li>
+          </ul>
+          <a class="btn ghost small" href="#request" data-plan="First-Shot Report — $9">Request the $9 pack</a>
+        </div>
+
+        <div class="tier mid">
+          <span class="ribbon">Most shops start here</span>
+          <span class="lvl">L2 · main</span>
+          <div class="amt">$29 <small>one-time</small></div>
+          <h3>Paper Pack</h3>
+          <ul>
+            <li>Everything in the free 4 tabs</li>
+            <li>4 more tabs: mold PM and shot counter · setup and changeover · sample and gauge register · steel and outsource PO with incoming inspection</li>
+            <li>8D on one page · NCR · 4M change point sheet</li>
+            <li>“The order of the paper for one mold” — 12 pages, quote to production</li>
+            <li>One shop, internal use · 1 year of updates</li>
+          </ul>
+          <a class="btn small" href="#request" data-plan="Paper Pack — $29">Request the $29 pack</a>
+        </div>
+
+        <div class="tier">
+          <span class="lvl">L3 · submission</span>
+          <div class="amt">$39 <small>one-time</small></div>
+          <h3>Level-3 Submission Pack</h3>
+          <ul>
+            <li>PSW and the dimensional results sheet — 60 characteristics × 6 samples</li>
+            <li>MSA %GRR worksheet · Ppk calculated as you type</li>
+            <li>Control plan and process flow, in the AIAG-style layout</li>
+            <li>Built on AIAG 4th-edition defaults; your customer’s CSR takes priority and is flagged where it changes the form</li>
+            <li>One shop, internal use · 1 year of updates</li>
+          </ul>
+          <a class="btn ghost small" href="#request" data-plan="Level-3 Submission Pack — $39">Request the $39 pack</a>
+        </div>
+      </div>
+
+      <div class="service">
+        <p><b>Rather not fill it in yourself?</b> Our PPAP desk does the whole submission for you — the 18-element file, the dimensional results and the 8D, from <b>$450</b>. Same documents, prepared and checked by a second pair of eyes.</p>
+        <a class="btn" href="b2b-desk.html">⑫ PPAP DESK — from $450</a>
+      </div>
+
+      <p class="license"><b>Licence, on every pack:</b> one shop, internal use. No resale, no redistribution, no sending the file to your customers. These are forms, not consulting, and not legal or certification advice; AIAG, IATF and ISO are not affiliated with this page. All example data in the free file is fictional.</p>
+    </section>
+
+    <!-- ==== FAQ ==== -->
+    <section id="faq">
+      <p class="kicker">Questions</p>
+      <h2>Before you download</h2>
+
+      <details open>
+        <summary>Does it work in Google Sheets as well as Excel?</summary>
+        <p>Yes. The file is a normal .xlsx and every formula is a standard one — IF, COUNTIF, SUMIF, INDEX/MATCH, TODAY — so the same numbers appear in Excel, LibreOffice and Google Sheets. Drop-down lists and conditional colours carry over; print areas may need one re-set after import.</p>
+      </details>
+      <details>
+        <summary>Are there macros or add-ins?</summary>
+        <p>No. Zero macros, zero VBA, zero add-ins, nothing to enable. That is deliberate: a shop PC with macro warnings turned off is a security problem, and a file that does not need them opens anywhere.</p>
+      </details>
+      <details>
+        <summary>Our customer uses their own form. Can we change yours?</summary>
+        <p>Yes — that is what the paid packs are for. Columns can be renamed, tolerance fields added, the customer form rebuilt from ours, and the guide explains which of their requirements change which sheet. What we do not do is claim their form is ours.</p>
+      </details>
+      <details>
+        <summary>We need a full PPAP Level 3 next month. Is the $39 pack enough?</summary>
+        <p>The pack gives you the working files for a Level-3 submission and a place to record 60 characteristics across 6 samples. Whether it is “enough” depends on your customer’s CSR, the submission level they asked for and who signs. If you want it done rather than done-with, the PPAP desk does it from $450, and we will tell you honestly which one fits.</p>
+      </details>
+      <details>
+        <summary>What does it cost after the first year?</summary>
+        <p>The file you bought keeps working forever. The 1-year update window covers formula fixes and new regulation-facing fields; after it, you keep using what you have. Nothing renews by itself and there is no subscription anywhere on this page.</p>
+      </details>
+      <details>
+        <summary>Refunds?</summary>
+        <p>If the file does not open or is broken, tell us within 7 days and the money comes back. Beyond that these are digital goods sent immediately, so a pack you have received is not refundable — ask your questions before you order and we will answer them for free.</p>
+      </details>
+    </section>
+
+    <!-- ==== REQUEST ==== -->
+    <section id="request">
+      <p class="kicker">Request</p>
+      <h2>Ask for a pack, or ask a question first</h2>
+      <p class="sub">The button opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. This page sends nothing by itself, and a request is not an order until you approve the total.</p>
+
+      <div class="req-grid">
+        <form class="form" id="reqForm" novalidate>
+          <div class="two">
+            <div class="fld">
+              <label for="rname">Your name</label>
+              <input id="rname" name="name" type="text" autocomplete="name" placeholder="Name">
+            </div>
+            <div class="fld">
+              <label for="rshop">Shop / company</label>
+              <input id="rshop" name="shop" type="text" placeholder="e.g. 12-person tool shop">
+            </div>
+          </div>
+          <div class="two">
+            <div class="fld">
+              <label for="rplan">What you want</label>
+              <select id="rplan" name="plan">
+                <option>First-Shot Report — $9</option>
+                <option selected>Paper Pack — $29</option>
+                <option>Level-3 Submission Pack — $39</option>
+                <option>All three packs</option>
+                <option>Question about the free file (free)</option>
+                <option>Something else — tell me</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="rwhere">Where you make parts</label>
+              <input id="rwhere" name="where" type="text" placeholder="Country / state, e.g. Michigan, US">
+            </div>
+          </div>
+          <div class="fld">
+            <label for="rnotes">What has to be in it</label>
+            <textarea id="rnotes" name="notes" placeholder="The customer, the submission level they asked for, the form they sent you, the deadline. Two lines is enough."></textarea>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+            <a class="btn" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=FIRSTPIECE%20request">Open the e-mail request</a>
+            <button class="btn ghost" id="copyBtn" type="button">Copy the text instead</button>
+          </div>
+          <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+          <p class="formnote">No card details are collected on this page, ever. Nothing here is a subscription. Your e-mail address is used only to answer this request.</p>
+        </form>
+
+        <aside class="aside">
+          <h3>What happens next</h3>
+          <p>A reply with the actual scope, the price and what is included — usually within one working day. Nothing is charged before you say yes.</p>
+          <ul>
+            <li>Question first? Free, and “nothing applies to you” is a fine answer.</li>
+            <li>Paid pack: files sent by e-mail after payment.</li>
+            <li>Bigger job: the PPAP desk quotes a fixed scope.</li>
+          </ul>
+          <p style="margin:12px 0 0"><a href="b2b-desk.html">⑫ PPAP DESK</a> · <a href="export-desk.html">Export Desk</a> · <a href="rulewatch.html">RuleWatch</a> · <a href="billcraft.html">BillCraft</a></p>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="index.html">All desks &amp; free tools</a>
+      <a href="b2b-desk.html">B2B Desk · ⑫ PPAP DESK</a>
+      <a href="export-desk.html">Export Desk</a>
+      <a href="rulewatch.html">RULEWATCH</a>
+      <a href="billcraft.html">BILLCRAFT</a>
+    </div>
+    <p><b>HyeungUk Lee</b> · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p class="fine">Static HTML page, one file — it works offline. No account, no upload: anonymous page-view analytics (GA4) only. The .xlsx is a plain download; nothing you type in it leaves your computer.</p>
+    <p class="fine">Forms and templates, not consulting, legal or certification advice. Your customer’s CSR, drawing and specification always take priority over anything here. Not affiliated with AIAG, IATF or ISO. All example data is fictional. Sources and file version checked 17 December 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById("reqForm");
+  var mailBtn = document.getElementById("mailBtn");
+  var copyBtn = document.getElementById("copyBtn");
+  var msg = document.getElementById("formMsg");
+  var plan = document.getElementById("rplan");
+
+  // pricing buttons preselect the pack
+  document.querySelectorAll("[data-plan]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var v = a.getAttribute("data-plan");
+      for (var i = 0; i < plan.options.length; i++) {
+        if (plan.options[i].value === v) { plan.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  function value(id){ var el = document.getElementById(id); return el && el.value ? el.value.trim() : ""; }
+
+  function body(){
+    var lines = [];
+    lines.push("FIRSTPIECE request");
+    lines.push("");
+    lines.push("Pack: " + plan.value);
+    lines.push("Name: " + (value("rname") || "(not given)"));
+    if (value("rshop")) lines.push("Shop / company: " + value("rshop"));
+    if (value("rwhere")) lines.push("Where parts are made: " + value("rwhere"));
+    lines.push("");
+    lines.push("What has to be in it:");
+    lines.push(value("rnotes") || "(nothing written yet)");
+    lines.push("");
+    lines.push("— sent from the FIRSTPIECE page");
+    return lines.join("\n");
+  }
+
+  function refresh(){
+    var subj = "FIRSTPIECE request — " + plan.value;
+    mailBtn.setAttribute("href", "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body()));
+  }
+
+  form.addEventListener("input", refresh);
+  form.addEventListener("change", refresh);
+  refresh();
+
+  copyBtn.addEventListener("click", function(){
+    var text = "To: ddaa2244@gmail.com\nSubject: FIRSTPIECE request — " + plan.value + "\n\n" + body();
+    function done(ok){
+      msg.textContent = ok ? "Copied — paste it into an e-mail to ddaa2244@gmail.com." : "Select the text in the form and copy it by hand.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { done(document.execCommand("copy")); } catch(e){ done(false); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
