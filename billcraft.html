@@ -135,7 +135,7 @@
   .ptot tr.big td{border-top:1px solid var(--pink); padding-top:6px; font-size:14px; font-weight:700; color:var(--pink)}
   .ptot tr.big td:last-child{color:var(--red)}
   .paper .pnote{margin-top:12px; border-top:1px solid var(--pline); padding-top:8px; font-size:10.5px; color:var(--pk2); white-space:pre-line}
-  .paper .pfoot{margin-top:10px; font-family:var(--mono); font-size:8.5px; letter-spacing:.06em; color:#9a948a; text-align:center}
+  .paper .pfoot{margin-top:10px; font-family:var(--mono); font-size:8.5px; letter-spacing:.06em; line-height:1.55; color:#9a948a; text-align:center}
   .paper .pfoot b{color:var(--red)}
   .stampfree{position:absolute; right:26px; bottom:26px; font-family:var(--mono); font-size:8px; color:#b9b3a8}
 
@@ -639,7 +639,7 @@
     if(notes || pay){
       html += '<div class="pnote">' + esc(notes ? notes : "") + (pay ? (notes ? "\n" : "") + "Payment: " + esc(pay) : "") + (sign ? "\n\n" + esc(sign) : "") + "</div>";
     }
-    html += '<div class="pfoot">Created with <b>BillCraft</b> — free invoice generator · billcraft</div>';
+    html += '<div class="pfoot">Created with <b>BillCraft</b> — free invoice generator<br>ddaa2244-crypto.github.io/blue-ocean-tools/billcraft.html</div>';
     return html;
   }
   function render(){

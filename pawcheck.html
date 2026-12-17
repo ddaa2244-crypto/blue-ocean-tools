@@ -251,9 +251,13 @@
     body>*:not(#printwrap){display:none!important}
     #printwrap{display:block!important}
     #printwrap .sheet{border:0; box-shadow:none; padding:0; max-width:none}
-    #printwrap .plist{grid-template-columns:1fr 1fr}
-    #printwrap .plist li{font-size:12.5pt}
-    #printwrap .sheet .ph .ttl{font-size:22pt}
+    #printwrap .plist{grid-template-columns:1fr 1fr; gap:4px 18px}
+    #printwrap .plist li{font-size:14pt; padding:7px 0}
+    #printwrap .sheet .ph .ttl{font-size:27pt}
+    #printwrap .sheet .ph .sub2{font-size:9pt}
+    #printwrap .sheet .ph .who{font-size:10pt; padding:6px 10px}
+    #printwrap .sheet .em{font-size:11pt; padding:12px 13px; margin-top:16px}
+    #printwrap .sheet .pf{font-size:9pt; margin-top:16px; padding-top:12px}
   }
 </style>
 </head>
@@ -791,7 +795,10 @@
       if(kg > cap) return;
       var grams = Math.max(1, Math.round(kg * g));
       var tr = document.createElement("tr");
-      var spoon = grams >= 15 ? Math.round(grams / 15) + " tbsp" : grams >= 5 ? "1 tsp–" + Math.max(1, Math.round(grams / 5)) + " tsp" : "a few pieces";
+      var spoon;
+      if(grams < 5){ spoon = "a few pieces"; }
+      else if(grams < 15){ var tsp = Math.max(1, Math.round(grams / 5)); spoon = (tsp <= 1) ? "about 1 tsp" : "1–" + tsp + " tsp"; }
+      else { spoon = Math.round(grams / 15) + " tbsp"; }
       tr.innerHTML = '<td class="n">' + kg + " kg</td><td>" + grams + " g</td><td>" + spoon + "</td>";
       table.appendChild(tr);
     });
@@ -1124,7 +1131,7 @@
       '<div class="who">' + (p === "dog" ? "OUR DOG" : "OUR CAT") + "</div></div>" +
       '<ul class="plist">' + lis + "</ul>" +
       '<div class="em"><b>If it has already been eaten</b>Call your vet or a pet poison helpline. Say the weight, the item and how much. Take the packaging with you. Do not make the pet vomit unless a vet tells you to.</div>' +
-      '<div class="pf"><b>Information only — not veterinary advice.</b> Sources: ASPCA Poison Control, Pet Poison Helpline, Merck Veterinary Manual. Checked 17 Dec 2026. Free checker: PAWCHECK.</div>' +
+      '<div class="pf"><b>Information only — not veterinary advice.</b> Sources: ASPCA Poison Control, Pet Poison Helpline, Merck Veterinary Manual. Checked 17 Dec 2026. Free checker: <b>PAWCHECK</b> — ddaa2244-crypto.github.io/blue-ocean-tools/pawcheck.html</div>' +
       "</div>";
   }
   function renderPoster(){
