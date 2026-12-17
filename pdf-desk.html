@@ -212,7 +212,7 @@
     <div class="result" id="result" hidden aria-live="polite"></div>
 
     <div class="note">
-      <b>Zero-upload check you can do yourself:</b> open your browser's developer tools → Network tab, then add and process a PDF. You will see no request that carries your file — the only outside request this page makes is downloading the pdf-lib script (with an integrity hash) from the jsDelivr CDN. The page has no upload code: no fetch, no XMLHttpRequest, no form post, no cookie and no analytics.
+      <b>Zero-upload check you can do yourself:</b> open your browser's developer tools → Network tab, then add and process a PDF. You will see no request that carries your file — the outside requests this page makes are the pdf-lib script download (with an integrity hash) from the jsDelivr CDN and an anonymous page-view to analytics (GA4). There is no upload code: no XMLHttpRequest and no form post sends your PDF anywhere.
     </div>
   </section>
 
@@ -277,8 +277,8 @@
   <section id="faq">
     <p class="kicker">FAQ</p>
     <h2>Short answers</h2>
-    <details><summary>Are my files really not uploaded?</summary><p>Yes. The file input uses the browser's local File API, the bytes are read into the tab's memory, pdf-lib edits them there, and the result is saved with a local object URL. There is no server to send them to — this site is a single static HTML page. The developer tools Network tab will show only the library download.</p></details>
-    <details><summary>Why does the page touch the internet at all?</summary><p>To load the pdf-lib script from jsDelivr (pinned to version 1.17.1, with a SHA-384 integrity hash so a changed file would be refused). The script is editable code, not your data. After it has loaded once, the page keeps working offline.</p></details>
+    <details><summary>Are my files really not uploaded?</summary><p>Yes. The file input uses the browser's local File API, the bytes are read into the tab's memory, pdf-lib edits them there, and the result is saved with a local object URL. There is no server to send them to — this site is a single static HTML page. The developer tools Network tab will show the library download and one anonymous analytics page-view (GA4) — neither of them carries your file.</p></details>
+    <details><summary>Why does the page touch the internet at all?</summary><p>To load the pdf-lib script from jsDelivr (pinned to version 1.17.1, with a SHA-384 integrity hash so a changed file would be refused), and to send the anonymous page-view to Google Analytics (GA4). Neither request carries your data. After it has loaded once, the page keeps working offline.</p></details>
     <details><summary>Can I merge a PDF and rotate one of its pages?</summary><p>Yes: extract or rotate inside a single file first, then add the result and merge. Extra steps but no upload.</p></details>
     <details><summary>Will my digital signature survive?</summary><p>No. Any change to page order, rotation or content invalidates a digital signature. The signature field itself is not copied on merge or extract.</p></details>
   </section>
@@ -337,7 +337,7 @@
 <footer>
   <div class="wrap">
     <p><b style="color:var(--dim)">ZERO-UPLOAD PDF DESK</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
-    <p>Single HTML page — works offline after the library has loaded. No cookies, no tracking, no uploads. PDF library: <a href="https://github.com/Hopding/pdf-lib" rel="noopener">pdf-lib</a> (MIT), loaded from jsDelivr with an integrity hash.</p>
+    <p>Single HTML page — works offline after the library has loaded. No account, no uploads: your PDFs never leave this browser. Anonymous page-view analytics (GA4) only. PDF library: <a href="https://github.com/Hopding/pdf-lib" rel="noopener">pdf-lib</a> (MIT), loaded from jsDelivr with an integrity hash.</p>
   </div>
 </footer>
 
