@@ -765,7 +765,7 @@
   }
 
   /* ---------------- verdict rendering ---------------- */
-  function verdictOf(it, p){ return it[p] || "caution"; }
+  function verdictOf(it, p){ return (p === "dog" ? it.d : it.k) || "caution"; }
 
   function amountTable(it, p){
     var g = (p === "dog") ? it.p : it.q;
