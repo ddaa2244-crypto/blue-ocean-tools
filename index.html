@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyeungUk Lee — document desks, free checkers and guides for cross-border paperwork</title>
+<meta name="description" content="Fixed-scope documentation desks for EU and US market entry, free regulatory checkers and free SEO guides: forced labour evidence, battery passport data, cosmetics registration, CBAM, PPWR, machinery, TISAX, CRA, and small-business tools. HyeungUk Lee, ddaa2244@gmail.com.">
+<style>
+  :root{
+    --paper:#f8f6f1; --card:#fffefb; --ink:#14171b; --ink2:#3f4750; --ink3:#727a84;
+    --line:#e0dacd; --line2:#cdc5b5; --accent:#1f3a8a; --accent2:#152a68; --gold:#a97b23;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:8px; top:8px; background:#fff; padding:8px 12px}
+
+  header{border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fffefb,var(--paper)); padding:16px 0 0}
+  .topline{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3)}
+  .topline a{color:var(--ink2); text-transform:none; letter-spacing:0}
+  .masthead{margin:34px 0 8px}
+  .name{font-family:var(--mono); font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  h1{font-family:var(--serif); font-size:44px; line-height:1.06; letter-spacing:-.02em; margin:10px 0 16px; max-width:22ch; font-weight:700}
+  h1 em{font-style:italic; color:var(--accent)}
+  .lede{font-size:17.5px; color:var(--ink2); max-width:62ch; margin:0 0 18px}
+  .lede b{color:var(--ink)}
+  .rule{display:flex; gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:0 0 0; overflow:hidden}
+  .rule div{flex:1; padding:12px 14px 14px; border-left:1px solid var(--line); min-width:0}
+  .rule div:first-child{border-left:0; padding-left:0}
+  .rule .k{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .rule .v{font-size:13.5px; color:var(--ink); margin-top:2px; font-weight:600; line-height:1.35}
+  .headspace{height:22px}
+
+  main{padding:6px 0 30px}
+  section{margin:34px 0}
+  .sechead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    border-bottom:2px solid var(--ink); padding-bottom:7px; margin-bottom:4px}
+  .sechead h2{font-family:var(--serif); font-size:25px; margin:0; letter-spacing:-.01em; font-weight:700}
+  .sechead .cnt{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .secintro{font-size:14.5px; color:var(--ink2); margin:10px 0 2px; max-width:70ch}
+
+  /* index rows */
+  .idx{margin:0; padding:0; list-style:none}
+  .idx li{border-bottom:1px solid var(--line)}
+  .idx a.row{display:grid; grid-template-columns:40px 1fr auto; gap:12px; align-items:start;
+    padding:14px 10px 14px 0; color:inherit; text-decoration:none; border-left:3px solid transparent; transition:background .12s,border-color .12s}
+  .idx a.row:hover{background:#fffdf7; border-left-color:var(--accent); text-decoration:none}
+  .idx .no{font-family:var(--mono); font-size:12px; color:var(--ink3); letter-spacing:.06em; padding-top:3px}
+  .idx .body{min-width:0}
+  .idx .t{font-size:17px; font-weight:800; line-height:1.3; letter-spacing:-.005em}
+  .idx .t .tag{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:700;
+    color:#fff; background:var(--accent); border-radius:3px; padding:2px 5px; margin-left:7px; vertical-align:2px; white-space:nowrap}
+  .idx .t .tag.new{background:var(--gold)}
+  .idx .t .tag.ko{background:var(--ink3)}
+  .idx .d{font-size:14px; color:var(--ink2); margin-top:3px; line-height:1.5}
+  .idx .pr{font-family:var(--mono); font-size:12.5px; color:var(--ink); white-space:nowrap; text-align:right; padding-top:4px}
+  .idx .pr small{display:block; font-size:10.5px; color:var(--ink3); letter-spacing:.04em; margin-top:2px}
+
+  .note{background:#fffdf6; border:1px solid var(--line2); border-left:4px solid var(--gold); border-radius:0 9px 9px 0;
+    padding:13px 15px; font-size:14px; color:var(--ink2); margin:16px 0}
+  .note b{color:var(--ink)}
+
+  .how{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+  .how div{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px}
+  .how .n{font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:var(--accent); font-weight:700}
+  .how b{display:block; font-size:14.5px; margin:4px 0 3px}
+  .how p{font-size:13px; color:var(--ink2); margin:0}
+
+  .contact{background:#14171b; color:#f0ece3; border-radius:14px; padding:24px 20px; margin-top:26px}
+  .contact .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#9aa4b0}
+  .contact h2{font-family:var(--serif); font-size:27px; margin:6px 0 10px; color:#fff; letter-spacing:-.01em}
+  .contact p{color:#c2cad3; font-size:15px; margin:0 0 14px; max-width:58ch}
+  .contact a.mail{display:inline-block; font-family:var(--mono); font-size:15px; color:#14171b; background:#e9ddc2; padding:11px 16px; border-radius:8px; font-weight:700; text-decoration:none}
+  .contact a.mail:hover{background:#f3e9d3}
+  .contact .fine{font-size:12.5px; color:#8c97a3; margin:12px 0 0}
+
+  .limits{margin-top:18px; font-size:13.5px; color:var(--ink2)}
+  .limits b{color:var(--ink)}
+  footer{border-top:1px solid var(--line); padding:20px 0 calc(38px + env(safe-area-inset-bottom)); font-size:12.5px; color:var(--ink3)}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--ink2)}
+
+  @media (max-width:820px){
+    .rule{display:block; border-bottom:0}
+    .rule div{border-left:0; border-bottom:1px solid var(--line); padding:10px 0}
+    .how{grid-template-columns:1fr}
+    h1{font-size:35px}
+    .idx a.row{grid-template-columns:30px 1fr; gap:10px}
+    .idx .pr{grid-column:2; text-align:left; padding-top:2px}
+    .idx .pr small{display:inline; margin-left:6px}
+  }
+  @media (max-width:520px){
+    h1{font-size:30px}
+    .sechead h2{font-size:22px}
+    .lede{font-size:16px}
+    .contact{padding:20px 16px}
+  }
+  @media print{
+    body{background:#fff}
+    .contact{background:#fff; color:#111; border:1px solid #ccc}
+    .contact h2,.contact p,.contact .fine{color:#111}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <span>HyeungUk Lee · Independent document desks</span>
+      <span><a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+    </div>
+    <div class="masthead">
+      <div class="name">Contents</div>
+      <h1>Paperwork for selling across a border, <em>made into files</em>.</h1>
+      <p class="lede">I assemble the documents a small exporter, brand or agency is asked for — for the EU and the US — and publish free checkers and guides that answer the first question for nothing. <b>You get editable files, a fixed price, and a source for every date.</b></p>
+    </div>
+    <div class="rule">
+      <div><div class="k">Desks</div><div class="v">3 production lines · 12 services</div></div>
+      <div><div class="k">Free tools</div><div class="v">1 checker · 6 tools</div></div>
+      <div><div class="k">Free guides</div><div class="v">5 checklists</div></div>
+      <div><div class="k">Sources checked</div><div class="v">17 Dec 2026</div></div>
+    </div>
+    <div class="headspace"></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ============ DESKS ============ -->
+  <section id="desks">
+    <div class="sechead"><h2>Document desks</h2><span class="cnt">Fixed scope · fixed price · files by e-mail</span></div>
+    <p class="secintro">Each desk is a production line: a rule database, a document template set and a two-person check. Buy one scope, get one price; no retainer is required to start.</p>
+    <ul class="idx">
+      <li>
+        <a class="row" href="eu-compliance.html">
+          <span class="no">01</span>
+          <span class="body">
+            <span class="t">EU compliance files<span class="tag">Desk</span></span>
+            <span class="d">CBAM supplier emissions · PPWR packaging DoC · Machinery Regulation 2027 technical file · TISAX ISA2027 evidence · CRA Annex VII traceability. For manufacturers and exporters whose EU customer sent a questionnaire.</span>
+          </span>
+          <span class="pr">fixed fee<small>from $1,800 · monthly options</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="export-desk.html">
+          <span class="no">02</span>
+          <span class="body">
+            <span class="t">Export &amp; compliance desks<span class="tag new">New</span></span>
+            <span class="d">EU forced-labour evidence file (applies 14 Dec 2027) · battery passport data assembly (18 Feb 2027) · US MoCRA and EU CPNP registration paperwork · white-label document back office for agencies. Free sample or quote.</span>
+          </span>
+          <span class="pr">from $300<small>per brand · per file</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="b2b-desk.html">
+          <span class="no">03</span>
+          <span class="body">
+            <span class="t">B2B Desk<span class="tag">Desk</span></span>
+            <span class="d">Google Business Profile reinstatement (US, UK) · PPAP Level 3 and 8D quality documentation · US certified payroll WH-347 for public works subcontractors. Small businesses with no quality or compliance staff.</span>
+          </span>
+          <span class="pr">from $99<small>+ $300 on delivery</small></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ FREE TOOLS ============ -->
+  <section id="tools">
+    <div class="sechead"><h2>Free checkers and tools</h2><span class="cnt">No sign-up · nothing stored</span></div>
+    <p class="secintro">The first question is always “does this even apply to me?”. These answer it before you spend anything.</p>
+    <ul class="idx">
+      <li>
+        <a class="row" href="rulewatch.html">
+          <span class="no">04</span>
+          <span class="body">
+            <span class="t">RULEWATCH — 60-second regulatory check<span class="tag new">New</span></span>
+            <span class="d">Pick your product and your markets (EU · US · Japan · Korea) and get the rules that apply, the next deadline counted down, and the documents you will be asked for — 21 rules, every entry linked to its official source.</span>
+          </span>
+          <span class="pr">free<small>Pro monitoring $19/month</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="curtain-call.html">
+          <span class="no">05</span>
+          <span class="body">
+            <span class="t">Curtain Call — Eventbrite fee calculator</span>
+            <span class="d">What a small theatre actually keeps per ticket after platform and payment fees, and what the concession stand would add if it was prepaid with the ticket.</span>
+          </span>
+          <span class="pr">free<small>calculator</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="fundlight.html">
+          <span class="no">06</span>
+          <span class="body">
+            <span class="t">FundLight — fund accounting for small organizations</span>
+            <span class="d">Restricted and unrestricted funds, receipts and a statement a treasurer can hand over, for clubs and tiny non-profits that will not pay $79 a month for accounting software.</span>
+          </span>
+          <span class="pr">$15<small>/month</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="hivenote.html">
+          <span class="no">07</span>
+          <span class="body">
+            <span class="t">HiveNote — voice inspection log for beekeepers</span>
+            <span class="d">Speak for thirty seconds with gloves on; get a structured hive record per box that you can compare across the season.</span>
+          </span>
+          <span class="pr">free beta<small>$6/month planned</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="petpass.html">
+          <span class="no">08</span>
+          <span class="body">
+            <span class="t">PetPass — departure calendar for pet relocation<span class="tag ko">Korean</span></span>
+            <span class="d">Work backwards from the flight date: rabies titre timing, quarantine windows, export health certificate and airline crate rules.</span>
+          </span>
+          <span class="pr">free<small>Korean-language</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="studio-doctor.html">
+          <span class="no">09</span>
+          <span class="body">
+            <span class="t">Studio Doctor — home recording room diagnosis<span class="tag ko">Korean</span></span>
+            <span class="d">Answer a few questions about the room and get the treatment order that matters: where the reflection is coming from, what to buy first, what not to buy.</span>
+          </span>
+          <span class="pr">free<small>Korean-language</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="creator-tax.html">
+          <span class="no">10</span>
+          <span class="body">
+            <span class="t">Creator Tax Scan — foreign-currency income check<span class="tag ko">Korean</span></span>
+            <span class="d">For creators paid in dollars by a platform: which Korean filing applies, what the zero-rate VAT question actually means, and what to keep.</span>
+          </span>
+          <span class="pr">free<small>Korean-language</small></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ GUIDES ============ -->
+  <section id="guides">
+    <div class="sechead"><h2>Free guides</h2><span class="cnt">Checklists, no e-mail required</span></div>
+    <p class="secintro">The document lists behind the desks, published as plain checklists. If you only need to know what to gather, these are enough.</p>
+    <ul class="idx">
+      <li>
+        <a class="row" href="guides/eu-cbam-supplier-checklist.html">
+          <span class="no">11</span>
+          <span class="body">
+            <span class="t">CBAM supplier embedded-emissions data request</span>
+            <span class="d">The data a non-EU supplier must give an EU importer for the 2026 definitive period, and the fields suppliers usually send wrong.</span>
+          </span>
+          <span class="pr">free<small>guide</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="guides/eu-ppwr-doc-checklist.html">
+          <span class="no">12</span>
+          <span class="body">
+            <span class="t">PPWR declaration of conformity and technical documentation</span>
+            <span class="d">Annex VII and Annex VIII in practice: what a packaging file contains, and the recyclability and minimisation evidence behind it.</span>
+          </span>
+          <span class="pr">free<small>guide</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="guides/tisax-isa-2027-checklist.html">
+          <span class="no">13</span>
+          <span class="body">
+            <span class="t">TISAX ISA2027 evidence preparation</span>
+            <span class="d">For automotive tier-2 and tier-3 suppliers: scope, self-assessment and the evidence binder an assessor will ask to see from 1 January 2027.</span>
+          </span>
+          <span class="pr">free<small>guide</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="guides/uk-gbp-reinstatement-checklist.html">
+          <span class="no">14</span>
+          <span class="body">
+            <span class="t">UK Google Business Profile reinstatement evidence</span>
+            <span class="d">The evidence set that matches the business name and address exactly — the part most appeals fail on.</span>
+          </span>
+          <span class="pr">free<small>guide</small></span>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="guides/wh347-certified-payroll-checklist.html">
+          <span class="no">15</span>
+          <span class="body">
+            <span class="t">WH-347 certified payroll rejection errors and audit checklist</span>
+            <span class="d">The twelve checks a compliance officer runs on a weekly certified payroll, and the errors that trigger a withholding.</span>
+          </span>
+          <span class="pr">free<small>guide</small></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section id="how">
+    <div class="sechead"><h2>How it works</h2><span class="cnt">E-mail only · no meetings required</span></div>
+    <div class="how">
+      <div><div class="n">01</div><b>Free check first</b><p>Tell me the product, the market and the deadline. I reply with what applies and what is missing — free, usually the same working day.</p></div>
+      <div><div class="n">02</div><b>Fixed price, then 50%</b><p>One scope, one price valid 14 days. Half to start, half on delivery, two revisions included.</p></div>
+      <div><div class="n">03</div><b>Files in the inbox</b><p>Editable documents plus a PDF preview and an index. You sign, submit and stay the responsible party.</p></div>
+    </div>
+    <div class="note"><b>Regulation dates move.</b> In 2026 the EUDR slipped to 30 December 2026, the AI Act high-risk dates moved to 2027 and 2028, and the battery data points were revised a third time. Every quote here carries a clause that if the timetable changes, the scope is re-set to the new dates instead of delivered to the old ones — and every date on these pages links to the source that would announce the change.</div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section>
+    <div class="contact">
+      <div class="k">Contact</div>
+      <h2>Tell me the product and the market</h2>
+      <p>One e-mail is enough: what you sell, where you sell it, and the deadline you are working to. If nothing applies to you, I will say so — that answer is free too.</p>
+      <a class="mail" href="mailto:ddaa2244@gmail.com?subject=Desk%20request">ddaa2244@gmail.com</a>
+      <p class="fine">E-mail only · HyeungUk Lee · no phone line · no newsletter, no tracking, no cookies on any page here.</p>
+    </div>
+    <p class="limits"><b>What none of this is:</b> legal, tax or customs advice; a certification, an approval or a compliance certificate; or a substitute for your EU responsible person, US agent, notified body or safety assessor. Documents are prepared for you to sign and submit, supplier data is recorded as self-declared, and no outcome is guaranteed.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink2)">HyeungUk Lee</b> · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Static HTML pages — they work offline. No cookies, no analytics, no network calls. Last sources check: 17 December 2026.</p>
+  </div>
+</footer>
+</body>
+</html>

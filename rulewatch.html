@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RULEWATCH — free 60-second regulatory check for your product and markets | HyeungUk Lee</title>
+<meta name="description" content="Pick what you sell and where you sell it: get the EU, US, Japan and Korea rules that apply, the deadline that comes first, and the documents you will be asked for — free, no sign-up, with an official source for every date.">
+<style>
+  :root{
+    --bg:#070a10; --panel:#0e1420; --panel2:#131b29; --line:#202b3c; --line2:#2c3a4f;
+    --text:#e9eff8; --dim:#8fa0b8; --dim2:#6b7d95;
+    --green:#4ade80; --green-dim:rgba(74,222,128,.12); --green-line:rgba(74,222,128,.35);
+    --amber:#fbbf24; --amber-dim:rgba(251,191,36,.12); --amber-line:rgba(251,191,36,.35);
+    --cyan:#38bdf8; --cyan-dim:rgba(56,189,248,.12);
+    --red:#f87171;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.58;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  }
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:8px; top:8px; background:#fff; color:#000; padding:8px 12px; z-index:99}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(600px 300px at 82% -10%, rgba(74,222,128,.15), transparent 70%),
+      radial-gradient(500px 260px at 10% 0%, rgba(56,189,248,.10), transparent 70%),
+      linear-gradient(180deg,#0a0f18,#070a10);
+    border-bottom:1px solid var(--line);
+    padding:20px 0 30px;
+  }
+  .topline{
+    display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim2);
+  }
+  .topline a{color:var(--dim); text-transform:none; letter-spacing:0}
+  .brand{display:flex; align-items:center; gap:11px; margin:26px 0 12px}
+  .radar{flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--green-line); background:var(--green-dim); position:relative; overflow:hidden}
+  .radar svg{display:block; width:100%; height:100%}
+  .radar .sweep{transform-origin:50% 50%; animation:sweep 4s linear infinite}
+  @keyframes sweep{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){ .radar .sweep{animation:none} }
+  h1.wordmark{
+    font-family:var(--mono); font-size:26px; font-weight:700; letter-spacing:.20em;
+    margin:0; text-transform:uppercase; color:#fff;
+  }
+  h1.wordmark span{color:var(--green)}
+  .tagline{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim2); margin-top:5px}
+  .headline{font-family:var(--serif); font-size:34px; line-height:1.16; letter-spacing:-.01em; margin:14px 0 12px; max-width:24ch; color:#fff}
+  .lede{font-size:16.5px; color:#c3d0e2; max-width:62ch; margin:0 0 18px}
+  .lede b{color:#fff}
+  .herometa{display:flex; gap:16px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; color:var(--dim)}
+  .herometa b{color:var(--green); font-weight:700}
+  .herometa .dot{color:var(--line2)}
+
+  /* ---------- sticky nav ---------- */
+  nav.rail{position:sticky; top:0; z-index:40; background:rgba(7,10,16,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .rail-in{display:flex; align-items:center; gap:2px; overflow-x:auto; height:46px; padding:0 14px; scrollbar-width:none}
+  .rail-in::-webkit-scrollbar{display:none}
+  .rail a{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim);
+    padding:7px 9px; border-radius:6px; white-space:nowrap; text-decoration:none}
+  .rail a:hover{color:var(--text); background:var(--panel2)}
+  .rail a.req{color:var(--green); margin-left:auto}
+
+  main{padding:26px 0 30px}
+  section{margin:30px 0}
+  h2{font-family:var(--serif); font-size:27px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em; color:#fff}
+  h3{font-size:16px; margin:18px 0 6px; letter-spacing:.01em}
+  p{margin:0 0 12px}
+  .sub{color:var(--dim); font-size:14.5px; max-width:70ch}
+  .kicker{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--green); margin:0 0 6px}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px}
+
+  /* ---------- checker ---------- */
+  .checker{background:linear-gradient(180deg,var(--panel),#0b111b); border:1px solid var(--line2); border-radius:16px; padding:18px 16px 20px}
+  .step{margin:0 0 20px}
+  .step:last-child{margin-bottom:0}
+  .step-head{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+  .step-no{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--green);
+    border:1px solid var(--green-line); background:var(--green-dim); border-radius:5px; padding:2px 7px}
+  .step-title{font-size:15.5px; font-weight:700; color:#fff}
+  .step-hint{font-family:var(--mono); font-size:11px; color:var(--dim2); letter-spacing:.04em}
+
+  .chipgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:8px}
+  .chip{
+    appearance:none; font-family:inherit; text-align:left; cursor:pointer;
+    display:flex; align-items:center; gap:9px; min-width:0;
+    background:var(--panel2); border:1px solid var(--line); border-radius:11px;
+    color:var(--text); font-size:13.5px; line-height:1.3; padding:11px 12px; transition:border-color .12s, background .12s;
+  }
+  .chip:hover{border-color:var(--line2); background:#17202f}
+  .chip .ico{flex:0 0 20px; width:20px; height:20px; color:var(--dim)}
+  .chip .ico svg{display:block; width:20px; height:20px}
+  .chip .txt{min-width:0}
+  .chip .sm{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.03em; color:var(--dim2); margin-top:2px; text-transform:uppercase}
+  .chip[aria-pressed="true"]{border-color:var(--green-line); background:var(--green-dim)}
+  .chip[aria-pressed="true"] .ico{color:var(--green)}
+  .chip[aria-pressed="true"] .sm{color:var(--green)}
+  .chip:active{transform:scale(.995)}
+
+  .marketchips{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px}
+  .mchip .big{font-family:var(--mono); font-size:14px; font-weight:700; letter-spacing:.10em}
+
+  /* ---------- result ---------- */
+  .result{border:1px solid var(--line2); border-radius:14px; background:var(--panel)}
+  .result-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:14px 16px; border-bottom:1px solid var(--line)}
+  .result-title{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+  .timer{font-family:var(--mono); font-size:12px; color:var(--green); letter-spacing:.06em}
+  .empty{padding:26px 18px; text-align:center; color:var(--dim2); font-size:14px}
+  .summary{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border-bottom:1px solid var(--line)}
+  .summary div{background:var(--panel); padding:12px 14px; min-width:0}
+  .summary .lbl{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim2); margin-bottom:3px}
+  .summary .val{font-family:var(--mono); font-size:19px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .summary .val.g{color:var(--green)}
+  .summary .val.a{color:var(--amber)}
+  .summary .note{font-size:11px; color:var(--dim2); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  .mgroup{padding:4px 0 0}
+  .mgroup-head{display:flex; align-items:center; gap:8px; padding:12px 16px 6px; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+  .mgroup-head .flag{color:var(--cyan); font-weight:700}
+  .mgroup-head .cnt{color:var(--dim2)}
+
+  .rule{padding:13px 16px; border-top:1px solid var(--line)}
+  .rule:first-of-type{border-top:1px solid var(--line)}
+  .rule-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .rule-name{font-size:15px; font-weight:700; color:#fff; line-height:1.35; min-width:0}
+  .rule-name .short{font-family:var(--mono); font-size:10.5px; font-weight:400; letter-spacing:.08em; color:var(--dim2); display:block; margin-top:2px}
+  .stamp{font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.06em; padding:3px 8px; border-radius:5px; white-space:nowrap}
+  .stamp.soon{background:var(--amber-dim); color:var(--amber); border:1px solid var(--amber-line)}
+  .stamp.force{background:var(--green-dim); color:var(--green); border:1px solid var(--green-line)}
+  .rule-when{font-family:var(--mono); font-size:12px; color:var(--dim); margin:7px 0 0}
+  .rule-when b{color:#fff}
+  .rule-note{font-size:13.5px; color:#b3c2d6; margin:7px 0 0; line-height:1.5}
+  .docs{margin:8px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:1fr; gap:4px}
+  .docs li{position:relative; padding-left:19px; font-size:13px; color:#c8d5e6; line-height:1.45}
+  .docs li:before{content:""; position:absolute; left:3px; top:7px; width:7px; height:7px; border-radius:2px;
+    background:transparent; border:1.5px solid var(--green-line)}
+  .srcline{display:inline-block; margin-top:7px; font-family:var(--mono); font-size:11px; color:var(--dim2); letter-spacing:.03em}
+  .srcline:hover{color:var(--cyan)}
+  .result-foot{display:flex; gap:8px; flex-wrap:wrap; padding:14px 16px; border-top:1px solid var(--line)}
+  .btn{
+    appearance:none; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    padding:11px 16px; border-radius:9px; font-size:14px; font-weight:700; text-decoration:none; border:1px solid transparent;
+  }
+  .btn.primary{background:var(--green); color:#04180c; border-color:var(--green)}
+  .btn.primary:hover{background:#5ee98f; text-decoration:none}
+  .btn.ghost{background:transparent; color:var(--text); border-color:var(--line2)}
+  .btn.ghost:hover{border-color:var(--dim); text-decoration:none}
+  .btn.sm{padding:8px 12px; font-size:12.5px}
+
+  /* ---------- calendar ---------- */
+  .cal{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel)}
+  .cal-year{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim2);
+    padding:11px 16px; background:var(--panel2); border-bottom:1px solid var(--line); border-top:1px solid var(--line)}
+  .cal-year:first-child{border-top:0}
+  .cal-row{display:grid; grid-template-columns:104px 1fr; gap:12px; padding:11px 16px; border-bottom:1px solid var(--line); font-size:14px}
+  .cal-row:last-child{border-bottom:0}
+  .cal-date{font-family:var(--mono); font-size:12.5px; color:var(--green); letter-spacing:.02em; padding-top:1px}
+  .cal-main b{display:block; color:#fff; font-size:14.5px; line-height:1.4}
+  .cal-main .d{font-size:12.5px; color:var(--dim); margin-top:2px}
+  .cal-main .mkt{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--cyan); margin-right:7px}
+
+  /* ---------- plans ---------- */
+  .plans{display:grid; grid-template-columns:repeat(auto-fit,minmax(196px,1fr)); gap:10px; margin-top:12px}
+  .plan{background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:16px 15px; min-width:0}
+  .plan.key{border-color:var(--green-line); background:linear-gradient(180deg,rgba(74,222,128,.08),var(--panel))}
+  .plan .pname{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+  .plan .price{font-family:var(--mono); font-size:23px; font-weight:700; color:#fff; margin:5px 0 1px; letter-spacing:-.01em}
+  .plan .price span{font-size:12px; color:var(--dim2); font-weight:400}
+  .plan .who{font-size:12.5px; color:var(--green); margin-bottom:8px}
+  .plan ul{margin:0; padding:0; list-style:none; font-size:12.5px; color:#b9c7d9}
+  .plan li{padding:4px 0 4px 15px; position:relative; line-height:1.45; border-top:1px dashed rgba(255,255,255,.06)}
+  .plan li:first-child{border-top:0}
+  .plan li:before{content:"·"; position:absolute; left:3px; color:var(--green)}
+  .bundles{margin-top:12px; font-size:13px; color:var(--dim)}
+  .bundles b{color:var(--text)}
+
+  /* ---------- request ---------- */
+  .request{border:1px solid var(--green-line); border-radius:16px; padding:20px 16px; background:linear-gradient(180deg,rgba(74,222,128,.07),var(--panel))}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .field{min-width:0}
+  .field.full{grid-column:1/-1}
+  .field label{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin-bottom:5px}
+  input,select,textarea{
+    width:100%; font-family:inherit; font-size:15px; color:var(--text); background:#0a1018;
+    border:1px solid var(--line2); border-radius:9px; padding:10px 11px;
+  }
+  input:focus,select,textarea:focus{outline:2px solid rgba(74,222,128,.25); border-color:var(--green-line)}
+  textarea{resize:vertical; min-height:104px; line-height:1.5; font-family:var(--mono); font-size:13px}
+  .formnote{font-size:12.5px; color:var(--dim2); margin:10px 0 0; line-height:1.55}
+  .copied{font-family:var(--mono); font-size:12px; color:var(--green)}
+
+  /* ---------- boundaries ---------- */
+  .bounds{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
+  .bound{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:0 10px 10px 0; padding:13px 15px}
+  .bound b{display:block; color:#fff; font-size:14px; margin-bottom:3px}
+  .bound p{font-size:13px; color:#b3c2d6; margin:0}
+
+  .also{border-top:1px solid var(--line); margin-top:26px; padding-top:16px; font-size:13.5px; color:var(--dim)}
+  .also a{margin-right:14px}
+  footer{border-top:1px solid var(--line); padding:20px 0 calc(40px + env(safe-area-inset-bottom)); font-size:12.5px; color:var(--dim2)}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--dim)}
+
+  @media (max-width:520px){
+    .headline{font-size:28px}
+    h2{font-size:23px}
+    .summary{grid-template-columns:1fr; }
+    .summary div{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:10px 14px}
+    .summary .lbl{margin:0}
+    .summary .note{display:none}
+    .grid2{grid-template-columns:1fr}
+    .bounds{grid-template-columns:1fr}
+    .cal-row{grid-template-columns:1fr; gap:2px}
+    .cal-date{color:var(--dim)}
+    .chipgrid{grid-template-columns:1fr}
+    .marketchips{grid-template-columns:1fr 1fr}
+    .result-foot .btn{flex:1}
+  }
+  @media (min-width:760px){
+    .docs{grid-template-columns:1fr 1fr; gap:4px 16px}
+  }
+  @media print{
+    body{background:#fff; color:#111}
+    nav.rail,.hideprint,.request,.radar{display:none!important}
+    header.hero{background:#fff; border-bottom:1px solid #ccc; color:#111}
+    h1.wordmark,.headline,h2,.rule-name,.cal-main b,.summary .val{color:#111}
+    .lede,.rule-note,.sub,.stamp,.cal-main .d{color:#333}
+    .panel,.result,.cal,.checker{background:#fff; border-color:#ccc}
+    .summary div{background:#fff}
+    .rule{break-inside:avoid}
+    .chip{background:#fff; border-color:#ccc; color:#111}
+    a{color:#111}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#checker">Skip to the check</a>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="topline">
+      <span>RULEWATCH · HyeungUk Lee</span>
+      <span><a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+    </div>
+    <div class="brand">
+      <span class="radar" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(74,222,128,.25)" stroke-width="1"/>
+          <circle cx="22" cy="22" r="12.5" fill="none" stroke="rgba(74,222,128,.20)" stroke-width="1"/>
+          <circle cx="22" cy="22" r="6" fill="none" stroke="rgba(74,222,128,.16)" stroke-width="1"/>
+          <line x1="3" y1="22" x2="41" y2="22" stroke="rgba(74,222,128,.14)" stroke-width="1"/>
+          <line x1="22" y1="3" x2="22" y2="41" stroke="rgba(74,222,128,.14)" stroke-width="1"/>
+          <g class="sweep">
+            <path d="M22 22 L22 3 A19 19 0 0 1 36.5 9.5 Z" fill="rgba(74,222,128,.35)"/>
+          </g>
+          <circle cx="30" cy="15" r="1.7" fill="#4ade80"/>
+          <circle cx="15.5" cy="27" r="1.3" fill="rgba(74,222,128,.7)"/>
+        </svg>
+      </span>
+      <div>
+        <h1 class="wordmark">RULE<span>WATCH</span></h1>
+        <div class="tagline">Regulatory calendar · self-check · monitoring</div>
+      </div>
+    </div>
+    <p class="headline">Which rules actually apply to <em>your</em> product?</p>
+    <p class="lede">Pick what you sell and where you sell it. In about <b>60 seconds</b> you get the rules that apply, the deadline that comes first, and the documents you will be asked for — with an <b>official source</b> for every date.</p>
+    <div class="herometa">
+      <span><b>21</b> rules</span><span class="dot">/</span>
+      <span><b>4</b> markets</span><span class="dot">/</span>
+      <span><b>11</b> dated deadlines to 2028</span><span class="dot">/</span>
+      <span>verified <b>17 Dec 2026</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <div class="rail-in">
+    <a href="#checker">Check</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#plans">Plans</a>
+    <a href="#limits">Limits</a>
+    <a class="req" href="#request">Request monitoring</a>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ============ CHECKER ============ -->
+  <section id="checker">
+    <p class="kicker">The check</p>
+    <h2>Three taps, one rule set</h2>
+    <p class="sub">Nothing is sent anywhere and nothing is stored: the list is built in your browser. Every rule below links to the official page that would announce a change to it.</p>
+
+    <div class="checker" style="margin-top:14px">
+      <div class="step">
+        <div class="step-head">
+          <span class="step-no">01</span>
+          <span class="step-title">What do you sell?</span>
+          <span class="step-hint">pick one or more</span>
+        </div>
+        <div class="chipgrid" id="productGrid"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-no">02</span>
+          <span class="step-title">Where do you sell, or plan to sell?</span>
+          <span class="step-hint">pick at least one</span>
+        </div>
+        <div class="marketchips" id="marketGrid"></div>
+      </div>
+
+      <div class="step" style="margin-bottom:0">
+        <div class="step-head">
+          <span class="step-no">03</span>
+          <span class="step-title">Your rule set</span>
+          <span class="step-hint" id="timer" hidden>00:00</span>
+        </div>
+        <div class="result" id="result">
+          <div class="result-head">
+            <span class="result-title">Result</span>
+            <button class="btn ghost sm hideprint" id="resetBtn" type="button" hidden>Start over</button>
+          </div>
+          <div class="empty" id="resultEmpty">
+            Choose a product and at least one market above — the rules, the first deadline and the document list appear here.
+          </div>
+          <div id="resultBody" hidden></div>
+          <div class="result-foot" id="resultFoot" hidden>
+            <a class="btn primary" href="#request" id="toRequest">Ask about monitoring this list</a>
+            <button class="btn ghost" id="copyBtn" type="button">Copy the checklist</button>
+            <span class="copied" id="copyMsg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section id="calendar">
+    <p class="kicker">The calendar</p>
+    <h2>The dates that move money</h2>
+    <p class="sub">The full list behind the check, in date order. Each entry names its primary source, because the source is what would announce a new date — not this page.</p>
+    <div class="cal" id="calList" style="margin-top:14px"></div>
+    <p class="sub" style="margin-top:10px; font-size:13px">Dates verified 17 Dec 2026. Where a deadline has already passed the entry says <b>in force</b> and lists the date it started to apply.</p>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section>
+    <p class="kicker">Why a calendar is worth subscribing to</p>
+    <h2>In 2026 alone, three of these lists were rewritten</h2>
+    <div class="bounds" style="grid-template-columns:1fr; border-left:0">
+      <div class="bound" style="border-left-color:var(--cyan)">
+        <b>Battery passport data points — third revision, 19 Nov 2026</b>
+        <p>Companies had already built their data structure around the previous list. A further revision is expected. A checklist you made in June is already out of date.</p>
+      </div>
+      <div class="bound" style="border-left-color:var(--cyan)">
+        <b>Digital Product Passport technical guidance — six documents, 30 Oct 2026</b>
+        <p>New semantic data model. Anything mapped before that date has to be mapped again.</p>
+      </div>
+      <div class="bound" style="border-left-color:var(--cyan)">
+        <b>AI Act high-risk dates moved to 2 Dec 2027 and 2 Aug 2028</b>
+        <p>Amended by (EU) 2026/1744 in July 2026. The EUDR was pushed to 30 Dec 2026 and 30 Jun 2027 the year before. Dates move.</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:12px">That is the whole case for monitoring: the rule set is not a document you buy once, it is a moving target you keep an eye on. The free checker shows you today's answer. The paid plans watch it for you and tell you when yours changes.</p>
+  </section>
+
+  <!-- ============ PLANS ============ -->
+  <section id="plans">
+    <p class="kicker">Plans</p>
+    <h2>Free calendar, paid watching</h2>
+    <p class="sub">The check and the calendar stay free. Paid plans add your own products to the watch list, e-mail alerts on changes and deadlines, and document refreshes when a rule moves.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="pname">Free</div>
+        <div class="price">$0</div>
+        <div class="who">anyone · no sign-up</div>
+        <ul>
+          <li>This self-check, unlimited</li>
+          <li>Market-by-market rule calendar</li>
+          <li>Copy or print the document checklist</li>
+          <li>Every entry links to its official source</li>
+        </ul>
+      </div>
+      <div class="plan key">
+        <div class="pname">Pro</div>
+        <div class="price">$19<span>/month · $190/year</span></div>
+        <div class="who">sellers and small brands</div>
+        <ul>
+          <li>5 products × 3 markets monitored</li>
+          <li>E-mail alert when a rule for your product changes</li>
+          <li>D-60 and D-30 deadline reminders</li>
+          <li>3 document refreshes a month</li>
+          <li>Document archive with change log</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="pname">Studio</div>
+        <div class="price">$49<span>/month</span></div>
+        <div class="who">multi-SKU brands and small manufacturers</div>
+        <ul>
+          <li>25 products, 3 team members</li>
+          <li>10 document refreshes a month</li>
+          <li>Response history per product</li>
+          <li>Everything in Pro</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="pname">Agency</div>
+        <div class="price">$199<span>/month</span></div>
+        <div class="who">agencies and consultants</div>
+        <ul>
+          <li>20 client portfolios</li>
+          <li>White-label page under your brand</li>
+          <li>Bulk checks and priority support</li>
+          <li>Your clients never see this desk</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bundles"><b>Template bundles, one-off:</b> market document packs (US / EU / Japan / Korea) $29–$79 each. Bundles are delivered as files; they are not a subscription and not legal advice.</p>
+  </section>
+
+  <!-- ============ REQUEST ============ -->
+  <section id="request">
+    <div class="request">
+      <p class="kicker">Request</p>
+      <h2 style="font-size:24px">Get the monitoring list, or early access to Pro</h2>
+      <p class="sub" style="color:#c3d0e2">The button below opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. This page sends nothing and stores nothing — you send the e-mail, and you keep the record of what you sent.</p>
+      <div class="grid2" style="margin-top:14px">
+        <div class="field">
+          <label for="rname">Your name</label>
+          <input id="rname" type="text" autocomplete="name" placeholder="Name">
+        </div>
+        <div class="field">
+          <label for="rcompany">Company or brand</label>
+          <input id="rcompany" type="text" autocomplete="organization" placeholder="Company">
+        </div>
+        <div class="field">
+          <label for="rwhat">Your products and markets</label>
+          <input id="rwhat" type="text" placeholder="e.g. sheet masks — EU, US">
+        </div>
+        <div class="field">
+          <label for="rplan">What you want</label>
+          <select id="rplan">
+            <option>Free: put me on the calendar update e-mail</option>
+            <option>Pro — $19/month (5 products, 3 markets)</option>
+            <option>Studio — $49/month (25 products)</option>
+            <option>Agency — $199/month (20 client portfolios)</option>
+            <option>Template bundle — one-off document pack</option>
+            <option>Not sure — tell me what I need</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="rnotes">Anything else (optional)</label>
+          <textarea id="rnotes" placeholder="The product, the market that worries you, the deadline you are working towards."></textarea>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=RULEWATCH">Open the e-mail request</a>
+        <button class="btn ghost" id="formCopyBtn" type="button">Copy the text instead</button>
+        <span class="copied" id="formMsg" aria-live="polite"></span>
+      </div>
+      <p class="formnote">A request is not a subscription and costs nothing. If a plan is right for you, you get an invoice by e-mail and nothing is charged until you pay it. No card details are collected on this page — ever.</p>
+    </div>
+  </section>
+
+  <!-- ============ LIMITS ============ -->
+  <section id="limits">
+    <p class="kicker">Limits</p>
+    <h2>What this page is not</h2>
+    <div class="bounds">
+      <div class="bound">
+        <b>Not legal advice</b>
+        <p>This is a reading of published rules, with links to the source. Applying a rule to your product, and the legal conclusion that follows, is for your own counsel or a qualified adviser.</p>
+      </div>
+      <div class="bound">
+        <b>Not a certificate</b>
+        <p>Nothing here certifies that a product complies, and no authority is bound by it. Registration numbers and declarations of conformity are issued by the authorities and bodies that own them.</p>
+      </div>
+      <div class="bound">
+        <b>Dates can move</b>
+        <p>Three of these calendars changed in 2026. Every entry links to the page that would carry a new date, and the list shows when it was last checked.</p>
+      </div>
+      <div class="bound">
+        <b>Not a representative</b>
+        <p>I am not your EU Responsible Person, US agent, notified body or safety assessor, and cannot act as one. Where a rule needs one, the desk introduces you to a partner and you appoint them directly.</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:14px">Part of RULEWATCH is the free entry point for the four document desks: <a href="export-desk.html">EU forced-labour evidence, battery passport data, US/EU cosmetics registration and white-label back office</a>. If your list turns into files to prepare, that is what they do.</p>
+  </section>
+
+  <div class="also">
+    <b style="color:var(--text)">Other desks:</b>
+    <a href="index.html">All desks</a>
+    <a href="export-desk.html">Export &amp; compliance desks (EU / US)</a>
+    <a href="eu-compliance.html">EU compliance files</a>
+    <a href="b2b-desk.html">B2B documents (GBP · PPAP · WH-347)</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--dim)">RULEWATCH</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Single HTML page — works offline. No cookies, no tracking, no network calls, nothing stored.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var PRODUCTS = [
+    { id:"cosmetics",  label:"Cosmetics & personal care", sub:"skincare · makeup", icon:"flask" },
+    { id:"batteries",  label:"Batteries & battery products", sub:"cells · packs · ESS", icon:"battery" },
+    { id:"electronics",label:"Electrical & connected devices", sub:"appliances · IoT", icon:"plug" },
+    { id:"machinery",  label:"Machinery & industrial equipment", sub:"CE machinery", icon:"gear" },
+    { id:"packaging",  label:"Packaging & consumer goods", sub:"household · retail", icon:"box" },
+    { id:"toys",       label:"Toys & children's products", sub:"play · childcare", icon:"toy" },
+    { id:"textiles",   label:"Textiles & apparel", sub:"fabric · wearables", icon:"thread" },
+    { id:"metal",      label:"Metal & industrial components", sub:"steel · aluminium", icon:"bolt" }
+  ];
+
+  var MARKETS = [
+    { id:"EU", label:"EU", sub:"GPSR · PPWR · CRA · FLR" },
+    { id:"US", label:"US", sub:"MoCRA · CPSIA · FCC" },
+    { id:"JP", label:"Japan", sub:"PSE · cosmetics" },
+    { id:"KR", label:"Korea", sub:"KC · cosmetics" }
+  ];
+
+  var MARKET_NAME = { EU:"European Union", US:"United States", JP:"Japan", KR:"Korea" };
+
+  var ALL = ["cosmetics","batteries","electronics","machinery","packaging","toys","textiles","metal"];
+
+  var RULES = [
+    /* ---------- EU ---------- */
+    { id:"gpsr", market:"EU", short:"(EU) 2023/988",
+      name:"General Product Safety Regulation (GPSR)",
+      date:"2024-12-13", dateText:"Applies since 13 Dec 2024 · marketplace enforcement stepped up in 2026",
+      products:["cosmetics","electronics","packaging","toys","textiles","batteries","machinery"],
+      note:"Every consumer product needs a named EU responsible person, a technical file and traceability. In 2026 Amazon EU, eBay EU and Etsy moved from checking the field to demanding the file — a missing entry now means a delisted listing, not a warning.",
+      docs:["EU responsible person appointment (via partner) and the label block","Technical file index per product","Risk assessment, 1–3 pages per product","Label artwork with RP name, address, e-mail and warnings","Listing copy blocks for each marketplace field"],
+      src:"https://commission.europa.eu/business-economy-euro/product-safety-and-requirements/product-safety/general-product-safety-regulation_en" },
+
+    { id:"ppwr", market:"EU", short:"(EU) 2025/40",
+      name:"Packaging and Packaging Waste Regulation (PPWR)",
+      date:"2026-08-12", dateText:"Applies from 12 Aug 2026",
+      products:["packaging","cosmetics","toys","textiles","electronics"],
+      note:"Packaging placed on the EU market needs its own technical documentation and a declaration of conformity, plus recyclability and minimisation evidence per SKU.",
+      docs:["Annex VII technical documentation","Annex VIII EU declaration of conformity draft","Packaging minimisation and recyclability check per SKU","Material, weight and component data sheet"],
+      src:"https://eur-lex.europa.eu/eli/reg/2025/40/oj" },
+
+    { id:"cra", market:"EU", short:"(EU) 2024/2847",
+      name:"Cyber Resilience Act (CRA)",
+      date:"2027-12-11", dateText:"Reporting duties from 11 Sep 2026 · full application 11 Dec 2027",
+      products:["electronics"],
+      note:"Products with digital elements need security built in and documented. The 24-hour/72-hour reporting duty for exploited vulnerabilities already started in September 2026.",
+      docs:["Annex VII technical documentation","Software bill of materials (SBOM)","Vulnerability handling policy","24h / 72h / 14-day incident reporting runbook","EU declaration of conformity and CE file"],
+      src:"https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" },
+
+    { id:"mvo", market:"EU", short:"(EU) 2023/1230",
+      name:"Machinery Regulation 2027",
+      date:"2027-01-20", dateText:"Applies from 20 Jan 2027 · no transition period",
+      products:["machinery","metal"],
+      note:"The new machinery regulation replaces the 2006 directive with no grace period. Existing CE files have to be checked against the new essential requirements and the new Annex IV list.",
+      docs:["Annex IV technical file","Risk assessment to the new essential requirements","EU declaration of conformity draft","CE mark and instructions review","Digital instruction-file decision note"],
+      src:"https://eur-lex.europa.eu/eli/reg/2023/1230/oj" },
+
+    { id:"battery", market:"EU", short:"(EU) 2023/1542",
+      name:"Battery Regulation — passport and due diligence",
+      date:"2027-02-18", dateText:"Passport 18 Feb 2027 · due diligence 18 Aug 2027",
+      products:["batteries","electronics"],
+      note:"Every LMT battery, industrial battery above 2 kWh and EV battery needs a digital passport. The Commission confirmed in its 26 Nov 2026 webinar that there is no postponement, while nine industry associations asked for 18 more months.",
+      docs:["Annex XIII data mapping (2027 mandatory vs later phases)","Economic operator registration file","QR and identifier consistency check (ISO/IEC 15459 series)","Supplier data request pack in the customer's own template","Due diligence policy and report draft for Aug 2027"],
+      src:"https://eur-lex.europa.eu/eli/reg/2023/1542/oj" },
+
+    { id:"flr", market:"EU", short:"(EU) 2024/3015",
+      name:"EU Forced Labour Regulation",
+      date:"2027-12-14", dateText:"Applies from 14 Dec 2027",
+      products:ALL,
+      note:"It does not order you to audit your supply chain. It does mean that when an authority opens a preliminary investigation, you have to be able to explain what you did, product by product. The risk database the Commission was due to publish in June 2026 is still not out.",
+      docs:["Supply chain map, tiers 1–3, by product family","Risk assessment by country, commodity and labour factor","Supplier due-diligence questionnaire (30 questions) and return log","Evidence index with owner and date","Authority-response set: 30 likely interview questions"],
+      src:"https://single-market-economy.ec.europa.eu/single-market/goods/forced-labour-regulation_en" },
+
+    { id:"cbam", market:"EU", short:"(EU) 2023/956",
+      name:"Carbon Border Adjustment Mechanism (CBAM)",
+      date:"2026-01-01", dateText:"Definitive period began 1 Jan 2026",
+      products:["metal"],
+      note:"Iron, steel and aluminium exported to the EU are reported on actual embedded emissions, with the default-value mark-up rising each year. Supplier data collection is the bottleneck, not the report.",
+      docs:["Operator's emissions report per installation","Monitoring plan","CN code mapping for each product","Supplier emissions data request and gap log"],
+      src:"https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" },
+
+    { id:"cpnp", market:"EU", short:"Reg. 1223/2009",
+      name:"EU Cosmetics Regulation — CPNP, RP, PIF",
+      date:null, dateText:"In force · notification before placing on the market",
+      products:["cosmetics"],
+      note:"A cosmetic cannot be placed on the EU market without an EU responsible person and a CPNP notification. The product information file and the safety report stay with the RP and are produced on request.",
+      docs:["EU responsible person appointment (via partner)","CPNP product data set and frame formula","PIF index and safety report through a qualified assessor","Article 19 label and allergen check","Claims list with the evidence behind each claim"],
+      src:"https://eur-lex.europa.eu/eli/reg/2009/1223/oj" },
+
+    { id:"eudr", market:"EU", short:"(EU) 2023/1115",
+      name:"EU Deforestation Regulation (EUDR)",
+      date:"2026-12-30", dateText:"Large and medium operators 30 Dec 2026 · small and micro 30 Jun 2027",
+      products:["cosmetics","packaging","textiles"],
+      note:"Only if the product contains wood, paper, rubber, palm, soy, cocoa, coffee or cattle-derived inputs — packaging and cosmetic ingredients often do. The due diligence statement is filed by the operator, in their own name.",
+      docs:["Geolocation of the plots behind each input","Commodity and HS code mapping","Supplier declarations with plot references","Due diligence statement preparation pack"],
+      src:"https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en" },
+
+    { id:"aiact", market:"EU", short:"(EU) 2024/1689",
+      name:"AI Act — high-risk obligations",
+      date:"2027-12-02", dateText:"Annex III high-risk 2 Dec 2027 · Annex I products 2 Aug 2028",
+      products:["electronics","machinery"],
+      note:"Only where the product embeds an AI system, or is itself a safety component under Annex I. The timetable was moved by the Digital Omnibus, (EU) 2026/1744.",
+      docs:["Annex IV technical documentation","Risk management file","Data governance and dataset notes","Human oversight description","EU declaration of conformity update"],
+      src:"https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline" },
+
+    { id:"tisax", market:"EU", short:"ISA 2027 · industry scheme",
+      name:"TISAX ISA2027 (automotive)",
+      date:"2027-01-01", dateText:"Assessment catalogue from 1 Jan 2027",
+      products:["metal","machinery","electronics"],
+      note:"A contractual requirement from car makers rather than EU law, but it lands the same way: a tier-2 or tier-3 supplier without an evidence binder loses the enquiry. There is no consultant licensing barrier.",
+      docs:["Scope definition and self-assessment","Policy set for the applicable modules","Evidence binder per control","Corrective action plan","Assessment readiness note for the audit provider"],
+      src:"https://enx.com/tisax/" },
+
+    /* ---------- US ---------- */
+    { id:"mocra", market:"US", short:"FD&C Act · MoCRA",
+      name:"MoCRA — facility registration and product listing",
+      date:null, dateText:"In force · biennial renewal, annual listing update",
+      products:["cosmetics"],
+      note:"Facility registration renews every two years and product listings update every year, so the work repeats. The FDA also confirmed in September 2026 that it issues no certificate of registration — the record is yours to keep.",
+      docs:["Facility registration data sheet","Product listing data sheet with INCI and facility registration number","Fragrance and allergen inventory","Renewal calendar (biennial facility, annual listing)","US label and claims check"],
+      src:"https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products" },
+
+    { id:"prop65", market:"US", short:"California Prop 65",
+      name:"California Proposition 65 warnings",
+      date:null, dateText:"In force",
+      products:["cosmetics","toys","electronics","packaging","textiles"],
+      note:"Sold into California, a product with a listed chemical above the safe-harbour level needs a clear and reasonable warning. Private enforcement is where the money goes, so the file matters more than the label alone.",
+      docs:["Chemical screening against the Prop 65 list","Exposure and safe-harbour decision note","Warning label text by route of exposure","Supplier declarations for each component"],
+      src:"https://oag.ca.gov/prop65" },
+
+    { id:"cpsia", market:"US", short:"CPSIA",
+      name:"Children's product safety — testing and certificate",
+      date:null, dateText:"In force",
+      products:["toys"],
+      note:"Children's products need third-party testing at a CPSC-accepted lab and a Children's Product Certificate before they are sold. The certificate is issued on the basis of the test reports; the tracking label has to survive the supply chain.",
+      docs:["Children's Product Certificate draft","Test reports from an accepted laboratory (via partner)","Applicable rule and standard list per product","Tracking label and permanent marking plan"],
+      src:"https://www.cpsc.gov/Business--Manufacturing/Testing-Certification" },
+
+    { id:"fcc", market:"US", short:"FCC",
+      name:"FCC equipment authorization",
+      date:null, dateText:"In force · before marketing in the US",
+      products:["electronics"],
+      note:"Anything that radiates or can radiate radio frequency energy needs authorisation — certification with an FCC ID, or a supplier's declaration of conformity for unintentional radiators.",
+      docs:["Equipment authorisation route decision (certification / SDoC)","EMC and RF test reports (via partner lab)","Label and user-manual statements","Technical file for the responsible party"],
+      src:"https://www.fcc.gov/engineering-technology/laboratory-division/general/equipment-authorization" },
+
+    { id:"uflpa", market:"US", short:"UFLPA",
+      name:"Forced labour import enforcement (UFLPA)",
+      date:null, dateText:"In force · rebuttable presumption at the border",
+      products:ALL,
+      note:"US Customs can detain a shipment on suspicion of forced labour and the importer has to rebut the presumption with documentation. This is the US counterpart of the EU rule above, with the burden the other way round.",
+      docs:["Supply chain traceability map down to the raw material","Supplier declarations and factory list","Bill of materials mapped to source","Detention response pack with a 30-day timeline"],
+      src:"https://www.cbp.gov/trade/forced-labor/UFLPA" },
+
+    { id:"un383", market:"US", short:"UN 38.3",
+      name:"Lithium battery transport testing (UN 38.3)",
+      date:null, dateText:"In force · required to ship cells and packs",
+      products:["batteries","electronics"],
+      note:"You cannot legally ship a lithium cell or pack without a UN 38.3 test summary, and carriers ask for it at booking. The test summary is the document that gets checked first when a shipment stops.",
+      docs:["UN 38.3 test summary per cell and pack design","Safety data sheet","Shipping classification and packaging instruction","Change log for design revisions"],
+      src:"https://www.iata.org/en/programs/cargo/dgr/lithium-batteries/" },
+
+    /* ---------- Japan ---------- */
+    { id:"jppse", market:"JP", short:"DENAN · PSE",
+      name:"Electrical appliance safety (PSE mark)",
+      date:null, dateText:"In force",
+      products:["electronics"],
+      note:"Specified and non-specified electrical appliances need the round or diamond PSE mark and conformity records held by the importer, with Japanese labelling naming the responsible business.",
+      docs:["PSE category decision (specified / non-specified)","Conformity assessment and inspection records","Japanese label with importer name and mark","Technical file for the notified business"],
+      src:"https://www.meti.go.jp/english/policy/economy/consumer/pse/index.html" },
+
+    { id:"jpcos", market:"JP", short:"PMDA · MHLW",
+      name:"Cosmetics import notification",
+      date:null, dateText:"In force · before import",
+      products:["cosmetics"],
+      note:"A cosmetics importer needs a manufacturing and sales licence and must notify each product. Labels are in Japanese, and the ingredient list has to match the notification exactly.",
+      docs:["Ingredient and formula list","Manufacturing and sales licence holder (importer) details","Japanese label and claim text","Product notification file"],
+      src:"https://www.pmda.go.jp/english/" },
+
+    /* ---------- Korea ---------- */
+    { id:"krkc", market:"KR", short:"KC mark",
+      name:"KC safety certification",
+      date:null, dateText:"In force",
+      products:["electronics","toys","machinery"],
+      note:"Electrical appliances and children's products sold in Korea carry the KC mark, obtained through a Korean testing body, with the importer registered and the Korean label attached.",
+      docs:["KC category decision (safety certification / confirmation / supplier declaration)","Test report from a Korean body (via partner)","KC mark application and importer registration","Korean label review"],
+      src:"https://www.kats.go.kr/" },
+
+    { id:"krcpn", market:"KR", short:"Cosmetics Act",
+      name:"Korean cosmetics — responsible seller and functional review",
+      date:null, dateText:"In force",
+      products:["cosmetics"],
+      note:"Cosmetics sold in Korea need a responsible seller, ingredient compliance against the Korean standard and, for functional claims, a review before the claim goes on the pack.",
+      docs:["Responsible seller registration (via partner)","Ingredient compliance check against the Korean standard","Functional cosmetics review pack if a claim is made","Korean label and allergen list"],
+      src:"https://www.mfds.go.kr/eng/" }
+  ];
+
+  /* ---------------- helpers ---------------- */
+  var TODAY = new Date();
+  var MS_DAY = 86400000;
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  var TODAY0 = startOfDay(TODAY);
+  function parseDate(s){
+    var p = s.split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function daysUntil(s){ return Math.round((parseDate(s) - TODAY0) / MS_DAY); }
+  function fmtDate(s){
+    var d = parseDate(s);
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return d.getDate() + " " + m[d.getMonth()] + " " + d.getFullYear();
+  }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function icon(name){
+    var paths = {
+      flask:'<path d="M8 3h8M10 3v6l-4.2 7.3A2.4 2.4 0 0 0 7.9 20h8.2a2.4 2.4 0 0 0 2.1-3.7L14 9V3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.4 15h9.2" stroke="currentColor" stroke-width="1.4"/>',
+      battery:'<rect x="2.5" y="8" width="16" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M21 11v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 10.6h4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+      plug:'<path d="M9 3v6M15 3v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M6 9h12v3.2a6 6 0 0 1-12 0V9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 18v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+      gear:'<circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+      box:'<path d="M12 3.2 3.8 7.5v9L12 20.8l8.2-4.3v-9L12 3.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3.8 7.5 12 11.8l8.2-4.3M12 11.8v9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+      toy:'<rect x="4" y="4" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="13" y="13" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 7.5h7M7.5 13v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+      thread:'<circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 3.6c-3.2 2.5-3.2 14.3 0 16.8M12 3.6c3.2 2.5 3.2 14.3 0 16.8" fill="none" stroke="currentColor" stroke-width="1.2"/>',
+      bolt:'<path d="M13.2 2.8 5.6 13.4h5l-1.6 7.8 7.6-10.6h-5l1.6-7.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>'
+    };
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (paths[name] || "") + "</svg>";
+  }
+
+  /* ---------------- state ---------------- */
+  var sel = { products:[], markets:[] };
+  var timerStarted = false, timerDone = false, timerStart = 0, timerHandle = null;
+
+  function startTimer(){
+    if (timerStarted) return;
+    timerStarted = true;
+    timerStart = Date.now();
+    var el = $("timer");
+    el.hidden = false;
+    timerHandle = setInterval(function(){
+      var s = Math.floor((Date.now() - timerStart) / 1000);
+      el.textContent = "00:" + (s < 10 ? "0" : "") + s;
+    }, 250);
+  }
+  function stopTimer(){
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  }
+
+  /* ---------------- buttons ---------------- */
+  function buildChips(){
+    var pg = $("productGrid"), mg = $("marketGrid"), i;
+    var ph = "";
+    for (i = 0; i < PRODUCTS.length; i++){
+      var p = PRODUCTS[i];
+      ph += '<button class="chip" type="button" data-kind="product" data-id="' + p.id + '" aria-pressed="false">' +
+              '<span class="ico">' + icon(p.icon) + '</span>' +
+              '<span class="txt">' + esc(p.label) + '<span class="sm">' + esc(p.sub) + '</span></span>' +
+            '</button>';
+    }
+    pg.innerHTML = ph;
+
+    var mh = "";
+    for (i = 0; i < MARKETS.length; i++){
+      var m = MARKETS[i];
+      mh += '<button class="chip mchip" type="button" data-kind="market" data-id="' + m.id + '" aria-pressed="false">' +
+              '<span class="txt"><span class="big">' + esc(m.label) + '</span><span class="sm">' + esc(m.sub) + '</span></span>' +
+            '</button>';
+    }
+    mg.innerHTML = mh;
+
+    var btns = document.querySelectorAll(".chip");
+    for (i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", toggleChip);
+    }
+  }
+
+  function toggleChip(e){
+    var b = e.currentTarget;
+    var kind = b.getAttribute("data-kind");
+    var id = b.getAttribute("data-id");
+    var list = kind === "product" ? sel.products : sel.markets;
+    var idx = list.indexOf(id);
+    if (idx === -1) { list.push(id); b.setAttribute("aria-pressed", "true"); }
+    else { list.splice(idx, 1); b.setAttribute("aria-pressed", "false"); }
+    startTimer();
+    render();
+  }
+
+  function resetAll(){
+    sel.products = []; sel.markets = [];
+    var btns = document.querySelectorAll(".chip");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", "false");
+    stopTimer();
+    timerStarted = false; timerDone = false;
+    var t = $("timer"); t.hidden = true; t.textContent = "00:00";
+    render();
+  }
+
+  /* ---------------- result ---------------- */
+  function match(r){
+    if (sel.markets.indexOf(r.market) === -1) return false;
+    for (var i = 0; i < r.products.length; i++){
+      if (sel.products.indexOf(r.products[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function statusOf(r){
+    if (!r.date) return { cls:"force", text:"In force" };
+    var d = daysUntil(r.date);
+    if (d < 0) return { cls:"force", text:"In force" };
+    return { cls:"soon", text:"D-" + d };
+  }
+
+  function render(){
+    var body = $("resultBody"), foot = $("resultFoot"), empty = $("resultEmpty");
+    var hits = RULES.filter(match);
+
+    if (!sel.products.length || !sel.markets.length || !hits.length){
+      body.hidden = true; foot.hidden = true; empty.hidden = false;
+      if (sel.products.length && sel.markets.length && !hits.length){
+        empty.textContent = "No rule in this list covers that combination yet. Ask me and I will check it against the sources and add it.";
+      } else {
+        empty.textContent = "Choose a product and at least one market above — the rules, the first deadline and the document list appear here.";
+      }
+      return;
+    }
+    empty.hidden = true; body.hidden = false; foot.hidden = false;
+
+    /* summary */
+    var docCount = 0, i, j;
+    var seenDocs = {};
+    for (i = 0; i < hits.length; i++){
+      for (j = 0; j < hits[i].docs.length; j++){
+        var key = hits[i].docs[j].toLowerCase().slice(0, 34);
+        if (!seenDocs[key]) { seenDocs[key] = 1; docCount++; }
+      }
+    }
+    var next = null;
+    for (i = 0; i < hits.length; i++){
+      if (!hits[i].date) continue;
+      var d = daysUntil(hits[i].date);
+      if (d < 0) continue;
+      if (!next || d < next.d) next = { d:d, date:hits[i].date, name:hits[i].name };
+    }
+    var html = '<div class="summary">' +
+      '<div><div class="lbl">Rules that apply</div><div class="val">' + hits.length + '</div><div class="note">' + esc(sel.markets.join(" · ")) + '</div></div>' +
+      '<div><div class="lbl">Documents to hold</div><div class="val g">' + docCount + '</div><div class="note">distinct items</div></div>' +
+      '<div><div class="lbl">Next deadline</div>' +
+        (next
+          ? '<div class="val a">D-' + next.d + '</div><div class="note">' + esc(fmtDate(next.date)) + '</div>'
+          : '<div class="val">none ahead</div><div class="note">all in force</div>') +
+      '</div></div>';
+
+    /* groups by market */
+    var order = ["EU","US","JP","KR"];
+    for (var o = 0; o < order.length; o++){
+      var mk = order[o];
+      var list = hits.filter(function(r){ return r.market === mk; });
+      if (!list.length) continue;
+      html += '<div class="mgroup"><div class="mgroup-head"><span class="flag">' + mk + '</span>' +
+              '<span>' + esc(MARKET_NAME[mk]) + '</span><span class="cnt">' + list.length + '</span></div>';
+      for (i = 0; i < list.length; i++){
+        var r = list[i], st = statusOf(r);
+        html += '<div class="rule"><div class="rule-top"><div class="rule-name">' + esc(r.name) +
+                '<span class="short">' + esc(r.short) + '</span></div>' +
+                '<span class="stamp ' + st.cls + '">' + esc(st.text) + '</span></div>' +
+                '<div class="rule-when">' + (r.date ? "<b>" + esc(fmtDate(r.date)) + "</b> · " : "") + esc(r.dateText) + '</div>' +
+                '<p class="rule-note">' + esc(r.note) + '</p>' +
+                '<ul class="docs">';
+        for (j = 0; j < r.docs.length; j++){ html += '<li>' + esc(r.docs[j]) + '</li>'; }
+        html += '</ul><a class="srcline" href="' + esc(r.src) + '" target="_blank" rel="noopener">Official source &rarr;</a></div>';
+      }
+      html += '</div>';
+    }
+    body.innerHTML = html;
+
+    /* what to send into the request form */
+    var plabels = sel.products.map(function(id){
+      for (var k = 0; k < PRODUCTS.length; k++) if (PRODUCTS[k].id === id) return PRODUCTS[k].label;
+      return id;
+    });
+    $("rwhat").value = plabels.join(", ") + " — " + sel.markets.join(", ");
+    if (!timerDone && timerStarted){
+      stopTimer();
+      timerDone = true;
+      var s = Math.floor((Date.now() - timerStart) / 1000);
+      $("timer").textContent = "done in 00:" + (s < 10 ? "0" : "") + s;
+    }
+  }
+
+  function currentText(){
+    var hits = RULES.filter(match);
+    var lines = [];
+    lines.push("RULEWATCH — self-check");
+    var plabels = sel.products.map(function(id){
+      for (var k = 0; k < PRODUCTS.length; k++) if (PRODUCTS[k].id === id) return PRODUCTS[k].label;
+      return id;
+    });
+    lines.push("Products: " + plabels.join(", "));
+    lines.push("Markets: " + sel.markets.join(", "));
+    lines.push("Rules: " + hits.length);
+    lines.push("");
+    var order = ["EU","US","JP","KR"];
+    for (var o = 0; o < order.length; o++){
+      var list = hits.filter(function(r){ return r.market === order[o]; });
+      if (!list.length) continue;
+      lines.push("== " + MARKET_NAME[order[o]] + " ==");
+      for (var i = 0; i < list.length; i++){
+        var r = list[i], st = statusOf(r);
+        lines.push("");
+        lines.push("[" + st.text + "] " + r.name + "  " + r.short);
+        lines.push("  " + (r.date ? fmtDate(r.date) + " · " : "") + r.dateText);
+        for (var j = 0; j < r.docs.length; j++){ lines.push("  [ ] " + r.docs[j]); }
+        lines.push("  Source: " + r.src);
+      }
+    }
+    lines.push("");
+    lines.push("Checked " + fmtDate(TODAY.toISOString().slice(0,10)) + " on rulewatch — not legal advice.");
+    return lines.join("\n");
+  }
+
+  function copyTo(text, msgEl){
+    function done(ok){
+      msgEl.textContent = ok ? "Copied." : "Copy failed — select the text and copy it.";
+      setTimeout(function(){ msgEl.textContent = ""; }, 4000);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------------- calendar ---------------- */
+  function buildCalendar(){
+    var dated = RULES.filter(function(r){ return !!r.date; });
+    dated.sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var html = "", curYear = "";
+    for (var i = 0; i < dated.length; i++){
+      var r = dated[i], y = r.date.slice(0, 4);
+      if (y !== curYear){ curYear = y; html += '<div class="cal-year">' + y + '</div>'; }
+      var d = daysUntil(r.date);
+      html += '<div class="cal-row"><div class="cal-date">' + esc(fmtDate(r.date)) + '</div>' +
+              '<div class="cal-main"><b><span class="mkt">' + esc(r.market) + '</span>' + esc(r.name) + '</b>' +
+              '<div class="d">' + esc(r.dateText) + (d >= 0 ? " · D-" + d : " · in force") +
+              ' · <a href="' + esc(r.src) + '" target="_blank" rel="noopener">source</a></div></div></div>';
+    }
+    $("calList").innerHTML = html;
+  }
+
+  /* ---------------- request form ---------------- */
+  function requestText(){
+    var name = $("rname").value.trim() || "[your name]";
+    var company = $("rcompany").value.trim() || "[company]";
+    var what = $("rwhat").value.trim() || "[products and markets]";
+    var plan = $("rplan").value;
+    var notes = $("rnotes").value.trim() || "[nothing else]";
+    return "To: ddaa2244@gmail.com\nSubject: RULEWATCH — " + plan + "\n\n" +
+      "Name: " + name + "\n" +
+      "Company: " + company + "\n" +
+      "Products and markets: " + what + "\n" +
+      "What I want: " + plan + "\n\n" +
+      notes + "\n\n" +
+      "— Sent from the RULEWATCH page. I understand this is not legal advice and that no outcome is guaranteed.";
+  }
+  function syncMail(){
+    var plan = $("rplan").value;
+    var company = $("rcompany").value.trim();
+    var subject = "RULEWATCH — " + plan + (company ? " (" + company + ")" : "");
+    $("mailBtn").href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(requestText());
+  }
+
+  /* ---------------- wire up ---------------- */
+  buildChips();
+  buildCalendar();
+  render();
+
+  $("resetBtn").addEventListener("click", resetAll);
+  $("copyBtn").addEventListener("click", function(){
+    copyTo(currentText(), $("copyMsg"));
+  });
+  $("formCopyBtn").addEventListener("click", function(){
+    copyTo(requestText(), $("formMsg"));
+  });
+  ["rname","rcompany","rwhat","rnotes"].forEach(function(id){
+    $(id).addEventListener("input", syncMail);
+  });
+  $("rplan").addEventListener("change", syncMail);
+  syncMail();
+})();
+</script>
+</body>
+</html>
