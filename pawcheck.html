@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAWCHECK — can my dog or cat eat this? Free 3-second food, plant and household checker | HyeungUk Lee</title>
+<meta name="description" content="Search 150+ foods, plants and household items and get a clear safe / caution / toxic answer for dogs and cats, the amount that matters for your pet's weight, what to do if it was already eaten, and a free printable fridge poster. No sign-up, sources listed, not a substitute for a vet.">
+<style>
+  :root{
+    --paper:#fbf7ec; --card:#fffdf7; --card2:#f6f0e0; --ink:#1d1c18; --ink2:#4f4c43; --dim:#7c7668;
+    --line:#e6ddc9; --line2:#d4c9ae;
+    --safe:#1c7a4a; --safe-bg:rgba(28,122,74,.10); --safe-line:rgba(28,122,74,.35);
+    --warn:#a35f00; --warn-bg:rgba(163,95,0,.11); --warn-line:rgba(163,95,0,.35);
+    --bad:#b02a1c; --bad-bg:rgba(176,42,28,.10); --bad-line:rgba(176,42,28,.35);
+    --accent:#0d5b63; --gold:#8a6a1f;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.58;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px; margin:0 auto; padding:0 16px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:8px; top:8px; background:#fff; color:#000; padding:8px 12px; z-index:99}
+
+  header.hero{background:
+      radial-gradient(520px 260px at 88% -20%, rgba(28,122,74,.13), transparent 70%),
+      radial-gradient(420px 220px at 4% 0%, rgba(176,42,28,.07), transparent 70%),
+      linear-gradient(180deg,#fffdf7,var(--paper));
+    border-bottom:1px solid var(--line); padding:18px 0 26px}
+  .topline{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+  .topline a{color:var(--ink2); text-transform:none; letter-spacing:0}
+  .brand{display:flex; align-items:center; gap:12px; margin:24px 0 10px; flex-wrap:wrap}
+  .pawmark{flex:0 0 auto; width:46px; height:46px; border-radius:13px; background:var(--safe); display:grid; place-items:center; box-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .pawmark svg{width:28px; height:28px; display:block}
+  h1.wordmark{font-family:var(--mono); font-size:25px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin:0; color:var(--ink)}
+  h1.wordmark span{color:var(--safe)}
+  .tagline{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-top:4px}
+  .headline{font-family:var(--serif); font-size:33px; line-height:1.14; letter-spacing:-.01em; margin:14px 0 12px; max-width:26ch}
+  .lede{font-size:16.5px; color:var(--ink2); max-width:60ch; margin:0 0 16px}
+  .lede b{color:var(--ink)}
+  .herometa{display:flex; gap:14px; flex-wrap:wrap; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+  .herometa b{color:var(--safe); font-weight:700}
+
+  nav.rail{position:sticky; top:0; z-index:40; background:rgba(251,247,236,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  .rail-in{display:flex; align-items:center; overflow-x:auto; height:45px; padding:0 12px; scrollbar-width:none; min-width:0}
+  .rail-in::-webkit-scrollbar{display:none}
+  .rail a{font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--dim);
+    padding:7px 9px; border-radius:6px; white-space:nowrap}
+  .rail a:hover{color:var(--ink); background:var(--card2); text-decoration:none}
+  .rail a.req{color:var(--safe); margin-left:auto}
+
+  main{padding:22px 0 30px}
+  section{margin:30px 0}
+  h2{font-family:var(--serif); font-size:26px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em}
+  h3{font-size:15.5px; margin:16px 0 6px}
+  p{margin:0 0 12px}
+  .sub{color:var(--ink2); font-size:14.5px; max-width:70ch}
+  .kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--safe); margin:0 0 6px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px}
+
+  /* ---------- checker ---------- */
+  .checker{background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:16px 15px 18px; box-shadow:0 2px 0 rgba(29,28,24,.04)}
+  .petrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+  .pettoggle{display:inline-flex; border:1px solid var(--line2); border-radius:11px; overflow:hidden; background:var(--card2)}
+  .pettoggle button{appearance:none; border:0; background:transparent; font-family:inherit; font-size:13.5px; font-weight:700;
+    color:var(--dim); padding:9px 15px; cursor:pointer; display:inline-flex; align-items:center; gap:7px}
+  .pettoggle button svg{width:17px; height:17px}
+  .pettoggle button[aria-pressed="true"]{background:var(--safe); color:#fff}
+  .pethint{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.03em}
+
+  .searchwrap{position:relative}
+  .searchbox{display:flex; align-items:center; gap:9px; background:#fff; border:2px solid var(--ink); border-radius:12px; padding:0 12px}
+  .searchbox svg{flex:0 0 18px; width:18px; height:18px; color:var(--dim)}
+  input#q{flex:1; min-width:0; border:0; outline:0; background:transparent; font-family:inherit;
+    font-size:17px; color:var(--ink); padding:13px 0}
+  input#q::placeholder{color:#a9a294}
+  .clearbtn{appearance:none; border:0; background:var(--card2); color:var(--ink2); border-radius:7px;
+    font-family:var(--mono); font-size:11px; padding:5px 8px; cursor:pointer}
+  .sug{position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:30; background:#fff; border:1px solid var(--line2);
+    border-radius:12px; box-shadow:0 10px 26px rgba(29,28,24,.14); overflow:hidden; max-height:330px; overflow-y:auto}
+  .sug button{appearance:none; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line);
+    background:#fff; font-family:inherit; font-size:14.5px; color:var(--ink); padding:11px 12px; cursor:pointer;
+    display:flex; align-items:center; gap:9px}
+  .sug button:last-child{border-bottom:0}
+  .sug button:hover,.sug button[data-sel="1"]{background:var(--card2)}
+  .sug .nm{flex:1; min-width:0}
+  .sug .nm small{display:block; font-family:var(--mono); font-size:10.5px; color:var(--dim); letter-spacing:.03em; text-transform:uppercase; margin-top:1px}
+  .sug .v{font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.06em; padding:3px 7px; border-radius:5px; white-space:nowrap}
+  .sug .empty{padding:14px 12px; font-size:13.5px; color:var(--ink2)}
+
+  .dot{flex:0 0 9px; width:9px; height:9px; border-radius:50%}
+  .dot.safe{background:var(--safe)} .dot.caution{background:var(--warn)} .dot.toxic{background:var(--bad)}
+  .v.safe{background:var(--safe-bg); color:var(--safe); border:1px solid var(--safe-line)}
+  .v.caution{background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn-line)}
+  .v.toxic{background:var(--bad-bg); color:var(--bad); border:1px solid var(--bad-line)}
+
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px}
+  .chips .lbl{font-family:var(--mono); font-size:10.5px; color:var(--dim); letter-spacing:.06em; text-transform:uppercase; align-self:center; margin-right:2px}
+  .chip{appearance:none; border:1px solid var(--line2); background:var(--card2); color:var(--ink2);
+    font-family:inherit; font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:999px; cursor:pointer}
+  .chip:hover{border-color:var(--ink2); color:var(--ink)}
+  .chip:active{transform:scale(.98)}
+
+  /* ---------- verdict card ---------- */
+  .verdict{border:1px solid var(--line2); border-radius:16px; background:var(--card); overflow:hidden; margin-top:16px}
+  .vhead{position:relative; padding:16px 15px 14px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fffdf7,var(--card2))}
+  .vhead .name{font-family:var(--serif); font-size:25px; line-height:1.2; margin:0 0 4px; letter-spacing:-.01em}
+  .vhead .cat{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
+  .stamp{display:inline-block; font-family:var(--mono); font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    padding:7px 12px; border-radius:7px; border:2px dashed; margin-top:10px; transform:rotate(-1.6deg)}
+  .stamp.safe{color:var(--safe); border-color:var(--safe-line); background:var(--safe-bg)}
+  .stamp.caution{color:var(--warn); border-color:var(--warn-line); background:var(--warn-bg)}
+  .stamp.toxic{color:var(--bad); border-color:var(--bad-line); background:var(--bad-bg)}
+  .vbody{padding:14px 15px 16px}
+  .oneline{font-size:16px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
+  .oneline b{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:2px}
+  .grid{display:grid; grid-template-columns:1fr; gap:12px}
+  .fieldset{background:#fff; border:1px solid var(--line); border-radius:11px; padding:11px 12px; min-width:0}
+  .fieldset .k{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin-bottom:4px}
+  .fieldset .val{font-size:14px; color:var(--ink); line-height:1.5}
+  .fieldset ul{margin:0; padding-left:17px}
+  .fieldset li{font-size:14px; margin:2px 0}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:6px}
+  table.dose{border-collapse:collapse; font-family:var(--mono); font-size:12.5px; width:100%; min-width:300px}
+  table.dose th,table.dose td{border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; white-space:nowrap}
+  table.dose th{color:var(--dim); font-weight:600; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase}
+  table.dose td.n{color:var(--ink); font-weight:700}
+  .nonote{font-size:13px; color:var(--ink2); margin-top:8px}
+  .src{font-family:var(--mono); font-size:10.5px; color:var(--dim); margin-top:10px; letter-spacing:.02em}
+
+  /* ---------- triage ---------- */
+  .triage{background:var(--card2); border-top:1px solid var(--line); padding:15px}
+  .triage .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-bottom:8px}
+  .trow{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+  .trow .f{min-width:0}
+  .trow label{display:block; font-size:11.5px; color:var(--ink2); margin-bottom:3px; font-weight:600}
+  .trow input,.trow select{width:100%; min-width:0; font-family:inherit; font-size:14px; color:var(--ink);
+    background:#fff; border:1px solid var(--line2); border-radius:9px; padding:8px 9px}
+  .urg{margin-top:12px; border-radius:12px; padding:12px 13px; border:1px solid var(--line2); background:#fff}
+  .urg .lab{display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    padding:5px 9px; border-radius:6px; margin-bottom:7px}
+  .urg.v0{background:var(--safe-bg); border-color:var(--safe-line)}
+  .urg.v0 .lab{background:var(--safe); color:#fff}
+  .urg.v1{background:var(--warn-bg); border-color:var(--warn-line)}
+  .urg.v1 .lab{background:var(--warn); color:#fff}
+  .urg.v2{background:var(--bad-bg); border-color:var(--bad-line)}
+  .urg.v2 .lab{background:var(--bad); color:#fff}
+  .urg p{margin:0; font-size:14px; line-height:1.5; color:var(--ink)}
+  .urg .small{font-size:12.5px; color:var(--ink2); margin-top:6px}
+  .vfoot{display:flex; gap:8px; flex-wrap:wrap; padding:12px 15px; border-top:1px solid var(--line)}
+
+  .btn{appearance:none; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    padding:11px 15px; border-radius:9px; font-size:14px; font-weight:700; text-decoration:none; border:1px solid transparent}
+  .btn.primary{background:var(--safe); color:#fff; border-color:var(--safe)}
+  .btn.primary:hover{background:#166b41; text-decoration:none}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line2)}
+  .btn.ghost:hover{border-color:var(--ink2); text-decoration:none}
+  .btn.sm{padding:8px 12px; font-size:12.5px}
+
+  /* ---------- browse ---------- */
+  .browser-controls{display:flex; gap:6px; flex-wrap:wrap; margin:12px 0}
+  .catbtn{appearance:none; border:1px solid var(--line2); background:var(--card); color:var(--ink2);
+    font-family:inherit; font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; cursor:pointer}
+  .catbtn[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .itemgrid{display:grid; grid-template-columns:1fr; gap:6px}
+  .item{appearance:none; text-align:left; display:flex; align-items:center; gap:9px; width:100%;
+    background:var(--card); border:1px solid var(--line); border-radius:9px; padding:8px 10px; cursor:pointer;
+    font-family:inherit; font-size:13.5px; color:var(--ink); min-width:0}
+  .item:hover{border-color:var(--line2); background:#fff}
+  .item .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .item .v{font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.06em; padding:2px 6px; border-radius:4px}
+  .count{font-family:var(--mono); font-size:11.5px; color:var(--dim); letter-spacing:.04em}
+
+  /* ---------- poster ---------- */
+  .poster-wrap{display:grid; grid-template-columns:1fr; gap:14px; align-items:start}
+  .sheet{background:#fff; border:1px solid var(--line2); border-radius:6px; padding:18px 16px; box-shadow:0 6px 18px rgba(29,28,24,.10)}
+  .sheet .ph{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; border-bottom:3px solid var(--ink); padding-bottom:10px; margin-bottom:12px}
+  .sheet .ph .ttl{font-family:var(--serif); font-size:21px; line-height:1.15; margin:0; letter-spacing:-.01em}
+  .sheet .ph .sub2{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin-top:4px}
+  .sheet .ph .who{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--bad);
+    border:2px solid var(--bad-line); border-radius:5px; padding:4px 7px; white-space:nowrap}
+  .plist{display:grid; grid-template-columns:1fr 1fr; gap:2px 14px; padding:0; margin:0; list-style:none}
+  .plist li{display:flex; gap:6px; align-items:baseline; font-size:12px; line-height:1.35; padding:3px 0; border-bottom:1px dotted var(--line); min-width:0}
+  .plist li .x{color:var(--bad); font-weight:700; font-family:var(--mono); flex:0 0 auto}
+  .plist li .t{min-width:0}
+  .sheet .pf{border-top:1px solid var(--line2); margin-top:12px; padding-top:9px; font-family:var(--mono); font-size:9.5px; color:var(--ink2); line-height:1.5}
+  .sheet .pf b{color:var(--bad)}
+  .sheet .em{background:var(--card2); border:1px solid var(--line2); border-radius:6px; padding:8px 9px; margin-top:10px; font-size:11px; line-height:1.45; color:var(--ink)}
+  .sheet .em b{display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--bad); margin-bottom:3px}
+
+  /* ---------- prices ---------- */
+  .prices{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px}
+  .price{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:15px; min-width:0}
+  .price.key{border-color:var(--safe-line); background:linear-gradient(180deg,rgba(28,122,74,.07),var(--card))}
+  .price .top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .price .nm{font-size:15px; font-weight:700}
+  .price .am{font-family:var(--mono); font-size:19px; font-weight:700; color:var(--safe); white-space:nowrap}
+  .price ul{margin:9px 0 0; padding-left:17px}
+  .price li{font-size:13.5px; color:var(--ink2); margin:3px 0}
+  .price .fine{font-family:var(--mono); font-size:10.5px; color:var(--dim); margin-top:8px; letter-spacing:.03em}
+
+  /* ---------- request ---------- */
+  .request{background:var(--card); border:1px solid var(--line2); border-radius:15px; padding:17px 16px}
+  .grid2{display:grid; grid-template-columns:1fr; gap:10px}
+  .fld label{display:block; font-size:12px; font-weight:600; color:var(--ink2); margin-bottom:3px}
+  .fld input,.fld select,.fld textarea{width:100%; min-width:0; font-family:inherit; font-size:14px; color:var(--ink);
+    background:#fff; border:1px solid var(--line2); border-radius:9px; padding:9px 10px}
+  .fld textarea{min-height:78px; resize:vertical}
+  .formnote{font-size:12px; color:var(--dim); margin-top:10px; line-height:1.5}
+  .copied{font-family:var(--mono); font-size:11.5px; color:var(--safe)}
+
+  .note{background:#fff; border:1px solid var(--line2); border-left:4px solid var(--bad); border-radius:0 9px 9px 0;
+    padding:12px 14px; font-size:14px; color:var(--ink2); margin:16px 0}
+  .note.warn{border-left-color:var(--warn)}
+  .note b{color:var(--ink)}
+  .fine{font-size:12.5px; color:var(--dim)}
+  footer{border-top:1px solid var(--line); padding:18px 0 calc(34px + env(safe-area-inset-bottom)); font-size:12.5px; color:var(--dim)}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--ink2)}
+
+  @media (min-width:600px){
+    .grid2{grid-template-columns:1fr 1fr}
+    .itemgrid{grid-template-columns:1fr 1fr}
+    .prices{grid-template-columns:repeat(3,1fr)}
+    .grid{grid-template-columns:1fr 1fr}
+    .trow{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:860px){
+    .poster-wrap{grid-template-columns:1fr 1fr}
+    .headline{font-size:38px}
+  }
+  @media (max-width:420px){
+    .headline{font-size:27px}
+    h2{font-size:22px}
+    .plist{grid-template-columns:1fr}
+  }
+  /* print: only the fridge sheet */
+  #printwrap{display:none}
+  @media print{
+    @page{size:A4 portrait; margin:12mm}
+    body>*:not(#printwrap){display:none!important}
+    #printwrap{display:block!important}
+    #printwrap .sheet{border:0; box-shadow:none; padding:0; max-width:none}
+    #printwrap .plist{grid-template-columns:1fr 1fr}
+    #printwrap .plist li{font-size:12.5pt}
+    #printwrap .sheet .ph .ttl{font-size:22pt}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline">
+      <span>PAWCHECK · free pet food safety checker</span>
+      <span><a href="./">All free tools</a> · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+    </div>
+    <div class="brand">
+      <span class="pawmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="15.4" rx="4.6" ry="3.9"/><ellipse cx="6.1" cy="10.2" rx="2" ry="2.6"/><ellipse cx="9.7" cy="7.5" rx="2" ry="2.7"/><ellipse cx="14.3" cy="7.5" rx="2" ry="2.7"/><ellipse cx="17.9" cy="10.2" rx="2" ry="2.6"/></svg>
+      </span>
+      <div>
+        <h1 class="wordmark">PAW<span>CHECK</span></h1>
+        <div class="tagline">Food · plants · household · for dogs and cats</div>
+      </div>
+    </div>
+    <p class="headline">Can my dog eat this? Three seconds, one clear answer.</p>
+    <p class="lede">Search <b id="itemCount">150</b> foods, plants and household items and get a plain <b>safe / caution / toxic</b> answer for the pet in front of you — the amount that matters for your pet's weight, what to do if it has already been eaten, and a free poster for the fridge. <b>No sign-up, no account, nothing stored.</b></p>
+    <div class="herometa">
+      <span><b id="itemCount2">150</b> items</span><span>·</span>
+      <span>Dogs &amp; cats judged separately</span><span>·</span>
+      <span>Sources: ASPCA · Pet Poison Helpline · Merck</span><span>·</span>
+      <span>Checked 17 Dec 2026</span>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <div class="wrap rail-in">
+    <a href="#check">Check</a>
+    <a href="#emergency">Already eaten</a>
+    <a href="#poster">Fridge poster</a>
+    <a href="#browse">All items</a>
+    <a href="#prices">Packs</a>
+    <a class="req" href="#request">Request</a>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ============ CHECKER ============ -->
+  <section id="check">
+    <p class="kicker">Step 1 — the checker</p>
+    <h2>What did it eat, or what is it asking for?</h2>
+    <p class="sub">Type a food, plant or product. The answer below is for the animal you pick on the left — a food that is fine for a dog can be an emergency for a cat. If something is not in the list, it is shown as unknown, never as safe.</p>
+
+    <div class="checker" style="margin-top:14px">
+      <div class="petrow">
+        <div class="pettoggle" role="group" aria-label="Which pet">
+          <button type="button" id="petDog" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 9.4c.7-.2 1.4.3 1.9 1.2.6 1 .9 2.3.9 3.4 0 2.3-1.4 3.6-3 3.6s-2.9-1.2-2.9-3.2c0-1.9 1.3-4.4 3.1-5zm14.8 0c1.8.6 3.1 3.1 3.1 5 0 2-1.3 3.2-2.9 3.2s-3-1.3-3-3.6c0-1.1.3-2.4.9-3.4.5-.9 1.2-1.4 1.9-1.2zM12 5.6c2.6 0 5.3 3.3 5.3 6.6 0 2.6-2.3 4.5-5.3 4.5S6.7 14.8 6.7 12.2C6.7 8.9 9.4 5.6 12 5.6z"/></svg>
+            Dog
+          </button>
+          <button type="button" id="petCat" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.2l4.6 3.1a9.7 9.7 0 016.8 0L20 3.2c.5-.3 1 .1 1 .6l-.6 4.6A8.6 8.6 0 0122 13c0 4.4-4.5 7.5-10 7.5S2 17.4 2 13c0-1.7.6-3.3 1.6-4.6L3 3.8c-.1-.5.5-.9 1-.6z"/></svg>
+            Cat
+          </button>
+        </div>
+        <span class="pethint" id="petHint">Showing answers for a dog</span>
+      </div>
+
+      <div class="searchwrap">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="grapes, xylitol, sago palm, chocolate…" aria-label="Search a food, plant or product" aria-autocomplete="list" aria-controls="sug">
+          <button class="clearbtn" type="button" id="clearBtn" hidden>Clear</button>
+        </div>
+        <div class="sug" id="sug" role="listbox" aria-label="Matches" hidden></div>
+      </div>
+
+      <div class="chips">
+        <span class="lbl">Most asked</span>
+        <button class="chip" type="button" data-jump="grapes">Grapes</button>
+        <button class="chip" type="button" data-jump="chocolate">Chocolate</button>
+        <button class="chip" type="button" data-jump="onion">Onion</button>
+        <button class="chip" type="button" data-jump="xylitol">Xylitol</button>
+        <button class="chip" type="button" data-jump="avocado">Avocado</button>
+        <button class="chip" type="button" data-jump="lily">Lily</button>
+        <button class="chip" type="button" data-jump="cheese">Cheese</button>
+        <button class="chip" type="button" data-jump="banana">Banana</button>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict" hidden></div>
+
+    <div class="note warn" style="margin-top:16px">
+      <b>Information, not veterinary advice.</b> This page cannot examine your animal. It gives the answer the published sources give, and tells you when to call a professional. If your pet is unwell right now, call your vet or a pet poison helpline — do not wait for a website.
+    </div>
+  </section>
+
+  <!-- ============ EMERGENCY ============ -->
+  <section id="emergency">
+    <p class="kicker">Step 2 — if it has already eaten</p>
+    <h2>The first ten minutes</h2>
+    <p class="sub">Do these in this order. Nothing here is a home remedy — the useful actions are all about getting a professional the facts quickly.</p>
+    <div class="grid" style="margin-top:12px">
+      <div class="fieldset">
+        <div class="k">01 — Call, do not search</div>
+        <div class="val">Ring your vet, or a pet poison helpline if you have one in your country. Say the species, the weight, what was eaten, roughly how much, and when. Call ahead before you drive in.</div>
+      </div>
+      <div class="fieldset">
+        <div class="k">02 — Keep the evidence</div>
+        <div class="val">Packaging, the plant, the chewed wrapper, the vomit. The label is often what decides the treatment. Photograph it if the item is messy.</div>
+      </div>
+      <div class="fieldset">
+        <div class="k">03 — Do not induce vomiting</div>
+        <div class="val">Never make a pet vomit unless a vet tells you to. With caustic, sharp or foam-forming items it makes the injury worse.</div>
+      </div>
+      <div class="fieldset">
+        <div class="k">04 — Do not feed or medicate</div>
+        <div class="val">No milk, no oil, no salt water, no human painkillers. Milk and fat can speed up absorption of some poisons, and paracetamol and ibuprofen are themselves toxic.</div>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:12px">Signs that mean go now, not later: repeated vomiting, a swollen belly, wobbling or collapsing, tremors or seizures, pale or yellow gums, trouble breathing, no urine, or blood in the stool. Cats hide early poisoning — a cat that is quiet and off its food after chewing a plant is already an emergency.</p>
+  </section>
+
+  <!-- ============ POSTER ============ -->
+  <section id="poster">
+    <p class="kicker">Step 3 — the fridge poster</p>
+    <h2>A free poster that the whole household can read</h2>
+    <p class="sub">Twenty items that are dangerous for the pet you choose, on one sheet. Print it on A4 and stick it on the fridge: the person who finds the chewed packet is rarely the person who reads websites. No e-mail, no sign-up.</p>
+    <div class="poster-wrap" style="margin-top:14px">
+      <div>
+        <div class="browser-controls">
+          <button class="catbtn" type="button" id="posterDog" aria-pressed="true">Poster for a dog</button>
+          <button class="catbtn" type="button" id="posterCat" aria-pressed="false">Poster for a cat</button>
+        </div>
+        <button class="btn primary" type="button" id="printBtn">Print this poster / save as PDF</button>
+        <div class="formnote">Your browser's print window opens. Choose “Save as PDF” to keep a copy, or send it straight to a printer. Nothing is uploaded.</div>
+        <div class="note" style="margin-top:14px"><b>Want the full pack?</b> The $7.99 Household Safety Pack adds a 50-item checklist, an emergency contact card and a one-page sitter handover — same poster, filled with the twenty items that matter most for <i>your</i> household. <a href="#request">Request it here</a>.</div>
+      </div>
+      <div id="posterPreview"></div>
+    </div>
+  </section>
+
+  <!-- ============ BROWSE ============ -->
+  <section id="browse">
+    <p class="kicker">Browse</p>
+    <h2>Everything in the checker</h2>
+    <p class="sub">The colour is the answer for the pet selected at the top of the page. Tap any row to open its card.</p>
+    <div class="browser-controls" id="catBar"></div>
+    <div class="count" id="catCount"></div>
+    <div class="itemgrid" id="itemGrid" style="margin-top:8px"></div>
+  </section>
+
+  <!-- ============ PRICES ============ -->
+  <section id="prices">
+    <p class="kicker">If you want more than the checker</p>
+    <h2>The checker is free forever. These are for the fridge and the sitter.</h2>
+    <p class="sub">One-off files, sent by e-mail after payment. No subscription, no account, no app to install. The free checker stays free — this is for people who want the household to have the list on paper.</p>
+    <div class="prices">
+      <div class="price">
+        <div class="top"><span class="nm">Free checker</span><span class="am">$0</span></div>
+        <ul>
+          <li>Every item, both species</li>
+          <li>Weight-based amount table</li>
+          <li>Free printable poster</li>
+          <li>No account, works offline</li>
+        </ul>
+        <div class="fine">What this page is.</div>
+      </div>
+      <div class="price key">
+        <div class="top"><span class="nm">Household Safety Pack</span><span class="am">$7.99</span></div>
+        <ul>
+          <li>A4 fridge poster, your 20 items</li>
+          <li>50-item danger checklist</li>
+          <li>Emergency contact card (vet, poison line)</li>
+          <li>One-page handover for a pet sitter</li>
+        </ul>
+        <div class="fine">One-off · PDF, printable</div>
+      </div>
+      <div class="price">
+        <div class="top"><span class="nm">Multi-pet Pack</span><span class="am">$9.99</span></div>
+        <ul>
+          <li>Up to 5 pet profiles</li>
+          <li>Weight-based feeding table per pet</li>
+          <li>Individual safe list for each</li>
+          <li>Everything in the Safety Pack</li>
+        </ul>
+        <div class="fine">One-off · PDF, printable</div>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:12px">Prices are in US dollars. Nothing is charged on this page: you request the pack, you get an e-mail with the total and a payment link, and the files follow payment. If the pack is not right for you, say so in the reply and nothing happens. Refund within 14 days if a file is broken or not what was described.</p>
+  </section>
+
+  <!-- ============ REQUEST ============ -->
+  <section id="request">
+    <div class="request">
+      <p class="kicker">Request</p>
+      <h2 style="font-size:23px">Ask for a pack, or ask a question about one item</h2>
+      <p class="sub">The button opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. This page sends nothing by itself and stores nothing — you send the e-mail, and you keep the record of what you sent.</p>
+      <div class="grid2" style="margin-top:12px">
+        <div class="fld"><label for="rname">Your name</label><input id="rname" type="text" autocomplete="name" placeholder="Name"></div>
+        <div class="fld"><label for="rpet">Your pet</label>
+          <select id="rpet">
+            <option>Dog</option>
+            <option>Cat</option>
+            <option>Both — one dog, one cat</option>
+            <option>Several pets</option>
+          </select>
+        </div>
+        <div class="fld"><label for="rplan">What you want</label>
+          <select id="rplan">
+            <option>Household Safety Pack — $7.99</option>
+            <option>Multi-pet Pack — $9.99</option>
+            <option>Both packs</option>
+            <option>Question about one item (free)</option>
+            <option>Not sure — tell me what fits</option>
+          </select>
+        </div>
+        <div class="fld"><label for="rweight">Pet weight (optional)</label><input id="rweight" type="text" placeholder="e.g. 24 kg / 53 lb"></div>
+        <div class="fld" style="grid-column:1/-1"><label for="rnotes">Anything else</label><textarea id="rnotes" placeholder="The item you are worried about, the pet's age and conditions, the language you would like the poster in."></textarea></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=PAWCHECK%20request">Open the e-mail request</a>
+        <button class="btn ghost" id="copyBtn" type="button">Copy the text instead</button>
+        <span class="copied" id="formMsg" aria-live="polite"></span>
+      </div>
+      <p class="formnote">No card details are collected on this page, ever. A request costs nothing and is not a subscription. Your e-mail address is only used to reply to this request.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">What this is and is not</p>
+    <h2>Sources, limits and the honest small print</h2>
+    <p class="sub">The verdicts here are compiled from published veterinary toxicology sources — mainly the ASPCA Animal Poison Control list of people foods to avoid, the Pet Poison Helpline top-ten lists and the Merck Veterinary Manual — and each card names the toxin and the signs reported for it. The list is a summary written in our own words, not a copy of those pages.</p>
+    <p class="sub">Three limits are worth saying out loud. <b>Sources disagree</b> on a few items (avocado flesh, dairy, coconut) and where they do, the card says so and stays cautious. <b>A safe verdict is about the item, not the amount</b>: a treat ceiling is given per kilogram of body weight, and treats should stay under a tenth of daily calories. And <b>an unlisted item is unknown, not safe</b> — the checker will tell you that rather than guess.</p>
+    <p class="sub">This is not veterinary advice, diagnosis or treatment, and it is not a substitute for your vet. No outcome is guaranteed: if you are unsure, or the animal is already showing signs, call a professional. Never give a dog medicine to a cat, and never use a dog flea product on a cat.</p>
+  </section>
+</main>
+
+<div id="printwrap"><div id="printSheet"></div></div>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink2)">PAWCHECK</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Single HTML page — no account, no cookies, no tracking, no network calls. Sources checked 17 December 2026. Information only; not veterinary advice.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- data ----------------
+     d = verdict for dogs, k = verdict for cats
+     p = grams per kg of body weight per day (0 = no safe amount)
+     q = the same for cats
+     act: vet | call | monitor  (default urgency for that item)
+  ---------------------------------------- */
+  var ITEMS = [
+    /* fruit */
+    {i:"grapes", n:"Grapes and raisins", a:"grape raisin sultana currant", c:"fruit", d:"toxic", k:"toxic", t:"Tartaric acid (suspected)", s:["vomiting","lethargy","no appetite","reduced urination"], p:0, q:0, act:"vet", note:"Raisins are the same fruit dried. A handful can cause kidney injury, and the damage is not always reversible."},
+    {i:"apple", n:"Apple", a:"apple slices green apple", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:4, q:2, act:"monitor", note:"Flesh only. Remove the core and the seeds — seeds carry cyanogenic compounds and the core is a choking risk."},
+    {i:"banana", n:"Banana", a:"banana", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:2, q:1, act:"monitor", note:"Small pieces, peeled. High in sugar, so it is a treat and not a meal."},
+    {i:"blueberry", n:"Blueberry", a:"blueberries", c:"fruit", d:"safe", k:"safe", t:"Nothing", s:[], p:2, q:1, act:"monitor", note:"A few berries, cut for small pets."},
+    {i:"strawberry", n:"Strawberry", a:"strawberries", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:2, q:1, act:"monitor", note:"Washed and topped. Small pieces."},
+    {i:"raspberry", n:"Raspberry", a:"raspberries", c:"fruit", d:"safe", k:"safe", t:"Nothing", s:[], p:2, q:1, act:"monitor", note:"A few berries only."},
+    {i:"blackberry", n:"Blackberry", a:"blackberries", c:"fruit", d:"safe", k:"safe", t:"Nothing", s:[], p:2, q:1, act:"monitor", note:"A few berries only."},
+    {i:"watermelon", n:"Watermelon (flesh)", a:"melon watermelon rind", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:5, q:3, act:"monitor", note:"Seedless flesh only. The rind and the seeds can block a small gut."},
+    {i:"cantaloupe", n:"Cantaloupe", a:"melon rockmelon", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:4, q:2, act:"monitor", note:"Flesh only, rind removed."},
+    {i:"honeydew", n:"Honeydew melon", a:"melon", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:4, q:2, act:"monitor", note:"Flesh only, rind and seeds removed."},
+    {i:"pear", n:"Pear", a:"pear slices", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:4, q:2, act:"monitor", note:"No core and no seeds."},
+    {i:"mango", n:"Mango", a:"mango", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:2, q:1, act:"monitor", note:"Peeled, no skin and no pit."},
+    {i:"pineapple", n:"Pineapple", a:"pineapple", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:2, q:1, act:"monitor", note:"Fresh pieces. The acid can upset a sensitive stomach."},
+    {i:"papaya", n:"Papaya", a:"pawpaw", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:2, q:1, act:"monitor", note:"Peeled, seeds removed."},
+    {i:"kiwi", n:"Kiwi", a:"kiwifruit", c:"fruit", d:"safe", k:"safe", t:"Nothing in the flesh", s:[], p:2, q:1, act:"monitor", note:"Peeled, in small pieces. Acidic, so keep it rare."},
+    {i:"peach", n:"Peach (flesh)", a:"peach nectarine", c:"fruit", d:"caution", k:"caution", t:"The flesh is fine; the pit is not", s:["choking","gut blockage"], p:2, q:1, act:"monitor", note:"Flesh in small pieces with the pit and stem removed. The pit itself is a different answer — see the stone-fruit pit card."},
+    {i:"plum", n:"Plum (flesh)", a:"plum", c:"fruit", d:"caution", k:"caution", t:"The flesh is fine; the pit is not", s:["choking","gut blockage"], p:2, q:1, act:"monitor", note:"Flesh only, small pieces. The pit is toxic and a blockage risk."},
+    {i:"cherry", n:"Cherry (flesh)", a:"cherries", c:"fruit", d:"caution", k:"caution", t:"The flesh is fine; the pit is not", s:["choking"], p:2, q:1, act:"monitor", note:"Pitted, a few at a time. Never leave the stems or pits where a pet can reach them."},
+    {i:"apricot", n:"Apricot (flesh)", a:"apricot", c:"fruit", d:"caution", k:"caution", t:"The flesh is fine; the kernel is not", s:["choking"], p:2, q:1, act:"monitor", note:"Pitted flesh only, a small piece."},
+    {i:"stonefruitpit", n:"Stone-fruit pit or kernel", a:"peach pit cherry pit plum stone apricot kernel almond kernel", c:"fruit", d:"toxic", k:"toxic", t:"Cyanogenic compounds", s:["drooling","vomiting","breathing difficulty","collapse"], p:0, q:0, act:"call", note:"Any peach, plum, cherry or apricot pit or kernel. Chewed pits release cyanide."},
+    {i:"avocado", n:"Avocado", a:"avocado guacamole flesh", c:"fruit", d:"caution", k:"caution", t:"Persin", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"The flesh is very fatty, the skin and pit are worse, and the pit is a blockage risk. Sources differ on a small piece of flesh; keep it away from cats and small dogs."},
+    {i:"coconut", n:"Coconut (fresh)", a:"coconut flesh", c:"fruit", d:"caution", k:"caution", t:"Fat", s:["diarrhoea","vomiting"], p:1, q:0, act:"monitor", note:"A tiny piece is usually tolerated; the fat upsets most pets."},
+    {i:"dates", n:"Dates", a:"date fruit", c:"fruit", d:"caution", k:"caution", t:"Sugar and the stone", s:["diarrhoea"], p:0, q:0, act:"monitor", note:"Pitted, one piece at most. The stone is a blockage risk."},
+    {i:"fig", n:"Fig", a:"figs", c:"fruit", d:"caution", k:"caution", t:"Sugar, latex sap", s:["vomiting","drooling"], p:0, q:0, act:"monitor", note:"Not a pet fruit. The sap irritates the mouth."},
+    {i:"orange", n:"Orange", a:"oranges mandarin tangerine", c:"fruit", d:"caution", k:"caution", t:"Citric acid and peel oils", s:["vomiting","drooling"], p:1, q:0, act:"monitor", note:"A small piece of flesh may be tolerated; the peel and the pith are not."},
+    {i:"lemon", n:"Lemon and lime", a:"citrus lemon lime", c:"fruit", d:"caution", k:"caution", t:"Citric acid, essential oils", s:["vomiting","drooling"], p:0, q:0, act:"monitor", note:"Too acidic for a pet's stomach, and the oils irritate."},
+    {i:"grapefruit", n:"Grapefruit", a:"grapefruit", c:"fruit", d:"caution", k:"caution", t:"Citric acid, peel oils", s:["vomiting","drooling"], p:0, q:0, act:"monitor", note:"Avoid. The juice and peel are the worst part."},
+    {i:"pomegranate", n:"Pomegranate", a:"pomegranate seeds", c:"fruit", d:"caution", k:"caution", t:"Seeds and acidity", s:["vomiting","diarrhoea"], p:1, q:0, act:"monitor", note:"A few seeds at most; the seeds are a choking risk for small pets."},
+    {i:"persimmon", n:"Persimmon", a:"persimmon", c:"fruit", d:"caution", k:"caution", t:"Tannins, the stone", s:["vomiting","blockage"], p:0, q:0, act:"monitor", note:"Avoid: the seeds and skin can form a blockage."},
+
+    /* vegetables */
+    {i:"carrot", n:"Carrot", a:"carrots", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:5, q:3, act:"monitor", note:"Raw or cooked, plain. A good chew for a dog; cut small for a cat."},
+    {i:"cucumber", n:"Cucumber", a:"cucumber", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:5, q:3, act:"monitor", note:"Plain slices, no dressing."},
+    {i:"lettuce", n:"Lettuce", a:"lettuce salad leaves", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:4, q:3, act:"monitor", note:"Plain leaves. No dressing, no onion."},
+    {i:"celery", n:"Celery", a:"celery stick", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:4, q:3, act:"monitor", note:"Cut into short pieces — long strings can choke."},
+    {i:"greenbeans", n:"Green beans", a:"green beans string beans", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:4, q:2, act:"monitor", note:"Plain, cooked or raw, chopped."},
+    {i:"peas", n:"Peas", a:"green peas", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:4, q:2, act:"monitor", note:"Plain, no salt, no butter."},
+    {i:"bellpepper", n:"Bell pepper", a:"capsicum pepper red pepper", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:3, q:2, act:"monitor", note:"Red and yellow are the sweet ones; the seeds and stem go in the bin."},
+    {i:"asparagus", n:"Asparagus", a:"asparagus", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:3, q:2, act:"monitor", note:"Cooked, plain, chopped."},
+    {i:"zucchini", n:"Zucchini", a:"courgette zucchini", c:"veg", d:"safe", k:"safe", t:"Nothing", s:[], p:4, q:2, act:"monitor", note:"Plain, cooked or raw."},
+    {i:"broccoli", n:"Broccoli", a:"broccoli", c:"veg", d:"safe", k:"safe", t:"Nothing", s:["gas"], p:3, q:2, act:"monitor", note:"A small piece. It gives most pets gas."},
+    {i:"kale", n:"Kale", a:"kale", c:"veg", d:"safe", k:"safe", t:"Nothing at small amounts", s:[], p:2, q:1, act:"monitor", note:"Cooked, small amounts. Very high in oxalates in large amounts."},
+    {i:"sweetpotato", n:"Sweet potato (cooked)", a:"sweet potato yam", c:"veg", d:"safe", k:"safe", t:"Nothing when plain and cooked", s:[], p:3, q:2, act:"monitor", note:"Cooked and plain. Raw sweet potato is hard to digest."},
+    {i:"pumpkin", n:"Pumpkin (plain, cooked)", a:"pumpkin squash", c:"veg", d:"safe", k:"safe", t:"Nothing when plain", s:[], p:3, q:2, act:"monitor", note:"Plain cooked flesh. The pie filling with sugar and spice is a different thing."},
+    {i:"cauliflower", n:"Cauliflower", a:"cauliflower", c:"veg", d:"caution", k:"caution", t:"Gas-producing", s:["gas","loose stool"], p:2, q:1, act:"monitor", note:"A small piece only."},
+    {i:"cabbage", n:"Cabbage", a:"cabbage", c:"veg", d:"caution", k:"caution", t:"Gas-producing", s:["gas","loose stool"], p:2, q:1, act:"monitor", note:"Small amounts, cooked. Cabbage is also a choking shape."},
+    {i:"brussels", n:"Brussels sprouts", a:"brussel sprouts", c:"veg", d:"caution", k:"caution", t:"Gas-producing", s:["gas","loose stool"], p:2, q:1, act:"monitor", note:"One, cut in half. Do not make it a habit."},
+    {i:"spinach", n:"Spinach", a:"spinach", c:"veg", d:"caution", k:"caution", t:"Oxalates", s:["irritation","stone risk"], p:1, q:0, act:"monitor", note:"Cooked, a spoonful at most. High oxalates are a problem for pets with kidney or bladder history."},
+    {i:"corn", n:"Corn kernels", a:"corn sweetcorn maize", c:"veg", d:"caution", k:"caution", t:"Whole kernels pass undigested; the cob is the real danger", s:["choking","blockage"], p:3, q:2, act:"monitor", note:"Off the cob only, no salt, no butter. Never give the cob — see the corn cob card."},
+    {i:"corncob", n:"Corn cob", a:"corn cob maize cob", c:"veg", d:"toxic", k:"toxic", t:"Gut blockage", s:["vomiting","no stool","belly pain","collapse"], p:0, q:0, act:"vet", note:"Cobs do not digest. A dog that swallows one usually needs surgery."},
+    {i:"potato", n:"Potato (cooked, plain)", a:"potato boiled potato", c:"veg", d:"caution", k:"caution", t:"Starch, and solanine in the skin", s:["vomiting","diarrhoea"], p:2, q:1, act:"monitor", note:"Plain and cooked, a small piece. No salt, no butter, no skin."},
+    {i:"rawpotato", n:"Raw potato or green skin", a:"raw potato green potato potato skin", c:"veg", d:"toxic", k:"toxic", t:"Solanine and chaconine", s:["vomiting","drooling","wobbling","weakness"], p:0, q:0, act:"call", note:"Green patches and sprouts are the strongest."},
+    {i:"tomato", n:"Tomato (ripe fruit)", a:"tomato cherry tomato", c:"veg", d:"caution", k:"caution", t:"Solanine in the leaves and stem", s:["vomiting","drooling"], p:2, q:1, act:"monitor", note:"Ripe flesh only, no leaves, no stem. Cats should have none."},
+    {i:"tomatoplant", n:"Tomato leaves and stems", a:"tomato plant tomato vine", c:"veg", d:"toxic", k:"toxic", t:"Solanine, tomatine", s:["vomiting","drooling","wobbling","slow heart rate"], p:0, q:0, act:"call", note:"The green parts of the plant are the poison, not the fruit."},
+    {i:"mushroom", n:"Mushroom (shop-bought)", a:"mushroom button mushroom", c:"veg", d:"caution", k:"caution", t:"Usually nothing in cooked shop mushrooms", s:["vomiting","diarrhoea"], p:1, q:0, act:"monitor", note:"A plain cooked piece is usually tolerated. Never pick wild mushrooms — see the next card."},
+    {i:"wildmushroom", n:"Wild mushroom", a:"wild mushroom toadstool", c:"veg", d:"toxic", k:"toxic", t:"Amanitin and other toxins", s:["vomiting","diarrhoea","jaundice","seizures"], p:0, q:0, act:"vet", note:"Assume the worst. Liver damage can start before any sign appears."},
+    {i:"onion", n:"Onion", a:"onion onions shallot", c:"veg", d:"toxic", k:"toxic", t:"Allium compounds", s:["drooling","vomiting","pale gums","weakness","dark urine"], p:0, q:0, act:"call", note:"Raw, cooked, powdered or in stock — all of it. Cats are more sensitive than dogs."},
+    {i:"garlic", n:"Garlic", a:"garlic clove", c:"veg", d:"toxic", k:"toxic", t:"Allium compounds", s:["drooling","vomiting","pale gums","weakness"], p:0, q:0, act:"call", note:"Some people give garlic for fleas. Do not — it damages red blood cells, and the damage is cumulative."},
+    {i:"leek", n:"Leek", a:"leek", c:"veg", d:"toxic", k:"toxic", t:"Allium compounds", s:["drooling","vomiting","pale gums"], p:0, q:0, act:"call", note:"Same family as onion and garlic."},
+    {i:"chives", n:"Chives and spring onion", a:"chives spring onion scallion", c:"veg", d:"toxic", k:"toxic", t:"Allium compounds", s:["drooling","vomiting","pale gums","weakness"], p:0, q:0, act:"call", note:"A garnish is enough to matter for a cat."},
+    {i:"onionpowder", n:"Onion or garlic powder", a:"onion powder garlic powder stock cube seasoning", c:"veg", d:"toxic", k:"toxic", t:"Concentrated allium compounds", s:["drooling","vomiting","pale gums","weakness"], p:0, q:0, act:"call", note:"Concentrated: a spoonful of powder is worse than a slice of onion. It hides in stock cubes, gravy and ready meals."},
+    {i:"pickles", n:"Pickles and olives", a:"pickle gherkin olives", c:"veg", d:"caution", k:"caution", t:"Salt, and the onion in the brine", s:["thirst","vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"Too salty. The olive stone is a choking risk."},
+    {i:"sauerkraut", n:"Sauerkraut", a:"sauerkraut", c:"veg", d:"caution", k:"caution", t:"Salt", s:["thirst","vomiting"], p:0, q:0, act:"monitor", note:"Too salty for a pet."},
+    {i:"rhubarb", n:"Rhubarb leaf", a:"rhubarb leaves", c:"veg", d:"toxic", k:"toxic", t:"Oxalates", s:["drooling","vomiting","tremors","weak pulse"], p:0, q:0, act:"call", note:"The leaf is the poisonous part; the stalk is much lower."},
+    {i:"rhubarbstalk", n:"Rhubarb stalk", a:"rhubarb stalk", c:"veg", d:"caution", k:"caution", t:"Oxalates at a lower level", s:["drooling","vomiting"], p:0, q:0, act:"monitor", note:"Sugared rhubarb crumble is the usual way a pet gets it — the sugar is its own problem."},
+
+    /* meat and fish */
+    {i:"chicken", n:"Chicken (cooked, plain)", a:"chicken breast chicken meat", c:"meat", d:"safe", k:"safe", t:"Nothing when plain", s:[], p:8, q:5, act:"monitor", note:"No bone, no skin, no salt, no onion. Boiled or baked plain."},
+    {i:"turkey", n:"Turkey (cooked, plain)", a:"turkey", c:"meat", d:"safe", k:"safe", t:"Nothing when plain", s:[], p:8, q:5, act:"monitor", note:"Skin and bones removed, no seasoning."},
+    {i:"beef", n:"Beef (lean, cooked)", a:"beef steak mince ground beef", c:"meat", d:"safe", k:"safe", t:"Nothing when plain", s:[], p:8, q:5, act:"monitor", note:"Lean, plain, no fat trim and no seasoning."},
+    {i:"pork", n:"Pork (cooked, plain)", a:"pork", c:"meat", d:"safe", k:"safe", t:"Nothing when plain", s:[], p:6, q:4, act:"monitor", note:"Plain, lean and cooked through. No crackling, no salt."},
+    {i:"bacon", n:"Bacon and ham", a:"bacon ham gammon salami sausage", c:"meat", d:"caution", k:"caution", t:"Salt, fat, nitrates", s:["thirst","vomiting","pancreatitis"], p:0, q:0, act:"monitor", note:"Too salty and too fatty. A sliver is not poison; a slice is a bad idea."},
+    {i:"cookedbone", n:"Cooked bones", a:"bone chicken bone lamb bone", c:"meat", d:"toxic", k:"toxic", t:"Splinters", s:["pain","drooling","blood in stool","vomiting"], p:0, q:0, act:"vet", note:"Cooked bone splinters. Raw bone is a separate, contested question — cooked is the one that sends pets to surgery."},
+    {i:"rawmeat", n:"Raw meat", a:"raw meat raw chicken", c:"meat", d:"caution", k:"caution", t:"Bacteria and parasites", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"A raw diet is a decision to make with a vet. A stray bit of raw mince is a hygiene risk to the pet and the household."},
+    {i:"salmon", n:"Salmon (cooked)", a:"salmon", c:"meat", d:"safe", k:"safe", t:"Nothing when cooked", s:[], p:6, q:4, act:"monitor", note:"Cooked, bones removed, plain."},
+    {i:"rawsalmon", n:"Raw fish", a:"raw fish sashimi", c:"meat", d:"caution", k:"caution", t:"Bacteria, parasites, thiaminase", s:["vomiting","diarrhoea","weakness"], p:0, q:0, act:"monitor", note:"Raw fish carries parasites and an enzyme that breaks down vitamin B1 over time."},
+    {i:"tuna", n:"Tuna (canned, in water)", a:"tuna canned tuna", c:"meat", d:"caution", k:"caution", t:"Salt and mercury", s:["thirst"], p:1, q:1, act:"monitor", note:"A teaspoon now and then, in water not brine. Not a meal — cats fed tuna daily can end up with mercury and a thiamine problem."},
+    {i:"sardines", n:"Sardines (in water)", a:"sardine", c:"meat", d:"safe", k:"safe", t:"Nothing in water-packed fish", s:[], p:4, q:3, act:"monitor", note:"In water, not oil or brine."},
+    {i:"shrimp", n:"Shrimp (cooked)", a:"shrimp prawn", c:"meat", d:"caution", k:"caution", t:"Shells and the tail", s:["choking","vomiting"], p:3, q:2, act:"monitor", note:"Cooked, shelled, tail off, plain."},
+    {i:"egg", n:"Egg (cooked)", a:"egg boiled egg scrambled egg", c:"meat", d:"safe", k:"safe", t:"Nothing when cooked", s:[], p:4, q:3, act:"monitor", note:"Cooked, plain, no salt and no butter. Raw egg white binds biotin."},
+
+    /* dairy */
+    {i:"cheese", n:"Cheese", a:"cheese cheddar", c:"dairy", d:"caution", k:"caution", t:"Lactose, fat, salt", s:["gas","diarrhoea"], p:1, q:0, act:"monitor", note:"A small cube is fine for most dogs. Cats are usually lactose intolerant, so skip it."},
+    {i:"milk", n:"Milk", a:"milk cow milk", c:"dairy", d:"caution", k:"caution", t:"Lactose", s:["gas","diarrhoea"], p:0, q:0, act:"monitor", note:"Most adult pets cannot digest it. The cartoon saucer of milk is a bad idea."},
+    {i:"yogurt", n:"Yogurt (plain)", a:"yogurt yoghurt", c:"dairy", d:"safe", k:"caution", t:"Lactose (less than milk)", s:["gas","diarrhoea"], p:2, q:0, act:"monitor", note:"Plain, unsweetened, no fruit and no xylitol. Dogs usually tolerate a spoonful; cats usually do not."},
+    {i:"icecream", n:"Ice cream", a:"ice cream gelato", c:"dairy", d:"caution", k:"caution", t:"Sugar, dairy, and xylitol in 'sugar-free'", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"The lactose, the sugar and the fat are all wrong for a pet. Check the label for xylitol before letting a lick happen."},
+    {i:"butter", n:"Butter", a:"butter", c:"dairy", d:"caution", k:"caution", t:"Fat", s:["vomiting","diarrhoea","pancreatitis"], p:0, q:0, act:"monitor", note:"A lick is not an emergency; a slab is a pancreatitis risk."},
+
+    /* nuts and seeds */
+    {i:"almond", n:"Almonds (sweet)", a:"almond nuts", c:"nuts", d:"caution", k:"caution", t:"Fat, and the shape", s:["choking","vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"Not toxic, but hard to digest and a choking shape for small pets."},
+    {i:"bitteralmond", n:"Bitter almond", a:"bitter almond apricot kernel", c:"nuts", d:"toxic", k:"toxic", t:"Cyanogenic compounds", s:["drooling","vomiting","breathing difficulty"], p:0, q:0, act:"call", note:"Bitter almonds are a different product from the sweet ones in a packet."},
+    {i:"macadamia", n:"Macadamia nuts", a:"macadamia", c:"nuts", d:"toxic", k:"caution", t:"An unidentified toxin", s:["weakness","wobbling","tremors","vomiting"], p:0, q:0, act:"call", note:"Dogs: weakness and tremors within twelve hours, usually recover with care. Cats: almost no data — treat as no."},
+    {i:"peanut", n:"Peanuts (plain)", a:"peanut monkey nut", c:"nuts", d:"caution", k:"caution", t:"Fat, salt, the shell", s:["choking","vomiting"], p:0, q:0, act:"monitor", note:"A couple of plain nuts at most. Never the salted bar snack."},
+    {i:"peanutbutter", n:"Peanut butter", a:"peanut butter", c:"nuts", d:"safe", k:"safe", t:"Nothing — unless it contains xylitol", s:["weakness","wobbling","seizures"], p:1, q:1, act:"monitor", note:"Read the label every time. Xylitol turns peanut butter into an emergency; the brand can change its recipe."},
+    {i:"pecan", n:"Pecans", a:"pecan", c:"nuts", d:"caution", k:"caution", t:"Fat, mould on old nuts", s:["vomiting","tremors"], p:0, q:0, act:"monitor", note:"Avoid. Old or mouldy nuts can carry tremorgenic mould."},
+    {i:"walnut", n:"Walnuts", a:"walnut", c:"nuts", d:"caution", k:"caution", t:"Fat, mould", s:["vomiting","tremors"], p:0, q:0, act:"monitor", note:"Avoid, especially black walnut and anything from the garden."},
+    {i:"cashew", n:"Cashews", a:"cashew", c:"nuts", d:"caution", k:"caution", t:"Fat, salt", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"One plain nut at most; roasted and salted is not for pets."},
+    {i:"pistachio", n:"Pistachios", a:"pistachio", c:"nuts", d:"caution", k:"caution", t:"Fat, salt, the shell", s:["choking","vomiting"], p:0, q:0, act:"monitor", note:"The shells are the bigger problem."},
+
+    /* sweets, drinks and human food */
+    {i:"xylitol", n:"Xylitol", a:"xylitol birch sugar sweetener sugar free sugarfree", c:"sweets", d:"toxic", k:"toxic", t:"Xylitol", s:["weakness","wobbling","seizures","liver failure"], p:0, q:0, act:"vet", note:"A very small amount. It hides in sugar-free gum and mints, some peanut butters, 'healthy' bakes and dental products. Blood sugar crashes within an hour."},
+    {i:"gum", n:"Sugar-free gum", a:"chewing gum gum", c:"sweets", d:"toxic", k:"toxic", t:"Xylitol", s:["weakness","wobbling","seizures"], p:0, q:0, act:"vet", note:"Assume every sugar-free gum contains xylitol. A pack is an emergency for a small dog."},
+    {i:"sugarfreecandy", n:"Sugar-free sweets", a:"sugar free candy mint", c:"sweets", d:"toxic", k:"toxic", t:"Xylitol", s:["weakness","wobbling","seizures"], p:0, q:0, act:"vet", note:"Same as gum: check for xylitol, assume it is there."},
+    {i:"chocolate", n:"Chocolate (dark, baking)", a:"chocolate dark chocolate cocoa cacao baking chocolate", c:"sweets", d:"toxic", k:"toxic", t:"Theobromine and caffeine", s:["vomiting","restlessness","fast breathing","tremors","seizures"], p:0, q:0, act:"vet", note:"Dark and baking chocolate are the strongest. One square can be a problem for a small dog; cats are smaller still."},
+    {i:"milkchoc", n:"Milk chocolate", a:"milk chocolate chocolate bar candy bar", c:"sweets", d:"toxic", k:"toxic", t:"Theobromine, sugar, fat", s:["vomiting","restlessness","fast heart rate"], p:0, q:0, act:"call", note:"Weaker than dark chocolate but a whole bar is still an emergency for a small pet."},
+    {i:"whitechoc", n:"White chocolate", a:"white chocolate", c:"sweets", d:"caution", k:"caution", t:"Cocoa butter, sugar, fat", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"Almost no theobromine, but the fat and sugar can trigger pancreatitis."},
+    {i:"alcohol", n:"Alcohol", a:"alcohol beer wine spirit vodka whisky", c:"sweets", d:"toxic", k:"toxic", t:"Ethanol", s:["wobbling","vomiting","low temperature","collapse","seizures"], p:0, q:0, act:"vet", note:"Includes rum-soaked cake, beer, wine and hand sanitiser. A small amount is a lot for a pet."},
+    {i:"caffeine", n:"Coffee and caffeine", a:"coffee espresso caffeine energy drink cola", c:"sweets", d:"toxic", k:"toxic", t:"Caffeine", s:["restlessness","fast heart rate","tremors","seizures"], p:0, q:0, act:"call", note:"Coffee, espresso, energy drinks, caffeine tablets and some pre-workout powders."},
+    {i:"coffeegrounds", n:"Coffee grounds", a:"coffee grounds used coffee", c:"sweets", d:"toxic", k:"toxic", t:"Caffeine", s:["restlessness","fast heart rate","tremors"], p:0, q:0, act:"call", note:"A bin-raiding dog can eat a lot of these. Keep the grounds covered."},
+    {i:"tea", n:"Tea", a:"tea black tea green tea", c:"sweets", d:"toxic", k:"toxic", t:"Caffeine, tannins", s:["restlessness","fast heart rate","vomiting"], p:0, q:0, act:"call", note:"Strong tea is caffeine. A splash of weak tea in milk is not the same as a mug."},
+    {i:"energydrink", n:"Energy drink", a:"energy drink red bull", c:"sweets", d:"toxic", k:"toxic", t:"Caffeine, taurine, sugar", s:["restlessness","fast heart rate","tremors"], p:0, q:0, act:"call", note:"A can is a big caffeine dose for a pet."},
+    {i:"salt", n:"Salt (large amount)", a:"salt sodium crisps chips", c:"sweets", d:"toxic", k:"toxic", t:"Sodium", s:["thirst","vomiting","tremors","seizures","collapse"], p:0, q:0, act:"vet", note:"A pinch in cooking is nothing; a bowl of salty snacks, salt dough or sea water is a sodium emergency."},
+    {i:"soy", n:"Soy sauce", a:"soy sauce", c:"sweets", d:"caution", k:"caution", t:"Salt", s:["thirst","vomiting"], p:0, q:0, act:"monitor", note:"Very salty. A splash in rice is not an emergency; a puddle is."},
+    {i:"sugar", n:"Sugar", a:"sugar sweets candy", c:"sweets", d:"caution", k:"caution", t:"Sugar", s:["diarrhoea","weight"], p:0, q:0, act:"monitor", note:"Not toxic, just wrong. Check that sweets do not contain xylitol or chocolate."},
+    {i:"bread", n:"Bread (plain)", a:"bread toast", c:"human", d:"caution", k:"caution", t:"Empty calories, salt", s:["gas"], p:2, q:1, act:"monitor", note:"A small plain piece is usually fine. Dough is a different answer."},
+    {i:"dough", n:"Bread dough or yeast dough", a:"bread dough yeast dough pizza dough", c:"human", d:"toxic", k:"toxic", t:"Ethanol and rising gas", s:["bloated belly","wobbling","vomiting","collapse"], p:0, q:0, act:"vet", note:"Dough keeps rising inside the stomach, and the yeast makes alcohol. Both at once."},
+    {i:"popcorn", n:"Popcorn (plain)", a:"popcorn", c:"human", d:"caution", k:"caution", t:"Choking, salt, butter", s:["choking"], p:1, q:0, act:"monitor", note:"Plain, unsalted, no kernels. The unpopped kernels crack teeth."},
+    {i:"pizza", n:"Pizza", a:"pizza", c:"human", d:"caution", k:"caution", t:"Onion, garlic, salt, cheese, fat", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"Every topping is a problem at once: the allium, the salt, the fat and the dairy."},
+    {i:"nutmeg", n:"Nutmeg", a:"nutmeg", c:"human", d:"toxic", k:"toxic", t:"Myristicin", s:["tremors","seizures","fast heart rate"], p:0, q:0, act:"call", note:"A pinch of spice is not the issue; a pet eating the jar is."},
+    {i:"mustard", n:"Mustard", a:"mustard", c:"human", d:"caution", k:"caution", t:"Acidity, salt", s:["vomiting","drooling"], p:0, q:0, act:"monitor", note:"A fingertip is nothing; a jar is not."},
+    {i:"mayo", n:"Mayonnaise", a:"mayonnaise mayo", c:"human", d:"caution", k:"caution", t:"Fat, salt", s:["vomiting","diarrhoea","pancreatitis"], p:0, q:0, act:"monitor", note:"Fat is the problem, and it usually comes with onion."},
+    {i:"ketchup", n:"Ketchup", a:"ketchup tomato sauce", c:"human", d:"caution", k:"caution", t:"Sugar, salt, onion powder", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"The onion powder is the part that matters."},
+    {i:"seaweed", n:"Seaweed (nori)", a:"seaweed nori kelp", c:"human", d:"caution", k:"caution", t:"Iodine, salt", s:["vomiting","thyroid"], p:1, q:0, act:"monitor", note:"A small plain piece is usually fine; salted snack nori is not."},
+    {i:"coconutoil", n:"Coconut oil", a:"coconut oil", c:"human", d:"caution", k:"caution", t:"Fat", s:["diarrhoea"], p:0, q:0, act:"monitor", note:"A small amount is often used for skin and coat. A spoonful causes diarrhoea."},
+    {i:"essentialoil", n:"Essential oils", a:"essential oil tea tree eucalyptus peppermint citrus oil diffuser", c:"household", d:"toxic", k:"toxic", t:"Tea tree, eucalyptus, citrus, peppermint, pine", s:["drooling","wobbling","low temperature","tremors"], p:0, q:0, act:"call", note:"Cats cannot clear these oils. A diffuser, a spilled bottle or a scented wipe all count."},
+    {i:"cbd", n:"CBD oil", a:"cbd hemp oil", c:"human", d:"caution", k:"caution", t:"Unregulated dose, and often carried in oil", s:["sleepiness","wobbling","diarrhoea"], p:0, q:0, act:"monitor", note:"Veterinary guidance differs and dosing is not established. Ask your vet rather than dosing a pet yourself — and keep the bottle away from them."},
+
+    /* plants */
+    {i:"sago", n:"Sago palm", a:"sago palm cycad", c:"plant", d:"toxic", k:"toxic", t:"Cycasin", s:["vomiting","black stool","jaundice","seizures"], p:0, q:0, act:"vet", note:"One of the deadliest house and garden plants. Even a few seeds. The odds are bad even with treatment."},
+    {i:"lily", n:"Lily (true lily)", a:"lily easter lily tiger lily asiatic lily", c:"plant", d:"toxic", k:"toxic", t:"An unidentified toxin", s:["drooling","vomiting","no urine","collapse"], p:0, q:0, act:"vet", note:"For cats: kidney failure from the pollen, the leaves or even the vase water. No amount is safe, and the pollen on a cat's fur is enough. Peace lily and lily of the valley are different plants with different answers."},
+    {i:"lilyvalley", n:"Lily of the valley", a:"lily of the valley", c:"plant", d:"toxic", k:"toxic", t:"Cardiac glycosides", s:["vomiting","slow or irregular heart rate","collapse"], p:0, q:0, act:"vet", note:"A small plant with a big effect on the heart."},
+    {i:"tulip", n:"Tulip (bulb)", a:"tulip bulb", c:"plant", d:"toxic", k:"toxic", t:"Tulipalin in the bulb", s:["drooling","vomiting","fast heart rate"], p:0, q:0, act:"call", note:"The bulb is the dangerous part; a single petal is milder. Dogs dig bulbs up."},
+    {i:"daffodil", n:"Daffodil", a:"daffodil narcissus", c:"plant", d:"toxic", k:"toxic", t:"Lycorine in the bulb", s:["drooling","vomiting","wobbling","low blood pressure"], p:0, q:0, act:"call", note:"Bulbs again — the flower is milder than the bulb."},
+    {i:"hyacinth", n:"Hyacinth", a:"hyacinth", c:"plant", d:"toxic", k:"toxic", t:"Tulipalin, oxalates", s:["drooling","vomiting"], p:0, q:0, act:"call", note:"Especially the bulb. A common Christmas forcing bulb."},
+    {i:"azalea", n:"Azalea and rhododendron", a:"azalea rhododendron", c:"plant", d:"toxic", k:"toxic", t:"Grayanotoxins", s:["drooling","vomiting","slow heart rate","collapse","seizures"], p:0, q:0, act:"vet", note:"A few leaves are enough. Common garden hedge."},
+    {i:"oleander", n:"Oleander", a:"oleander", c:"plant", d:"toxic", k:"toxic", t:"Cardiac glycosides", s:["vomiting","irregular heart rate","collapse"], p:0, q:0, act:"vet", note:"All parts, including dried leaves and the water in the vase."},
+    {i:"foxglove", n:"Foxglove", a:"foxglove digitalis", c:"plant", d:"toxic", k:"toxic", t:"Cardiac glycosides", s:["vomiting","irregular heart rate","collapse"], p:0, q:0, act:"vet", note:"The plant the heart drug came from. All parts."},
+    {i:"dieffenbachia", n:"Dieffenbachia", a:"dieffenbachia dumb cane", c:"plant", d:"toxic", k:"toxic", t:"Insoluble calcium oxalate crystals", s:["mouth pain","drooling","swollen tongue","vomiting"], p:0, q:0, act:"call", note:"Chewing it is like chewing glass for the mouth. The swelling can close an airway."},
+    {i:"peacelily", n:"Peace lily", a:"peace lily spathiphyllum", c:"plant", d:"toxic", k:"toxic", t:"Insoluble calcium oxalate crystals", s:["drooling","mouth pain","vomiting"], p:0, q:0, act:"call", note:"Not a true lily, and not kidney-toxic — but painful to chew."},
+    {i:"pothos", n:"Pothos", a:"pothos devil's ivy", c:"plant", d:"toxic", k:"toxic", t:"Insoluble calcium oxalate crystals", s:["drooling","mouth pain","vomiting"], p:0, q:0, act:"call", note:"The trailing plant on every shelf. Leaves that dangle are leaves a cat chews."},
+    {i:"philodendron", n:"Philodendron", a:"philodendron monstera", c:"plant", d:"toxic", k:"toxic", t:"Insoluble calcium oxalate crystals", s:["drooling","mouth pain","vomiting"], p:0, q:0, act:"call", note:"Same family as pothos and dieffenbachia."},
+    {i:"snakeplant", n:"Snake plant", a:"snake plant sansevieria mother in law tongue", c:"plant", d:"caution", k:"caution", t:"Saponins", s:["nausea","vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"Milder than the oxalate plants: usually an upset stomach rather than a painful mouth."},
+    {i:"aloe", n:"Aloe vera", a:"aloe vera aloe", c:"plant", d:"caution", k:"toxic", t:"Saponins, anthraquinones", s:["vomiting","diarrhoea","lethargy"], p:0, q:0, act:"monitor", note:"Cats react more strongly than dogs. The gel inside is the part people eat; the latex under the skin is the irritant."},
+    {i:"poinsettia", n:"Poinsettia", a:"poinsettia christmas flower", c:"plant", d:"caution", k:"caution", t:"Mild irritant sap", s:["drooling","vomiting","skin irritation"], p:0, q:0, act:"monitor", note:"Much less dangerous than its reputation; the sap irritates the mouth and skin."},
+    {i:"mistletoe", n:"Mistletoe", a:"mistletoe", c:"plant", d:"toxic", k:"toxic", t:"Viscotoxins and lectins", s:["vomiting","diarrhoea","slow heart rate","collapse"], p:0, q:0, act:"call", note:"The berries are the most dangerous part. Christmas decorations count."},
+    {i:"holly", n:"Holly", a:"holly", c:"plant", d:"toxic", k:"toxic", t:"Saponins, and the spines", s:["vomiting","diarrhoea","drooling"], p:0, q:0, act:"call", note:"The berries and the spiked leaves both cause trouble."},
+    {i:"ivy", n:"Ivy (English)", a:"ivy english ivy", c:"plant", d:"toxic", k:"toxic", t:"Hederagenin", s:["drooling","vomiting","diarrhoea","wobbling"], p:0, q:0, act:"call", note:"Climbing ivy on a wall is within reach of a garden dog."},
+    {i:"cyclamen", n:"Cyclamen", a:"cyclamen", c:"plant", d:"toxic", k:"toxic", t:"Saponins", s:["drooling","vomiting","seizures"], p:0, q:0, act:"call", note:"The tuber is the worst part; a pot on a windowsill is a cat-height snack."},
+    {i:"amaryllis", n:"Amaryllis", a:"amaryllis", c:"plant", d:"toxic", k:"toxic", t:"Lycorine", s:["drooling","vomiting","wobbling","low blood pressure"], p:0, q:0, act:"call", note:"Bulb again. Popular winter gift plant."},
+    {i:"chrysanthemum", n:"Chrysanthemum", a:"chrysanthemum mum", c:"plant", d:"toxic", k:"toxic", t:"Pyrethrins", s:["drooling","vomiting","wobbling","skin irritation"], p:0, q:0, act:"call", note:"The plant the insecticide came from — cats are especially sensitive."},
+    {i:"lavender", n:"Lavender", a:"lavender", c:"plant", d:"caution", k:"caution", t:"Linalool", s:["nausea","vomiting"], p:0, q:0, act:"monitor", note:"A plant is a mild stomach upset; the concentrated oil is the dangerous version."},
+    {i:"mint", n:"Mint", a:"mint peppermint spearmint", c:"plant", d:"caution", k:"caution", t:"Essential oils in the leaf", s:["vomiting","drooling"], p:0, q:0, act:"monitor", note:"A leaf is unlikely to matter; a plant chewed to the stem is a stomach upset."},
+    {i:"oregano", n:"Oregano and herbs", a:"oregano thyme basil herbs", c:"plant", d:"caution", k:"caution", t:"Concentrated oils in quantity", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"A pinch of herb in food is not a problem; a herb garden is a stomach upset."},
+    {i:"grass", n:"Lawn grass", a:"grass lawn", c:"plant", d:"caution", k:"caution", t:"Pesticides, fertiliser, and the blades", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"Dogs eat grass normally. The risk is what was sprayed on it, not the grass."},
+
+    /* household */
+    {i:"antifreeze", n:"Antifreeze", a:"antifreeze coolant ethylene glycol", c:"household", d:"toxic", k:"toxic", t:"Ethylene glycol", s:["wobbling","vomiting","thirst","seizures","no urine"], p:0, q:0, act:"vet", note:"A few licks. It tastes sweet, and the window to treat is hours, not days. A driveway puddle after a top-up is enough."},
+    {i:"ratpoison", n:"Rat and mouse poison", a:"rat poison rodenticide mouse poison", c:"household", d:"toxic", k:"toxic", t:"Anticoagulants, bromethalin, vitamin D analogues", s:["bleeding","weakness","wobbling","seizures"], p:0, q:0, act:"vet", note:"The treatment depends on which poison, so bring the box. Signs of the common kind can take days to appear."},
+    {i:"slugbait", n:"Slug and snail bait", a:"slug bait snail bait metaldehyde", c:"household", d:"toxic", k:"toxic", t:"Metaldehyde", s:["tremors","seizures","fast heart rate","collapse"], p:0, q:0, act:"vet", note:"Pellets look like kibble and taste sweet to a dog. A small handful can be fatal."},
+    {i:"fertilizer", n:"Fertiliser", a:"fertiliser fertilizer plant food", c:"household", d:"toxic", k:"toxic", t:"Nitrates, iron, organophosphates", s:["vomiting","diarrhoea","tremors","weakness"], p:0, q:0, act:"call", note:"Watch for the iron-and-nitrogen lawn feeds, and for anything with an insecticide mixed in."},
+    {i:"bleach", n:"Bleach", a:"bleach chlorine", c:"household", d:"toxic", k:"toxic", t:"Sodium hypochlorite", s:["mouth burns","drooling","vomiting"], p:0, q:0, act:"vet", note:"Diluted floor cleaner on a paw is a rinse; a lap from the bottle is a burn. Do not induce vomiting."},
+    {i:"detergent", n:"Laundry detergent pod", a:"detergent pod laundry pod dishwasher tablet", c:"household", d:"toxic", k:"toxic", t:"Concentrated surfactant", s:["drooling","vomiting","burns","breathing difficulty"], p:0, q:0, act:"vet", note:"The pods are the worst form: they burst in the mouth. Keep the tub shut."},
+    {i:"dishsoap", n:"Dish soap", a:"dish soap washing up liquid", c:"household", d:"caution", k:"caution", t:"Surfactant", s:["drooling","vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"A soapy bowl is a stomach upset; a mouthful of neat soap is a call."},
+    {i:"sanitizer", n:"Hand sanitiser", a:"hand sanitizer hand gel", c:"household", d:"toxic", k:"toxic", t:"Alcohol", s:["wobbling","vomiting","low temperature","collapse"], p:0, q:0, act:"call", note:"A bottle is a big alcohol dose for a small pet. The gel also foams."},
+    {i:"sunscreen", n:"Sunscreen", a:"sunscreen sun cream", c:"household", d:"caution", k:"caution", t:"Zinc oxide, salicylates", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"A lick off a hand is nothing; a tube is a stomach upset."},
+    {i:"mothballs", n:"Mothballs", a:"mothball naphthalene", c:"household", d:"toxic", k:"toxic", t:"Naphthalene or paradichlorobenzene", s:["vomiting","wobbling","seizures","jaundice"], p:0, q:0, act:"vet", note:"They look like sweets. The vapour alone in a closed cupboard is a problem for a cat."},
+    {i:"nicotine", n:"Nicotine and cigarettes", a:"nicotine cigarette tobacco vape e cigarette", c:"household", d:"toxic", k:"toxic", t:"Nicotine", s:["drooling","vomiting","tremors","fast heart rate","collapse"], p:0, q:0, act:"vet", note:"A single cigarette butt can be fatal to a small dog, and a vape refill is far stronger."},
+    {i:"marijuana", n:"Cannabis", a:"cannabis marijuana weed thc edible", c:"household", d:"toxic", k:"toxic", t:"THC", s:["wobbling","drooling","tremors","low temperature","urine leaking"], p:0, q:0, act:"call", note:"Edibles are worse than the plant because of the chocolate and the dose. Tell the vet what it was."},
+    {i:"batteries", n:"Batteries", a:"battery batteries button cell", c:"household", d:"toxic", k:"toxic", t:"Alkaline, lithium, zinc", s:["drooling","vomiting","mouth pain","blood in stool"], p:0, q:0, act:"vet", note:"A button cell in the gut burns through in hours. Treat as an emergency even if the pet seems fine."},
+    {i:"coins", n:"Coins", a:"coin coins penny", c:"household", d:"toxic", k:"toxic", t:"Zinc", s:["vomiting","weakness","pale gums","jaundice"], p:0, q:0, act:"vet", note:"Some coins are zinc-rich, and zinc destroys red blood cells over days."},
+    {i:"silicagel", n:"Silica gel", a:"silica gel desiccant", c:"household", d:"caution", k:"caution", t:"Mostly inert", s:["choking"], p:0, q:0, act:"monitor", note:"Usually passes through, but the sachet is a choking risk and the small beads can lodge."},
+    {i:"potpourri", n:"Potpourri", a:"potpourri scented pot", c:"household", d:"toxic", k:"toxic", t:"Essential oils, cationic detergent", s:["drooling","mouth burns","vomiting","wobbling"], p:0, q:0, act:"call", note:"Looks like a bowl of snacks, and the liquid is a caustic detergent with oils."},
+    {i:"glue", n:"Glue (PVA)", a:"glue pva wood glue", c:"household", d:"caution", k:"caution", t:"Mostly low toxicity", s:["vomiting","blockage"], p:0, q:0, act:"monitor", note:"PVA type is mild; expanding foam, epoxy and superglue are not and need a call."},
+    {i:"paint", n:"Paint (latex)", a:"paint latex paint emulsion", c:"household", d:"caution", k:"caution", t:"Mild irritant; older paint had lead", s:["vomiting","drooling"], p:0, q:0, act:"monitor", note:"A lick of modern emulsion is minor. Old lead paint and solvent paints are a different answer."},
+    {i:"deet", n:"Insect repellent (DEET)", a:"insect repellent deet mosquito spray", c:"household", d:"toxic", k:"toxic", t:"DEET", s:["drooling","vomiting","tremors","seizures"], p:0, q:0, act:"call", note:"Never spray a pet with a human repellent. A licked forearm is enough to matter."},
+    {i:"compost", n:"Compost", a:"compost compost heap", c:"household", d:"toxic", k:"toxic", t:"Mould toxins", s:["vomiting","tremors","fast heart rate","collapse"], p:0, q:0, act:"call", note:"The mould in a warm compost heap causes tremors within minutes to hours."},
+    {i:"garbage", n:"Rubbish and bin scraps", a:"rubbish garbage trash bin", c:"household", d:"caution", k:"caution", t:"It depends what is in it", s:["vomiting","diarrhoea","blockage"], p:0, q:0, act:"monitor", note:"The risk is the mixture: bones, onion, mould, wrappers. Watch for vomiting and no stool."},
+    {i:"saltlamp", n:"Salt lamp", a:"salt lamp himalayan salt", c:"household", d:"caution", k:"caution", t:"Sodium", s:["thirst","vomiting","tremors"], p:0, q:0, act:"monitor", note:"A lick is harmless; a dog that chews one is a sodium problem."},
+    {i:"christmastreewater", n:"Christmas tree water", a:"christmas tree water tree stand", c:"household", d:"caution", k:"caution", t:"Fertiliser, bacteria, sap", s:["vomiting","diarrhoea"], p:0, q:0, act:"monitor", note:"The stand is a water bowl at nose height, and the water has been sitting with the trunk in it."},
+    {i:"permethrin", n:"Dog flea treatment (permethrin)", a:"flea treatment permethrin spot on", c:"medicine", d:"caution", k:"toxic", t:"Permethrin", s:["tremors","drooling","wobbling","seizures"], p:0, q:0, act:"call", note:"For dogs: only the licensed dose for that dog's weight. For cats: never — permethrin dog products cause tremors and seizures in cats, and the mistake is common."},
+
+    /* medicines */
+    {i:"ibuprofen", n:"Ibuprofen", a:"ibuprofen advil nurofen", c:"medicine", d:"toxic", k:"toxic", t:"NSAID", s:["vomiting","black stool","belly pain","kidney injury"], p:0, q:0, act:"vet", note:"Never give a human painkiller. Cats and dogs both suffer gut ulcers and kidney damage, and the safe dose does not exist to guess at."},
+    {i:"acetaminophen", n:"Paracetamol / acetaminophen", a:"paracetamol acetaminophen tylenol", c:"medicine", d:"toxic", k:"toxic", t:"Paracetamol", s:["vomiting","brown gums","breathing difficulty","swelling"], p:0, q:0, act:"vet", note:"For cats a single tablet can be fatal. It destroys red blood cells and the liver."},
+    {i:"aspirin", n:"Aspirin", a:"aspirin", c:"medicine", d:"toxic", k:"toxic", t:"Salicylate", s:["vomiting","black stool","bleeding"], p:0, q:0, act:"call", note:"Sometimes used under a vet's direction in dogs — never on your own, and never in cats."},
+    {i:"naproxen", n:"Naproxen", a:"naproxen aleve", c:"medicine", d:"toxic", k:"toxic", t:"NSAID", s:["vomiting","black stool","kidney injury"], p:0, q:0, act:"vet", note:"Long-acting, so a single tablet lasts a long time in a small body."},
+    {i:"ironvit", n:"Iron supplements", a:"iron supplement iron tablet", c:"medicine", d:"toxic", k:"toxic", t:"Iron", s:["vomiting","blood in stool","collapse"], p:0, q:0, act:"vet", note:"A dropped prenatal vitamin is a real poisoning for a small dog."},
+    {i:"vitamind", n:"Vitamin D", a:"vitamin d cholecalciferol", c:"medicine", d:"toxic", k:"toxic", t:"Cholecalciferol", s:["vomiting","thirst","no urine","collapse"], p:0, q:0, act:"vet", note:"Same compound as some rat poisons. The damage to the kidneys builds over days."},
+    {i:"zinc", n:"Zinc supplements", a:"zinc supplement zinc tablet", c:"medicine", d:"toxic", k:"toxic", t:"Zinc", s:["vomiting","pale gums","jaundice"], p:0, q:0, act:"vet", note:"Zinc destroys red blood cells. Coins and some creams are the same problem."},
+    {i:"antidepressant", n:"Antidepressants", a:"antidepressant ssri prozac", c:"medicine", d:"toxic", k:"toxic", t:"Serotonin reuptake inhibitors", s:["restlessness","tremors","fast heart rate","seizures"], p:0, q:0, act:"vet", note:"A single dropped tablet is enough for a small dog. Bring the box."},
+    {i:"adhd", n:"ADHD medication", a:"adhd medication amphetamine ritalin", c:"medicine", d:"toxic", k:"toxic", t:"Stimulants", s:["restlessness","tremors","fast heart rate","seizures"], p:0, q:0, act:"vet", note:"Very small amounts cause serious signs. A dropped capsule counts."},
+    {i:"dogmedforcat", n:"Dog medicine given to a cat", a:"dog medicine cat wrong medicine", c:"medicine", d:"caution", k:"toxic", t:"Depends on the drug", s:["varies with the drug"], p:0, q:0, act:"call", note:"Cats are not small dogs. Never give a cat a dog's medicine, a dog's dose, or a dog's flea product — call a vet and say what was given and when."}
+  ];
+
+  var CAT_LABEL = {fruit:"Fruit", veg:"Vegetables", meat:"Meat and fish", dairy:"Dairy", nuts:"Nuts and seeds", sweets:"Sweets and drinks", human:"Human food", plant:"Plants", household:"Household", medicine:"Medicine"};
+  var V_LABEL = {safe:"Safe", caution:"Caution", toxic:"Toxic"};
+  var V_ORDER = {safe:0, caution:1, toxic:2};
+
+  var POSTER = {
+    dog: ["chocolate","grapes","onion","garlic","xylitol","alcohol","caffeine","macadamia","avocado","dough","corncob","cookedbone","ratpoison","antifreeze","slugbait","sago","oleander","ibuprofen","acetaminophen","nicotine"],
+    cat: ["lily","lilyvalley","onion","garlic","chives","chocolate","grapes","xylitol","alcohol","caffeine","essentialoil","sago","oleander","ratpoison","antifreeze","acetaminophen","ibuprofen","permethrin","mothballs","pothos"]
+  };
+
+  var BY_ID = {};
+  ITEMS.forEach(function(it){ BY_ID[it.i] = it; });
+
+  var pet = "dog";
+  var current = null;
+  var catFilter = "all";
+
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------------- search ---------------- */
+  function norm(s){
+    return String(s).toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function singular(w){
+    if(w.length > 3 && w.slice(-3) === "ies") return w.slice(0, -3) + "y";
+    if(w.length > 3 && w.slice(-2) === "es" && /(ch|sh|x|z|ss)$/.test(w.slice(0, -2))) return w.slice(0, -2);
+    if(w.length > 3 && w.slice(-1) === "s") return w.slice(0, -1);
+    return w;
+  }
+  function haystack(it){
+    return " " + norm(it.n) + " " + norm(it.a || "") + " " + (CAT_LABEL[it.c] || "") + " ";
+  }
+  function score(it, q){
+    var words = q.split(" ").filter(Boolean).map(singular);
+    if(!words.length) return 0;
+    var hay = haystack(it);
+    var name = norm(it.n);
+    var total = 0;
+    for(var i = 0; i < words.length; i++){
+      var w = words[i];
+      var pos = hay.indexOf(w);
+      if(pos === -1) return 0;
+      var bonus = 1;
+      if(name.indexOf(w) === 0) bonus = 5;
+      else if(name.indexOf(" " + w) !== -1) bonus = 3;
+      total += bonus + Math.max(0, 4 - pos / 14);
+    }
+    return total;
+  }
+  function matches(q){
+    var out = [];
+    ITEMS.forEach(function(it){
+      if(!it) return;
+      var s = score(it, q);
+      if(s > 0) out.push({it:it, s:s});
+    });
+    out.sort(function(a, b){ return b.s - a.s || a.it.n.localeCompare(b.it.n); });
+    return out.map(function(o){ return o.it; });
+  }
+
+  /* ---------------- verdict rendering ---------------- */
+  function verdictOf(it, p){ return it[p] || "caution"; }
+
+  function amountTable(it, p){
+    var g = (p === "dog") ? it.p : it.q;
+    var v = verdictOf(it, p);
+    var wrap = document.createElement("div");
+    if(v === "toxic" || !g){
+      var d = document.createElement("div");
+      d.className = "val";
+      d.textContent = (v === "toxic")
+        ? "No safe amount at any weight. Even a small amount can matter — this is not a portion question."
+        : "There is no amount we would call a treat. Avoid it.";
+      wrap.appendChild(d);
+      return wrap;
+    }
+    var cap = (p === "dog") ? 30 : 12;
+    var table = document.createElement("table");
+    table.className = "dose";
+    var head = document.createElement("tr");
+    head.innerHTML = "<th>Weight</th><th>Treat ceiling / day</th><th>About</th>";
+    table.appendChild(head);
+    var rows = (p === "dog") ? [2, 5, 10, 20, 30] : [2, 3, 4, 5, 6];
+    rows.forEach(function(kg){
+      if(kg > cap) return;
+      var grams = Math.max(1, Math.round(kg * g));
+      var tr = document.createElement("tr");
+      var spoon = grams >= 15 ? Math.round(grams / 15) + " tbsp" : grams >= 5 ? "1 tsp–" + Math.max(1, Math.round(grams / 5)) + " tsp" : "a few pieces";
+      tr.innerHTML = '<td class="n">' + kg + " kg</td><td>" + grams + " g</td><td>" + spoon + "</td>";
+      table.appendChild(tr);
+    });
+    var tw = document.createElement("div");
+    tw.className = "tablewrap";
+    tw.appendChild(table);
+    wrap.appendChild(tw);
+    var n = document.createElement("div");
+    n.className = "nonote";
+    n.textContent = "A rough treat ceiling, not a meal plan — keep treats under a tenth of daily calories and start at a quarter of this.";
+    wrap.appendChild(n);
+    return wrap;
+  }
+
+  function triage(it, p, weightKg, amountIdx){
+    var v = verdictOf(it, p);
+    var base = it.act || "call";
+    var level = 1; /* 0 = no action, 1 = watch/call, 2 = vet now */
+    var label = "";
+    var text = "";
+    if(v === "toxic"){
+      level = 2;
+      if(amountIdx <= 0 && base === "call"){ level = 1; }
+      label = level === 2 ? "Go to a vet now" : "Call your vet now";
+      text = level === 2
+        ? "Go to a veterinary clinic now, and call ahead on the way so they can prepare. Take the packaging, the plant or the wrapper with you. Do not wait for signs to appear — with this item the damage can start before the animal looks ill."
+        : "Call your vet or a pet poison helpline now. Have the species, the weight, what it was and roughly how much ready. Do not make the pet vomit unless a vet tells you to.";
+    } else if(v === "caution"){
+      if(amountIdx >= 2){ level = 1; label = "Call your vet now"; text = "Call your vet for advice before feeding anything else. Say what it was and how much; they will tell you whether to come in or to watch at home."; }
+      else { level = 1; label = "Watch at home"; text = "Feed nothing else for a few hours and watch for vomiting, diarrhoea, drooling or unusual sleepiness over the next 12–24 hours. Call your vet if any of those appear, or if the pet is very small, very young or already unwell."; }
+    } else {
+      level = 0; label = "No action needed"; text = "Nothing to treat. Stick to the amount above, and introduce anything new in a small piece first — a food that is safe for the species can still upset one stomach.";
+    }
+    var extra = "";
+    if(v !== "safe"){
+      var w = Number(weightKg);
+      if(w > 0){
+        var gPerKg = (p === "dog") ? it.p : it.q;
+        extra = "For " + w + " kg: " + (gPerKg ? "the treat ceiling is about " + Math.max(1, Math.round(w * gPerKg)) + " g a day." : "there is no amount to aim for — treat any amount as the amount eaten.");
+      } else {
+        extra = "Add your pet's weight above and this answer sharpens to an amount.";
+      }
+    }
+    return {level:level, label:label, text:text, extra:extra};
+  }
+
+  function renderVerdict(scroll){
+    var box = $("verdict");
+    if(!current){ box.hidden = true; box.innerHTML = ""; return; }
+    var it = current;
+    var v = verdictOf(it, pet);
+    var petName = pet === "dog" ? "dogs" : "cats";
+
+    box.hidden = false;
+    box.innerHTML = "";
+
+    /* head */
+    var head = document.createElement("div");
+    head.className = "vhead";
+    var stamp = document.createElement("div");
+    stamp.className = "stamp " + v;
+    stamp.textContent = V_LABEL[v] + " for " + petName;
+    var h = document.createElement("h3");
+    h.className = "name";
+    h.textContent = it.n;
+    var c = document.createElement("div");
+    c.className = "cat";
+    c.textContent = (CAT_LABEL[it.c] || "") + " · " + (pet === "dog" ? "Dog" : "Cat") + " answer";
+    head.appendChild(h); head.appendChild(c); head.appendChild(stamp);
+    box.appendChild(head);
+
+    /* body */
+    var body = document.createElement("div");
+    body.className = "vbody";
+
+    var one = document.createElement("p");
+    one.className = "oneline";
+    var other = pet === "dog" ? "cat" : "dog";
+    var otherV = verdictOf(it, other);
+    one.innerHTML = "<b>" + (v === "toxic" ? "Do not let it eat this." : v === "caution" ? "Only in a small amount, if at all." : "Fine as a small treat.") + "</b> " + it.note + " For " + (other === "cat" ? "cats" : "dogs") + " the same item is <b>" + V_LABEL[otherV].toLowerCase() + "</b>.";
+    body.appendChild(one);
+
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    var f1 = document.createElement("div");
+    f1.className = "fieldset";
+    f1.innerHTML = '<div class="k">What is in it</div><div class="val">' + (it.t || "Nothing harmful known") + "</div>";
+    grid.appendChild(f1);
+
+    var f2 = document.createElement("div");
+    f2.className = "fieldset";
+    var sHtml = (it.s && it.s.length) ? "<ul>" + it.s.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul>" : '<div class="val">No specific signs, because there is nothing to react to at treat amounts.</div>';
+    f2.innerHTML = '<div class="k">Signs to watch for</div>' + sHtml;
+    grid.appendChild(f2);
+
+    var f3 = document.createElement("div");
+    f3.className = "fieldset";
+    f3.style.gridColumn = "1 / -1";
+    var k3 = document.createElement("div");
+    k3.className = "k";
+    k3.textContent = "How much is too much";
+    f3.appendChild(k3);
+    f3.appendChild(amountTable(it, pet));
+    grid.appendChild(f3);
+
+    body.appendChild(grid);
+    box.appendChild(body);
+
+    /* triage */
+    var tr = document.createElement("div");
+    tr.className = "triage";
+    var k = document.createElement("div");
+    k.className = "k";
+    k.textContent = "Already eaten? Two answers and you get the next step";
+    tr.appendChild(k);
+
+    var row = document.createElement("div");
+    row.className = "trow";
+    var fw = document.createElement("div");
+    fw.className = "f";
+    fw.innerHTML = '<label for="wkg">' + (pet === "dog" ? "Dog" : "Cat") + '&rsquo;s weight (kg)</label><input id="wkg" type="number" min="0.3" step="0.1" inputmode="decimal" placeholder="e.g. 12">';
+    var fa = document.createElement("div");
+    fa.className = "f";
+    fa.innerHTML = '<label for="amt">How much was eaten</label><select id="amt"><option value="0">A lick or a crumb</option><option value="1">A small piece</option><option value="2" selected>A handful or several bites</option><option value="3">A whole portion or a whole bar</option></select>';
+    row.appendChild(fw); row.appendChild(fa);
+    tr.appendChild(row);
+
+    var urg = document.createElement("div");
+    urg.className = "urg";
+    tr.appendChild(urg);
+    box.appendChild(tr);
+
+    function paint(){
+      var w = $("wkg") ? $("wkg").value : "";
+      var a = $("amt") ? Number($("amt").value) : 2;
+      var t = triage(it, pet, w, a);
+      urg.className = "urg v" + t.level;
+      urg.innerHTML = "";
+      var lab = document.createElement("div");
+      lab.className = "lab";
+      lab.textContent = t.label;
+      var p1 = document.createElement("p");
+      p1.textContent = t.text;
+      urg.appendChild(lab); urg.appendChild(p1);
+      if(t.extra){
+        var p2 = document.createElement("p");
+        p2.className = "small";
+        p2.textContent = t.extra;
+        urg.appendChild(p2);
+      }
+      var p3 = document.createElement("p");
+      p3.className = "small";
+      p3.textContent = "Triage guidance only. If the animal is already showing signs, skip this and call a vet.";
+      urg.appendChild(p3);
+    }
+    $("wkg").addEventListener("input", paint);
+    $("amt").addEventListener("change", paint);
+    paint();
+
+    /* foot */
+    var foot = document.createElement("div");
+    foot.className = "vfoot";
+    var b1 = document.createElement("button");
+    b1.className = "btn ghost sm";
+    b1.type = "button";
+    b1.textContent = "Print this card";
+    b1.addEventListener("click", function(){ window.print(); });
+    var b2 = document.createElement("a");
+    b2.className = "btn ghost sm";
+    b2.href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent("PAWCHECK — " + it.n) + "&body=" + encodeURIComponent("Item: " + it.n + "\nPet: " + (pet === "dog" ? "dog" : "cat") + "\n\nMy question: ");
+    b2.textContent = "Ask about this item";
+    var src = document.createElement("span");
+    src.className = "src";
+    src.style.alignSelf = "center";
+    src.textContent = "Sources: ASPCA · Pet Poison Helpline · Merck Veterinary Manual · checked 17 Dec 2026";
+    foot.appendChild(b1); foot.appendChild(b2); foot.appendChild(src);
+    box.appendChild(foot);
+
+    if(scroll){ box.scrollIntoView({behavior:"smooth", block:"start"}); }
+  }
+
+  /* ---------------- suggestions ---------------- */
+  var sug = $("sug");
+  var qInput = $("q");
+  var selIdx = -1;
+  var lastList = [];
+
+  function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function drawSug(list, q){
+    lastList = list;
+    selIdx = -1;
+    sug.innerHTML = "";
+    if(!list.length){
+      var d = document.createElement("div");
+      d.className = "empty";
+      d.textContent = "Nothing in the list for “" + (q || "") + "”. An unlisted item is unknown, not safe — call your vet rather than guess.";
+      sug.appendChild(d);
+      sug.hidden = false;
+      return;
+    }
+    list.slice(0, 8).forEach(function(it, idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "option");
+      b.dataset.idx = String(idx);
+      var v = verdictOf(it, pet);
+      b.innerHTML = '<span class="dot ' + v + '"></span><span class="nm">' + esc(it.n) + "<small>" + esc(CAT_LABEL[it.c] || "") + '</small></span><span class="v ' + v + '">' + V_LABEL[v] + "</span>";
+      b.addEventListener("click", function(){ choose(it.i); });
+      sug.appendChild(b);
+    });
+    sug.hidden = false;
+  }
+
+  function choose(id){
+    current = BY_ID[id] || null;
+    sug.hidden = true;
+    $("clearBtn").hidden = false;
+    if(current){ qInput.value = current.n; }
+    renderVerdict(true);
+  }
+
+  qInput.addEventListener("input", function(){
+    var q = norm(qInput.value);
+    $("clearBtn").hidden = qInput.value.length === 0;
+    if(!q){ sug.hidden = true; lastList = []; return; }
+    drawSug(matches(q), qInput.value.trim());
+  });
+  qInput.addEventListener("keydown", function(e){
+    if(sug.hidden || !lastList.length) return;
+    var btns = sug.querySelectorAll("button");
+    if(!btns.length) return;
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){
+      e.preventDefault();
+      selIdx = e.key === "ArrowDown" ? Math.min(btns.length - 1, selIdx + 1) : Math.max(0, selIdx - 1);
+      for(var i = 0; i < btns.length; i++) btns[i].setAttribute("data-sel", i === selIdx ? "1" : "0");
+    } else if(e.key === "Enter"){
+      e.preventDefault();
+      if(selIdx >= 0 && lastList[selIdx]) choose(lastList[selIdx].i);
+      else if(lastList[0]) choose(lastList[0].i);
+    } else if(e.key === "Escape"){
+      sug.hidden = true;
+    }
+  });
+  qInput.addEventListener("focus", function(){
+    if(qInput.value.trim() && lastList.length && !current){ drawSug(lastList, qInput.value.trim()); }
+  });
+  document.addEventListener("click", function(e){
+    if(!sug.hidden && !sug.contains(e.target) && e.target !== qInput){ sug.hidden = true; }
+  });
+  $("clearBtn").addEventListener("click", function(){
+    qInput.value = "";
+    qInput.focus();
+    $("clearBtn").hidden = true;
+    current = null;
+    $("verdict").hidden = true;
+    sug.hidden = true;
+  });
+
+  document.querySelectorAll("[data-jump]").forEach(function(b){
+    b.addEventListener("click", function(){ choose(b.dataset.jump); });
+  });
+
+  /* ---------------- pet toggle ---------------- */
+  function setPet(p){
+    pet = p;
+    $("petDog").setAttribute("aria-pressed", p === "dog" ? "true" : "false");
+    $("petCat").setAttribute("aria-pressed", p === "cat" ? "true" : "false");
+    $("petHint").textContent = "Showing answers for a " + (p === "dog" ? "dog" : "cat");
+    if(current) renderVerdict();
+    renderGrid();
+    renderPoster();
+    drawPosterToggle();
+  }
+  $("petDog").addEventListener("click", function(){ setPet("dog"); });
+  $("petCat").addEventListener("click", function(){ setPet("cat"); });
+
+  /* ---------------- browse ---------------- */
+  var CATS = ["all", "fruit", "veg", "meat", "dairy", "nuts", "sweets", "human", "plant", "household", "medicine"];
+  function renderCatBar(){
+    var bar = $("catBar");
+    bar.innerHTML = "";
+    CATS.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "catbtn";
+      b.setAttribute("aria-pressed", catFilter === c ? "true" : "false");
+      b.textContent = c === "all" ? "All (" + ITEMS.length + ")" : (CAT_LABEL[c] || c);
+      b.addEventListener("click", function(){ catFilter = c; renderCatBar(); renderGrid(); });
+      bar.appendChild(b);
+    });
+  }
+  function renderGrid(){
+    var grid = $("itemGrid");
+    var list = ITEMS.filter(function(it){ return catFilter === "all" || it.c === catFilter; });
+    list = list.slice().sort(function(a, b){
+      var d = V_ORDER[verdictOf(b, pet)] - V_ORDER[verdictOf(a, pet)];
+      return d || a.n.localeCompare(b.n);
+    });
+    grid.innerHTML = "";
+    list.forEach(function(it){
+      var v = verdictOf(it, pet);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "item";
+      b.innerHTML = '<span class="dot ' + v + '"></span><span class="nm">' + esc(it.n) + '</span><span class="v ' + v + '">' + V_LABEL[v] + "</span>";
+      b.addEventListener("click", function(){
+        choose(it.i);
+        $("check").scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      grid.appendChild(b);
+    });
+    $("catCount").textContent = list.length + " items · " + (pet === "dog" ? "dog" : "cat") + " answer · most dangerous first";
+  }
+
+  /* ---------------- poster ---------------- */
+  function posterHtml(p){
+    var list = (POSTER[p] || []).map(function(id){ return BY_ID[id]; }).filter(Boolean);
+    /* keep 20 unique items */
+    var seen = {};
+    var uniq = [];
+    list.forEach(function(it){ if(!seen[it.i]){ seen[it.i] = 1; uniq.push(it); } });
+    var lis = uniq.map(function(it){
+      return '<li><span class="x">✕</span><span class="t">' + esc(it.n) + "</span></li>";
+    }).join("");
+    return '<div class="sheet">' +
+      '<div class="ph"><div><h3 class="ttl">' + (p === "dog" ? "Never feed these to a dog" : "Never give these to a cat") + '</h3>' +
+      '<div class="sub2">PAWCHECK · 20 items · keep this on the fridge</div></div>' +
+      '<div class="who">' + (p === "dog" ? "OUR DOG" : "OUR CAT") + "</div></div>" +
+      '<ul class="plist">' + lis + "</ul>" +
+      '<div class="em"><b>If it has already been eaten</b>Call your vet or a pet poison helpline. Say the weight, the item and how much. Take the packaging with you. Do not make the pet vomit unless a vet tells you to.</div>' +
+      '<div class="pf"><b>Information only — not veterinary advice.</b> Sources: ASPCA Poison Control, Pet Poison Helpline, Merck Veterinary Manual. Checked 17 Dec 2026. Free checker: PAWCHECK.</div>' +
+      "</div>";
+  }
+  function renderPoster(){
+    var p = pet;
+    $("posterPreview").innerHTML = posterHtml(p);
+    $("printSheet").innerHTML = posterHtml(p);
+  }
+  function drawPosterToggle(){
+    $("posterDog").setAttribute("aria-pressed", pet === "dog" ? "true" : "false");
+    $("posterCat").setAttribute("aria-pressed", pet === "cat" ? "true" : "false");
+  }
+  $("posterDog").addEventListener("click", function(){ setPet("dog"); });
+  $("posterCat").addEventListener("click", function(){ setPet("cat"); });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  /* ---------------- request form ---------------- */
+  function buildMail(){
+    var name = $("rname").value.trim();
+    var petv = $("rpet").value;
+    var plan = $("rplan").value;
+    var weight = $("rweight").value.trim();
+    var notes = $("rnotes").value.trim();
+    var lines = [];
+    lines.push("PAWCHECK request");
+    lines.push("");
+    lines.push("Name: " + (name || "-"));
+    lines.push("Pet: " + petv);
+    if(weight) lines.push("Weight: " + weight);
+    lines.push("Wanted: " + plan);
+    if(current) lines.push("Item being checked: " + current.n + " (" + (pet === "dog" ? "dog" : "cat") + ": " + V_LABEL[verdictOf(current, pet)] + ")");
+    if(notes) lines.push("Notes: " + notes);
+    lines.push("");
+    lines.push("Sent from the PAWCHECK page.");
+    return lines.join("\n");
+  }
+  function refreshMail(){
+    var body = buildMail();
+    var href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent("PAWCHECK — " + $("rplan").value) + "&body=" + encodeURIComponent(body);
+    $("mailBtn").setAttribute("href", href);
+  }
+  ["rname", "rpet", "rplan", "rweight", "rnotes"].forEach(function(id){
+    $(id).addEventListener("input", refreshMail);
+    $(id).addEventListener("change", refreshMail);
+  });
+  $("copyBtn").addEventListener("click", function(){
+    var text = buildMail();
+    var done = function(){ $("formMsg").textContent = "Copied. Paste it into an e-mail to ddaa2244@gmail.com."; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ $("formMsg").textContent = "Select the text in the form and copy it."; });
+    } else {
+      $("formMsg").textContent = "Select the text in the form and copy it.";
+    }
+  });
+  refreshMail();
+
+  /* ---------------- boot ---------------- */
+  $("itemCount").textContent = String(ITEMS.length);
+  $("itemCount2").textContent = String(ITEMS.length);
+  renderCatBar();
+  renderGrid();
+  renderPoster();
+  drawPosterToggle();
+})();
+</script>
+</body>
+</html>
