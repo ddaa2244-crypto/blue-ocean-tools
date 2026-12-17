@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLEARLOG — free export document tracker (.xlsx) for shipments, HS codes, EU/US market access | HyeungUk Lee</title>
+<meta name="description" content="A free four-sheet Excel tracker for exporters and their forwarders: shipment document register, HS code and Incoterms preparation, EU/US market-access gate, and supplier document chase. $29 pack and $49 EU/US bundle when you need more. Checklist and tracking template only — not customs broker, legal, or regulatory advice.">
+<style>
+  :root{
+    --paper:#f4f1ea; --paper2:#eae5da; --card:#fffdf7; --ink:#172026; --ink2:#3f4b52; --ink3:#6d7a80;
+    --line:#dad3c5; --line2:#c3b9a7;
+    --teal:#0f6b5c; --teal2:#0a4f45; --teal-bg:#e7f1ee;
+    --amber:#9a6c1f; --amber-bg:#f8f0de;
+    --stamp:#9c2b21; --stamp-bg:#f8e9e6;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word; word-break:normal}
+  img,svg{max-width:100%}
+  a{color:#12566b}
+  a:hover{color:var(--stamp)}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:8px; top:8px; background:#fff; padding:8px 12px; z-index:60}
+
+  /* hero */
+  header.hero{background:linear-gradient(180deg,#152128 0%,#1c2c33 100%); color:#f2eee4; padding:20px 0 30px; position:relative; overflow:hidden}
+  header.hero:after{content:""; position:absolute; right:-10%; bottom:-55%; width:60%; height:120%;
+    background:radial-gradient(closest-side, rgba(15,107,92,.35), rgba(15,107,92,0) 72%); pointer-events:none}
+  .topline{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:baseline;
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#9fb0b6}
+  .topline a{color:#ecd9ae; text-transform:none; letter-spacing:0; text-decoration:none}
+  .topline a:hover{color:#fff; text-decoration:underline}
+  .brandrow{display:flex; align-items:center; gap:10px; margin:26px 0 12px; flex-wrap:wrap}
+  .brandmark{font-family:var(--mono); font-size:12px; letter-spacing:.24em; text-transform:uppercase; font-weight:700;
+    color:#0f1720; background:#e6c98a; padding:4px 9px; border-radius:3px}
+  .brandrow .sub{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#9fb0b6}
+  h1{font-family:var(--serif); font-size:42px; line-height:1.1; letter-spacing:-.015em; margin:0 0 14px; max-width:34ch; color:#fff; font-weight:700}
+  h1 em{font-style:normal; color:#e6c98a}
+  .lede{font-size:17px; color:#c8d2d6; max-width:62ch; margin:0 0 16px}
+  .lede b{color:#fff}
+  .herobadges{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 18px}
+  .herobadges span{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:#cfe0dc; border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:4px 10px}
+  .hstats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.15); border-radius:10px; overflow:hidden; margin-top:18px}
+  .hstat{background:rgba(255,255,255,.04); padding:10px 12px; min-width:0}
+  .hstat .n{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:#93a6ac; text-transform:uppercase}
+  .hstat .v{font-family:var(--mono); font-size:14px; color:#fff; font-weight:700; margin-top:2px}
+  .headoffer{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:18px}
+
+  /* rail */
+  nav.rail{position:sticky; top:0; z-index:30; background:rgba(244,241,234,.96); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .rail-in{display:flex; align-items:center; gap:2px; overflow-x:auto; height:48px; padding:0 12px; scrollbar-width:none}
+  .rail-in::-webkit-scrollbar{display:none}
+  .rail a.brand{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; font-weight:700;
+    color:var(--ink); text-decoration:none; white-space:nowrap; margin-right:8px}
+  .rail a.l{font-size:13px; font-weight:700; color:var(--ink2); text-decoration:none; padding:7px 9px; border-radius:6px; white-space:nowrap}
+  .rail a.l:hover{background:var(--paper2); color:var(--ink)}
+  .rail a.req{color:var(--stamp); margin-left:auto}
+
+  main{padding:6px 0 38px}
+  section{margin:30px 0}
+  h2{font-family:var(--serif); font-size:30px; line-height:1.15; letter-spacing:-.01em; margin:0 0 8px; font-weight:700}
+  h3{font-size:16px; margin:18px 0 6px; font-weight:800}
+  p{margin:0 0 12px}
+  .sub{color:var(--ink2); font-size:15.5px; max-width:74ch}
+  .kicker{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); margin:0 0 6px; font-weight:700}
+
+  /* buttons */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:8px;
+    font-weight:800; font-size:15px; text-decoration:none; border:1.5px solid transparent; cursor:pointer;
+    font-family:inherit; line-height:1.25; text-align:center}
+  .btn.primary{background:var(--teal); color:#fff; border-color:var(--teal)}
+  .btn.primary:hover{background:var(--teal2); color:#fff; text-decoration:none}
+  .btn.gold{background:#e6c98a; color:#1a2226; border-color:#e6c98a}
+  .btn.gold:hover{background:#f0dba9; color:#1a2226; text-decoration:none}
+  .btn.ghost{background:#fff; color:var(--ink); border-color:var(--line2)}
+  .btn.ghost:hover{border-color:var(--ink3); text-decoration:none}
+  .btn.full{width:100%}
+  .fine{font-size:11.5px; color:var(--ink3); line-height:1.5}
+
+  /* download card */
+  .download{background:var(--card); border:1px solid var(--line2); border-top:6px solid var(--teal); border-radius:14px; padding:22px 20px}
+  .dgrid{display:grid; grid-template-columns:1.15fr .85fr; gap:24px; align-items:start; margin-top:14px}
+  .dbox{background:var(--teal-bg); border:1px solid #cfe2dd; border-radius:10px; padding:14px}
+  .dbox ul{margin:8px 0 0; padding-left:18px; font-size:13.5px; color:#254a44}
+  .dbox li{margin:0 0 5px}
+  .filelist{list-style:none; margin:10px 0 0; padding:0; font-family:var(--mono); font-size:12px; color:var(--ink2)}
+  .filelist li{padding:5px 0; border-bottom:1px dashed var(--line); display:flex; gap:8px; align-items:baseline}
+  .filelist li:last-child{border-bottom:0}
+  .filelist b{color:var(--ink); font-weight:700}
+  .filelist span{color:var(--ink3)}
+
+  /* tabs table */
+  .sheets{border:1px solid var(--line2); border-radius:12px; overflow:hidden; background:var(--card); margin-top:14px}
+  .sheets .head,.sheets .row{display:grid; grid-template-columns:1.05fr 1.5fr 1.35fr; gap:14px; padding:12px 16px}
+  .sheets .head{background:var(--paper2); border-bottom:1px solid var(--line2); font-family:var(--mono);
+    font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .sheets .row{border-bottom:1px solid var(--line); font-size:14px; align-items:start}
+  .sheets .row:last-child{border-bottom:0}
+  .sheets .nm{font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--teal2); line-height:1.4}
+  .sheets .nm small{display:block; font-family:var(--sans); font-size:11.5px; font-weight:500; color:var(--ink3); letter-spacing:0}
+  .sheets .q{color:var(--ink); font-weight:600; line-height:1.45}
+  .sheets .c{color:var(--ink2); font-size:13.5px}
+
+  /* pricing */
+  .packs{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; align-items:stretch}
+  .pack{background:var(--card); border:1px solid var(--line2); border-radius:14px; padding:20px 18px; display:flex; flex-direction:column}
+  .pack.mid{border-top:6px solid var(--teal)}
+  .pack.high{border-top:6px solid var(--stamp)}
+  .price{font-family:var(--serif); font-size:34px; line-height:1; margin:6px 0 2px; font-weight:700}
+  .price small{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3); font-weight:400; display:block; margin-top:6px}
+  .pack h3{margin:12px 0 4px; font-size:15px}
+  .pack ul{margin:0 0 14px; padding-left:17px; font-size:13.5px; color:var(--ink2)}
+  .pack li{margin:0 0 6px; line-height:1.45}
+  .pack li b{color:var(--ink)}
+  .pack .cta{margin-top:auto}
+  .pack .fine{text-align:center; margin-top:7px}
+
+  .desks{background:#fbf9f3; border:1px solid var(--line2); border-left:5px solid var(--amber); border-radius:12px; padding:18px; margin-top:16px}
+  .desks h3{margin-top:0}
+  .dtable{margin:10px 0 0; font-size:13.5px}
+  .dtable .r{display:grid; grid-template-columns:1fr auto; gap:10px; padding:8px 0; border-top:1px dashed var(--line2)}
+  .dtable .r:first-child{border-top:0}
+  .dtable .r span{color:var(--ink2)}
+  .dtable .r b{font-family:var(--mono); font-size:12.5px; white-space:nowrap; color:var(--ink)}
+
+  /* timeline */
+  .tl{margin-top:14px; border-left:3px solid var(--line2); padding-left:16px}
+  .tl .ev{position:relative; padding:0 0 16px}
+  .tl .ev:before{content:""; position:absolute; left:-22px; top:6px; width:9px; height:9px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 3px var(--paper)}
+  .tl .ev b{display:block; font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--teal2)}
+  .tl .ev p{margin:2px 0 0; font-size:14px; color:var(--ink2)}
+  .tl .ev a{font-size:12.5px}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:12px}
+  .step{background:var(--card); border:1px solid var(--line2); border-radius:10px; padding:14px}
+  .step .n{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--teal); letter-spacing:.1em}
+  .step b{display:block; font-size:14.5px; margin:4px 0 3px}
+  .step p{font-size:13px; color:var(--ink2); margin:0}
+
+  /* notice */
+  .notice{background:#fff3f0; border:1px solid #e4b7ae; border-left:5px solid var(--stamp); border-radius:10px; padding:14px 16px; margin:16px 0 0}
+  .notice b{display:block; font-size:14px; color:var(--stamp); margin-bottom:4px}
+  .notice p{font-size:13.5px; color:#5b2a22; margin:0}
+
+  .bgrid{display:grid; grid-template-columns:1fr 1fr; gap:14px 24px; margin-top:12px}
+  .bgrid div{border-top:2px solid var(--line2); padding-top:9px}
+  .bgrid h3{margin:0 0 4px; font-size:14.5px}
+  .bgrid p{font-size:13.5px; color:var(--ink2); margin:0}
+
+  /* request */
+  .request{background:var(--card); border:1px solid var(--line2); border-top:6px solid var(--teal); border-radius:14px; padding:22px 20px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .field{min-width:0}
+  .field.full{grid-column:1/-1}
+  .field label{display:block; font-size:12px; font-weight:800; color:var(--ink2); margin-bottom:5px}
+  input,select,textarea{width:100%; max-width:100%; font-family:inherit; font-size:16px; color:var(--ink); background:#fff;
+    border:1px solid var(--line2); border-radius:8px; padding:10px 11px}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(15,107,92,.2); border-color:var(--teal)}
+  textarea{resize:vertical; min-height:120px; line-height:1.5; font-family:var(--mono); font-size:13px}
+  .hint{font-size:12px; color:var(--ink3); margin:8px 0 0; line-height:1.55}
+  .copied{font-size:13px; font-weight:700; color:var(--teal2)}
+  .rowbtns{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+
+  .also{border-top:1px solid var(--line); margin-top:28px; padding-top:14px; font-size:13.5px; color:var(--ink2)}
+  .also a{margin-right:14px; display:inline-block}
+  footer{border-top:1px solid var(--line); padding:20px 0 calc(38px + env(safe-area-inset-bottom)); font-size:12.5px; color:var(--ink3)}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--ink2)}
+
+  @media (max-width:880px){
+    .dgrid{grid-template-columns:1fr}
+    .packs{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .hstats{grid-template-columns:1fr 1fr}
+    .bgrid{grid-template-columns:1fr}
+    .sheets .head{display:none}
+    .sheets .row{grid-template-columns:1fr; gap:5px; padding:13px 14px}
+    .sheets .q:before{content:"Question: "; font-family:var(--mono); font-size:10px; letter-spacing:.1em;
+      text-transform:uppercase; color:var(--ink3)}
+    h1{font-size:33px}
+  }
+  @media (max-width:600px){
+    h1{font-size:29px}
+    h2{font-size:25px}
+    .download,.pack,.request,.desks{padding:18px 15px}
+    .grid2{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .dtable .r{grid-template-columns:1fr; gap:2px}
+    .dtable .r b{color:var(--stamp)}
+    .price{font-size:29px}
+  }
+  @media print{
+    body{background:#fff}
+    nav.rail,.request,.cta,.skip,.headoffer{display:none!important}
+    header.hero{background:#14212a!important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .pack,.sheets,.step,.download{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="topline">
+      <span>Free tool · two packs · export documentation</span>
+      <span><a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+    </div>
+    <div class="brandrow">
+      <span class="brandmark">CLEARLOG</span>
+      <span class="sub">Export document tracker · HyeungUk Lee</span>
+    </div>
+    <h1>Every shipment leaves a paper trail. <em>Keep it in one file.</em></h1>
+    <p class="lede">The documents are rarely the hard part. Knowing <b>which one is missing, who owes it, and how many days are left</b> is. CLEARLOG is a four-sheet Excel tracker that holds a shipment, its HS code, its market-access evidence and its supplier chase together — free, no account, no upload.</p>
+    <div class="herobadges">
+      <span>Excel · LibreOffice · Google Sheets</span>
+      <span>No macros</span>
+      <span>No sign-up</span>
+      <span>Works offline</span>
+    </div>
+    <div class="headoffer">
+      <a class="btn gold" href="#free">Download the free tracker</a>
+      <a class="btn ghost" href="#packs" style="background:transparent; color:#f2eee4; border-color:rgba(255,255,255,.35)">See the $29 and $49 packs</a>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="n">Sheets</div><div class="v">4</div></div>
+      <div class="hstat"><div class="n">Price</div><div class="v">$0</div></div>
+      <div class="hstat"><div class="n">Regime dates checked</div><div class="v">17 Dec 2026</div></div>
+      <div class="hstat"><div class="n">Packs from</div><div class="v">$29</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <div class="rail-in">
+    <a class="brand" href="#top">CLEARLOG</a>
+    <a class="l" href="#free">Free file</a>
+    <a class="l" href="#inside">Inside</a>
+    <a class="l" href="#why">Why now</a>
+    <a class="l" href="#packs">Packs</a>
+    <a class="l" href="#limits">Limits</a>
+    <a class="l req" href="#request">Request</a>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ================= FREE ================= -->
+  <section id="free">
+    <p class="kicker">Free · no strings</p>
+    <h2>The tracker, complete, for nothing</h2>
+    <p class="sub">One <b>.xlsx</b> file. Four sheets, drop-down statuses and live formulas. It runs in Excel, LibreOffice or Google Sheets, needs no macros and no account, and nothing in it is sent anywhere — the file lives on your machine.</p>
+
+    <div class="download">
+      <div class="dgrid">
+        <div>
+          <h3 style="margin-top:0">clearlog-export-tracker.xlsx</h3>
+          <p class="sub" style="font-size:14px">Same workbook whether you buy a pack later or never do. The example rows are marked EXAMPLE — delete them and the formulas stay put.</p>
+          <div class="rowbtns">
+            <a class="btn primary" href="assets/clearlog-export-tracker.xlsx" download="clearlog-export-tracker.xlsx">Download the .xlsx</a>
+            <a class="btn ghost" href="#request" data-pack="free">Ask a question first</a>
+          </div>
+          <p class="fine" style="margin-top:10px">Size ≈ 35 KB · 4 sheets · English · no protected cells, no add-ins.</p>
+          <ul class="filelist">
+            <li><b>Shipment_Docs</b><span>100 rows · 5 doc statuses · % and flag calculate</span></li>
+            <li><b>HS_Incoterms_Prep</b><span>50 SKUs · risk point auto from Incoterm</span></li>
+            <li><b>EU_Compliance_Gate</b><span>CBAM · PPWR · EUDR · GPSR · FLR · CRA</span></li>
+            <li><b>Partner_Followup</b><span>overdue days · next chase date · escalate flag</span></li>
+          </ul>
+        </div>
+        <div class="dbox">
+          <b style="font-size:14px">What it does by itself</b>
+          <ul>
+            <li>Counts ready, at-risk, held and past-ETD shipments as you type.</li>
+            <li>Works out days to ETD and days overdue against today's date.</li>
+            <li>Shows the risk-transfer point and who pays freight, insurance and duty from the Incoterm you pick.</li>
+            <li>Opens a market-access gate only when evidence is on file — not when a deadline passes.</li>
+            <li>Tells you which supplier to chase, and when to chase again.</li>
+          </ul>
+          <p class="fine" style="margin-top:8px">Everything is an ordinary formula: open a cell and read it. Change a rule to match your own process.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIDE ================= -->
+  <section id="inside">
+    <p class="kicker">Inside the file</p>
+    <h2>Four sheets, four questions</h2>
+    <p class="sub">Each sheet answers one question that stops a shipment. They are separate on purpose — a forwarder can work the first, a quality engineer the second, and a sales desk the fourth, on the same file.</p>
+    <div class="sheets">
+      <div class="head"><span>Sheet</span><span>The question it answers</span><span>What calculates</span></div>
+      <div class="row">
+        <div class="nm">Shipment_Docs<small>one row per shipment</small></div>
+        <div class="q">Can this consignment actually leave — invoice, packing list, B/L or AWB, origin proof, test file?</div>
+        <div class="c">Docs-complete %, days to ETD, and a flag that separates "ready", "at risk", "missing a document", "held" and "ETD passed".</div>
+      </div>
+      <div class="row">
+        <div class="nm">HS_Incoterms_Prep<small>one row per SKU</small></div>
+        <div class="q">What is the code, on what basis, and who carries the risk at which point?</div>
+        <div class="c">Risk-transfer point from the Incoterm, duty-rate average, and the next action (get a ruling · fix origin · decide the origin document).</div>
+      </div>
+      <div class="row">
+        <div class="nm">EU_Compliance_Gate<small>one row per regime</small></div>
+        <div class="q">Which regime applies to this product family, from when, and is the evidence actually on file?</div>
+        <div class="c">Gate status, days to the next action, and a count of gates blocked because evidence is missing.</div>
+      </div>
+      <div class="row">
+        <div class="nm">Partner_Followup<small>one row per document request</small></div>
+        <div class="q">Who owes which document, how many times have I chased, and when do I chase again?</div>
+        <div class="c">Days overdue, next chase date, and an escalate flag at 14 days — with the response recorded, not remembered.</div>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:8px">Free tool, no e-mail gate, no "pro version" hiding half the formulas.</p>
+  </section>
+
+  <!-- ================= WHY NOW ================= -->
+  <section id="why">
+    <p class="kicker">Why a tracker, and why this year</p>
+    <h2>The rules now carry dates, and the dates carry documents</h2>
+    <p class="sub">A checklist says what to collect. A tracker says which shipment is short of it today. That difference matters more than it did two years ago, because a document nobody filed now stops goods at the border rather than in an audit three years later.</p>
+    <div class="tl">
+      <div class="ev">
+        <b>1 January 2026 · EU · CBAM definitive period</b>
+        <p>An EU importer of steel, aluminium, cement, fertiliser or hydrogen needs <b>authorised CBAM declarant</b> status, and the first annual declaration for the 2026 year is due <b>30 September 2027</b>. Imports of up to <b>50 tonnes per importer per calendar year</b> are exempt; electricity and hydrogen are not. <a href="https://www.consilium.europa.eu/en/press/press-releases/2025/09/29/cbam-council-signs-off-simplification-to-the-eu-carbon-leakage-instrument/" target="_blank" rel="noopener">Council, 29 Sep 2025</a> · <a href="https://eur-lex.europa.eu/eli/reg/2025/2083/oj/eng" target="_blank" rel="noopener">Regulation (EU) 2025/2083</a></p>
+      </div>
+      <div class="ev">
+        <b>1 July 2026 · EU · small-parcel duty</b>
+        <p>A <b>€3 flat customs duty per item category</b> on consignments under €150, and an EU-wide <b>€2 handling fee per item</b> from <b>1 November 2026</b>. The €150 duty relief ends for good when the customs data hub opens. <a href="https://www.consilium.europa.eu/en/policies/eu-action-influx-of-small-parcels/" target="_blank" rel="noopener">Council policy page</a></p>
+      </div>
+      <div class="ev">
+        <b>12 August 2026 · EU · PPWR applies</b>
+        <p>Packaging needs a conformity assessment and an <b>EU declaration of conformity per packaging type</b>, with technical documentation kept <b>5 years (single-use) or 10 years (reusable)</b>. <a href="https://eur-lex.europa.eu/eli/reg/2025/40/oj" target="_blank" rel="noopener">Regulation (EU) 2025/40</a></p>
+      </div>
+      <div class="ev">
+        <b>30 December 2026 · EU · EUDR for medium and large operators</b>
+        <p>Due-diligence statements for the seven commodities and their products; <b>30 June 2027</b> for micro and small operators, and <b>30 December 2027</b> for products added by the July 2026 delegated act. <a href="https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en" target="_blank" rel="noopener">Commission implementation page</a></p>
+      </div>
+      <div class="ev">
+        <b>29 August 2025 · US · de minimis suspended for all countries</b>
+        <p>Duty now applies at every value; postal shipments followed on <b>24 June 2026</b> and CBP's new mail informal entry began <b>24 July 2026</b>. Entry type and data, not just value, now decide whether a parcel moves. <a href="https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs" target="_blank" rel="noopener">CBP e-commerce FAQ</a></p>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:6px">Dates and thresholds checked on 17 December 2026 against the pages linked above. Regimes move — that is exactly why the tracker stores a date next to each piece of evidence instead of leaving it in someone's head.</p>
+  </section>
+
+  <!-- ================= PACKS ================= -->
+  <section id="packs">
+    <p class="kicker">When the free file is not enough</p>
+    <h2>Two packs, fixed price</h2>
+    <p class="sub">The free tracker is the engine. The packs add the sheets you need when one shipment becomes a programme — repeat buyers, several regimes, and someone else asking you for the file. Delivered as editable files by e-mail, no account, no subscription.</p>
+    <div class="packs">
+      <div class="pack mid">
+        <div class="price">$29<small>Export Readiness Pack · one-off</small></div>
+        <h3>Everything in the free file, plus</h3>
+        <ul>
+          <li><b>9-sheet workbook</b> — the four sheets here plus buyer master, document request log, packing-list builder with carton maths, retention calendar, and an audit trail of who changed what.</li>
+          <li><b>Incoterms 2020 one-pager</b> — 11 rules: who pays freight, insurance and duty, and where risk passes.</li>
+          <li><b>6 document-request e-mails</b> — origin proof, test report, packing list, emissions data, declaration-of-conformity evidence, carrier data sheet.</li>
+          <li><b>Origin document set</b> — statement-on-origin wording for the EU–Korea FTA and the KORUS-style certificate fields, as text you can paste.</li>
+          <li><b>One-page readiness checklist</b> to print, sign and keep in the shipment folder.</li>
+          <li><b>A filled example file</b> — a fictional exporter, so you can see each sheet working before you touch yours.</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary full" href="#request" data-pack="readiness">Request the $29 pack</a>
+          <p class="fine">Invoice by e-mail · files within 2 business days · one fixed price in USD</p>
+        </div>
+      </div>
+      <div class="pack high">
+        <div class="price">$49<small>EU &amp; US Compliance Bundle · one-off</small></div>
+        <h3>The $29 pack, plus the regime worksheets</h3>
+        <ul>
+          <li><b>CBAM set</b> — supplier data request (English and Korean), an embedded-emissions worksheet that multiplies net mass by intensity, and a net-mass ledger that shows whether you are under the 50-tonne threshold.</li>
+          <li><b>PPWR set</b> — declaration-of-conformity skeleton following the Annex VIII elements, packaging-unit inventory, and the 5/10-year retention tracker.</li>
+          <li><b>EUDR set</b> — due-diligence data sheet with plot geolocation fields and a DDS reference log for goods in scope.</li>
+          <li><b>US entry set</b> — entry data sheet with HTS line, value build-up, PGA flags and the ISF fields a forwarder will ask for.</li>
+          <li><b>Regime calendar 2026–2028</b> — the dates on this page, in one sheet, with the evidence each one requires.</li>
+          <li><b>Boundary notes</b> — what each worksheet deliberately does not do, so nobody mistakes it for a filing.</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary full" href="#request" data-pack="bundle">Request the $49 bundle</a>
+          <p class="fine">Same terms · one invoice covers both packs if you buy together</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="desks">
+      <h3>Rather not run the file at all?</h3>
+      <p class="sub" style="font-size:14px">The tracker is for teams that will do the work themselves. Where the file has to be <b>produced</b> — assembled, checked and handed over ready to sign — that is the desk work, priced by scope and delivered as documents.</p>
+      <div class="dtable">
+        <div class="r"><span>Export &amp; compliance desk file — FLR evidence, battery passport data, cosmetics market entry, white-label back office</span><b>from $300</b></div>
+        <div class="r"><span>EU compliance files — CBAM, PPWR, machinery, TISAX, CRA</span><b>from $300</b></div>
+        <div class="r"><span>One-off readiness review of your own file set, with a written gap list</span><b>$300 – $1,500</b></div>
+      </div>
+      <div class="rowbtns">
+        <a class="btn ghost" href="export-desk.html">Open the export desk file</a>
+        <a class="btn ghost" href="rulewatch.html">Free regulatory check (RULEWATCH)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section>
+    <p class="kicker">How an order works</p>
+    <h2>Three steps, no meeting</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><b>Send the form</b><p>It opens a pre-filled e-mail in your own mail app. Nothing is submitted by this page and nothing is stored.</p></div>
+      <div class="step"><div class="n">02</div><b>Get an invoice</b><p>One fixed price, in USD, by e-mail — with the file list spelled out. No card details are ever collected on a website.</p></div>
+      <div class="step"><div class="n">03</div><b>Files in 2 business days</b><p>The workbook and the extras, editable, plus a one-page note on which sheet to fill first.</p></div>
+      <div class="step"><div class="n">04</div><b>Ask once, free</b><p>One round of questions on how a sheet works is included. It is a template, so it will not answer a legal question — that is what the boundaries below are for.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= LIMITS ================= -->
+  <section id="limits">
+    <p class="kicker">Limits</p>
+    <h2>What this file is not</h2>
+    <div class="notice">
+      <b>Checklist &amp; tracking template only — not customs broker, legal, or regulatory advice</b>
+      <p>It records what you have and what is missing. It does not classify goods for you, does not file anything with any authority, and does not decide whether you comply.</p>
+    </div>
+    <div class="bgrid">
+      <div><h3>Not a customs broker or agent</h3><p>No representation before customs, no entry filing, no transmission to ICS2, ACE, TRACES or any other system. Those are done by you or your licensed representative.</p></div>
+      <div><h3>No classification ruling</h3><p>An HS code in the file is your working code with the basis you recorded. Only a customs authority's ruling or a BTI makes it binding, and the sheet says so.</p></div>
+      <div><h3>No compliance verdict</h3><p>A gate marked "clear" means the evidence you listed is on file. It is not an opinion that you comply, and no authority's decision is predicted or guaranteed.</p></div>
+      <div><h3>Dates move</h3><p>Every date on this page was checked on 17 December 2026. Deadlines have been postponed before — EUDR twice. Re-check before you rely on one; the tracker is built to be edited.</p></div>
+      <div><h3>Examples are fictional</h3><p>Every name, part number and figure in the file is invented. No client, supplier or drawing of anyone's appears in it.</p></div>
+      <div><h3>Your file stays yours</h3><p>No account, no upload, no telemetry inside the workbook. The only analytics is the anonymous page-view count described in the footer.</p></div>
+    </div>
+  </section>
+
+  <!-- ================= REQUEST ================= -->
+  <section id="request">
+    <div class="request">
+      <p class="kicker">Request</p>
+      <h2 style="font-size:26px">Pack, question or desk</h2>
+      <p class="sub">Fill this in and the button opens a pre-filled e-mail to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> in your own mail app. <b>This page sends nothing and stores nothing.</b> E-mail only; there is no phone line.</p>
+      <div class="grid2" style="margin-top:14px">
+        <div class="field">
+          <label for="rname">Name</label>
+          <input id="rname" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="rcompany">Company</label>
+          <input id="rcompany" type="text" autocomplete="organization" placeholder="Company">
+        </div>
+        <div class="field">
+          <label for="rpack">What you want</label>
+          <select id="rpack">
+            <option value="readiness">$29 · Export Readiness Pack</option>
+            <option value="bundle">$49 · EU &amp; US Compliance Bundle</option>
+            <option value="desk">Desk work — assemble the file for me</option>
+            <option value="free">Just the free tracker — one question</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rwhat">Goods and market</label>
+          <input id="rwhat" type="text" placeholder="e.g. steel brackets — EU + US">
+        </div>
+        <div class="field full">
+          <label for="rnotes">What you already have (and any deadline)</label>
+          <textarea id="rnotes" placeholder="Your forwarder, the buyer's request, the authority letter, the date you are working to."></textarea>
+        </div>
+      </div>
+      <div class="rowbtns">
+        <a class="btn primary" id="mailBtn" href="mailto:ddaa2244@gmail.com?subject=CLEARLOG%20request">Open the e-mail request</a>
+        <button class="btn ghost" id="copyBtn" type="button">Copy the text</button>
+        <span class="copied" id="copyMsg" aria-live="polite"></span>
+      </div>
+      <p class="hint">A request costs nothing and commits you to nothing. The free file needs no request at all — <a href="assets/clearlog-export-tracker.xlsx" download>it is right here</a>. Prefer to write directly? Send to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> with the subject “CLEARLOG — [pack]”.</p>
+    </div>
+  </section>
+
+  <div class="also">
+    <b style="color:var(--ink)">Also open:</b>
+    <a href="export-desk.html">Export &amp; compliance desks</a>
+    <a href="rulewatch.html">RULEWATCH — free regulatory check</a>
+    <a href="eu-compliance.html">EU compliance files (CBAM · PPWR · TISAX · CRA)</a>
+    <a href="b2b-desk.html">B2B documents (GBP · PPAP · WH-347)</a>
+    <a href="index.html">All tools and desks</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink2)">CLEARLOG</b> · HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+    <p>Checklist &amp; tracking template only — not customs broker, legal, or regulatory advice. Regime dates checked on 17 December 2026 and can change.</p>
+    <p>No account, no upload: anonymous page-view analytics (GA4) only.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var PACKS = {
+    readiness: {
+      name: "$29 Export Readiness Pack",
+      kind: "Order request",
+      next: "the 9-sheet workbook, Incoterms one-pager, six request e-mails, origin wording, readiness checklist and the filled example file"
+    },
+    bundle: {
+      name: "$49 EU & US Compliance Bundle",
+      kind: "Order request",
+      next: "the readiness pack plus the CBAM, PPWR, EUDR and US entry worksheets, the regime calendar and the boundary notes"
+    },
+    desk: {
+      name: "Desk work",
+      kind: "Scope request",
+      next: "a fixed-price scope based on the file set you need, usually within one working day"
+    },
+    free: {
+      name: "Free tracker",
+      kind: "Question",
+      next: "an answer about the workbook — which sheet, which formula, or whether it fits your case"
+    }
+  };
+
+  function $(id){ return document.getElementById(id); }
+
+  function requestText(){
+    var p = PACKS[$("rpack").value] || PACKS.free;
+    var name = $("rname").value.trim() || "[your name]";
+    var company = $("rcompany").value.trim() || "[company]";
+    var what = $("rwhat").value.trim() || "[goods and market]";
+    var notes = $("rnotes").value.trim() || "[what you already have]";
+    return "To: ddaa2244@gmail.com\n" +
+      "Subject: " + p.kind + " — " + p.name + "\n\n" +
+      "Request: " + p.name + "\n" +
+      "Name: " + name + "\n" +
+      "Company: " + company + "\n" +
+      "Goods and market: " + what + "\n\n" +
+      notes + "\n\n" +
+      "What I understand I get: " + p.next + ".\n" +
+      "I understand this is a checklist and tracking template, not customs broker, legal or regulatory advice.\n" +
+      "— Sent from the CLEARLOG page.";
+  }
+
+  function syncMail(){
+    var p = PACKS[$("rpack").value] || PACKS.free;
+    var company = $("rcompany").value.trim();
+    var subject = p.kind + " — " + p.name + (company ? " (" + company + ")" : "");
+    $("mailBtn").href = "mailto:ddaa2244@gmail.com?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(requestText());
+  }
+
+  function copyText(){
+    var text = requestText();
+    function done(ok){
+      $("copyMsg").textContent = ok ? "Copied. Paste it into an e-mail to ddaa2244@gmail.com." : "Copy failed — select the text and copy it.";
+      setTimeout(function(){ $("copyMsg").textContent = ""; }, 4000);
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  var jumps = document.querySelectorAll("[data-pack]");
+  for (var i = 0; i < jumps.length; i++){
+    jumps[i].addEventListener("click", function(){
+      var k = this.getAttribute("data-pack");
+      if (k && PACKS[k]) { $("rpack").value = k; syncMail(); }
+    });
+  }
+
+  ["rname","rcompany","rwhat","rnotes"].forEach(function(id){
+    $(id).addEventListener("input", syncMail);
+  });
+  $("rpack").addEventListener("change", syncMail);
+  $("copyBtn").addEventListener("click", copyText);
+
+  syncMail();
+})();
+</script>
+</body>
+</html>
