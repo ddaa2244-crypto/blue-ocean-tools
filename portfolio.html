@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ocean Tools — Design Portfolio | HyeungUk Lee</title>
+<meta name="description" content="Blue Ocean Tools design portfolio by HyeungUk Lee: original SVG cut files, printable planners and templates, icon packs, badges and UI sets. Every pack is built from original vector geometry in-house. Contact ddaa2244@gmail.com.">
+<style>
+  :root{
+    --paper:#f8f6f1; --card:#fffefb; --ink:#14171b; --ink2:#3f4750; --ink3:#727a84;
+    --line:#e0dacd; --line2:#cdc5b5; --accent:#1f3a8a; --accent2:#152a68; --gold:#a97b23;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:8px; top:8px; background:#fff; padding:8px 12px}
+
+  header{border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fffefb,var(--paper)); padding:16px 0 0}
+  .topline{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3)}
+  .topline a{color:var(--ink2); text-transform:none; letter-spacing:0}
+  .masthead{margin:34px 0 8px}
+  .name{font-family:var(--mono); font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  h1{font-family:var(--serif); font-size:44px; line-height:1.06; letter-spacing:-.02em; margin:10px 0 16px; max-width:24ch; font-weight:700}
+  h1 em{font-style:italic; color:var(--accent)}
+  .lede{font-size:17.5px; color:var(--ink2); max-width:66ch; margin:0 0 18px}
+  .lede b{color:var(--ink)}
+  .rule{display:flex; gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:0; overflow:hidden}
+  .rule div{flex:1; padding:12px 14px 14px; border-left:1px solid var(--line); min-width:0}
+  .rule div:first-child{border-left:0; padding-left:0}
+  .rule .k{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .rule .v{font-size:13.5px; color:var(--ink); margin-top:2px; font-weight:600; line-height:1.35}
+  .headspace{height:22px}
+
+  main{padding:6px 0 30px}
+  section{margin:36px 0}
+  .sechead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    border-bottom:2px solid var(--ink); padding-bottom:7px; margin-bottom:4px}
+  .sechead h2{font-family:var(--serif); font-size:25px; margin:0; letter-spacing:-.01em; font-weight:700}
+  .sechead .cnt{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .secintro{font-size:14.5px; color:var(--ink2); margin:10px 0 6px; max-width:74ch}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px 20px; margin-top:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden; display:flex; flex-direction:column}
+  .card figure{margin:0; border-bottom:1px solid var(--line); background:#f1ede4}
+  .card img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+  .card .body{padding:13px 15px 15px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .card .k{font-family:var(--mono); font-size:10px; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .card h3{font-family:var(--serif); font-size:19px; line-height:1.2; margin:0; letter-spacing:-.005em}
+  .card p{margin:0; font-size:13.5px; color:var(--ink2); line-height:1.5}
+  .card .meta{margin-top:auto; padding-top:8px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--ink3); letter-spacing:.01em}
+
+  .note{background:#fffdf6; border:1px solid var(--line2); border-left:4px solid var(--gold); border-radius:0 9px 9px 0;
+    padding:13px 15px; font-size:14px; color:var(--ink2); margin:16px 0}
+  .note b{color:var(--ink)}
+
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:14px}
+  .steps div{border-top:2px solid var(--ink); padding-top:9px}
+  .steps .n{font-family:var(--mono); font-size:11px; color:var(--ink3)}
+  .steps b{display:block; font-size:15.5px; margin:2px 0 3px}
+  .steps p{margin:0; font-size:13.5px; color:var(--ink2)}
+
+  .stores{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px}
+  .stores a.store{display:block; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px 16px; color:var(--ink)}
+  .stores a.store:hover{text-decoration:none; border-color:var(--accent)}
+  .stores .s{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .stores b{display:block; font-size:16px; margin:2px 0 2px}
+  .stores small{font-size:12.5px; color:var(--ink2)}
+
+  .contact{background:var(--ink); color:#f4f1e9; border-radius:10px; padding:26px 26px 22px; margin-top:8px}
+  .contact .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#b9c2d6}
+  .contact h2{font-family:var(--serif); font-size:26px; margin:6px 0 8px}
+  .contact p{margin:0 0 12px; font-size:14.5px; color:#d9d6cb; max-width:66ch}
+  .contact a.mail{display:inline-block; background:#f4f1e9; color:var(--ink); font-family:var(--mono); font-size:15px;
+    padding:9px 14px; border-radius:5px; text-decoration:none}
+  .contact .fine{font-size:12px; color:#a9a596; margin:12px 0 0}
+
+  footer{border-top:1px solid var(--line); background:var(--paper); padding:20px 0 28px; margin-top:30px}
+  footer p{margin:4px 0; font-size:12.5px; color:var(--ink3)}
+  footer a{color:var(--ink2)}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .stores,.steps{grid-template-columns:1fr}
+    h1{font-size:36px}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:30px}
+    .sechead h2{font-size:22px}
+    .lede{font-size:16px}
+    .rule{display:block; border-bottom:0}
+    .rule div{border-left:0; border-bottom:1px solid var(--line); padding:10px 0}
+    .contact{padding:20px 16px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <span>Blue Ocean Tools · Independent design studio</span>
+      <span><a href="index.html">Document desks</a> · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+    </div>
+    <div class="masthead">
+      <div class="name">Design portfolio · HyeungUk Lee</div>
+      <h1>Original SVG cut files, printables and icon packs, <em>drawn from scratch</em>.</h1>
+      <p class="lede"><b>Blue Ocean Tools</b> is the design studio of HyeungUk Lee. Every pack below is built in-house from original vector geometry — no stock art, no traced or copied work — and checked before release for print and cut. Files are sold as instant digital downloads on Gumroad, Payhip and BOOTH.</p>
+    </div>
+    <div class="rule">
+      <div><div class="k">Packs shown</div><div class="v">15 packs · 3 product lines</div></div>
+      <div><div class="k">Formats</div><div class="v">SVG · PNG · DXF · PDF · DOCX · XLSX</div></div>
+      <div><div class="k">Made for</div><div class="v">Cricut · laser · printables · Notion · UI</div></div>
+      <div><div class="k">Contact</div><div class="v">ddaa2244@gmail.com</div></div>
+    </div>
+    <div class="headspace"></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ============ CUT FILES & VECTOR PACKS ============ -->
+  <section id="cut-files">
+    <div class="sechead"><h2>Cut files &amp; vector packs</h2><span class="cnt">SVG · DXF · PNG</span></div>
+    <p class="secintro">Layered cut files and vector sets for Cricut, Silhouette, Glowforge and xTool, plus colour icon systems for dashboards, product pages and templates.</p>
+    <div class="grid">
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p08-pantry-season-50.jpg" width="900" height="600" loading="lazy" alt="PANTRY &amp; SEASON 50 — 50 layered pantry, laundry and bath label cut files plus seasonal ornaments"></figure>
+        <div class="body">
+          <div class="k">Laser &amp; Cricut cut files</div>
+          <h3>PANTRY &amp; SEASON 50</h3>
+          <p>32 pantry, laundry and bathroom labels plus 18 seasonal ornaments. Three colour-coded layers in every file — CUT, ENGRAVE, BACKER — with a 4 mm hanger hole on the ornaments.</p>
+          <div class="meta">50 designs · SVG 50 · DXF 50 · PNG 300 dpi 50 · 10 sheets · 6 bonus frames</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p13-duotone-100.jpg" width="900" height="600" loading="lazy" alt="DUOTONE 100 — 70 colour duotone icons and 30 SaaS badges in two themes and light and dark builds"></figure>
+        <div class="body">
+          <div class="k">Icons &amp; badges</div>
+          <h3>DUOTONE 100</h3>
+          <p>70 colour duotone icons in 7 categories and 30 SaaS / Notion badges, in 2 colour themes (Indigo · Teal, Coral · Amber) with light and dark builds. Labels are outlined vector paths — no font needed.</p>
+          <div class="meta">100 pieces · SVG 340 · PNG 680 (512 &amp; 256) · 6 symbol sprites · HTML catalogue</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p02-monoline-100.jpg" width="900" height="600" loading="lazy" alt="MONOLINE 100 — minimal line UI icons, badges and UI stickers on a 512 pixel grid"></figure>
+        <div class="body">
+          <div class="k">Icons &amp; UI stickers</div>
+          <h3>MONOLINE 100</h3>
+          <p>80 minimal line icons, 10 badges and 10 UI stickers on one 512 px grid, light and dark ready, with zero text or fonts. Drawn as filled vector strokes so every icon scales cleanly.</p>
+          <div class="meta">100 pieces · SVG 300 · PNG 500 (4 sizes) · light &amp; dark · free 12-piece sample</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p17-promo-badge-80.jpg" width="900" height="600" loading="lazy" alt="PROMO BADGE 80 — ecommerce sale badges and promo labels in two themes"></figure>
+        <div class="body">
+          <div class="k">Ecommerce graphics</div>
+          <h3>PROMO BADGE 80</h3>
+          <p>80 sale tags, discount bursts and new / best / free-shipping stickers for product thumbnails, detail pages and banners. Two colour themes: Retail Red &amp; Gold and Minimal Black &amp; Cream.</p>
+          <div class="meta">80 designs × 2 themes · SVG 160 · PNG 320 (512 &amp; 1024) · HTML catalogue</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p19-shorts-overlay-80.jpg" width="900" height="600" loading="lazy" alt="SHORTS OVERLAY 80 — vertical video overlays for Shorts, Reels and TikTok in 1080 by 1920"></figure>
+        <div class="body">
+          <div class="k">Video overlays</div>
+          <h3>SHORTS OVERLAY 80</h3>
+          <p>80 transparent 1080 × 1920 overlays for Shorts, Reels and TikTok: 20 video frames, 25 caption boxes and lower thirds, 20 subscribe / like / bell CTAs and 15 hook badges and progress bars. Two colour themes.</p>
+          <div class="meta">80 designs × 2 themes · SVG 160 · PNG 160 (RGBA, 1080 × 1920) · editing guide</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p25-wideband-120.jpg" width="900" height="600" loading="lazy" alt="WIDEBAND 120 — Notion cover banners and section dividers"></figure>
+        <div class="body">
+          <div class="k">Notion graphics</div>
+          <h3>WIDEBAND 120</h3>
+          <p>60 wide Notion cover banners (1500 × 600) and 60 section dividers and callout bars in light and dark colourways — drop them straight onto a Notion page header or between blocks.</p>
+          <div class="meta">120 designs · SVG 180 · PNG 360 (1500 &amp; 3000) · offline HTML catalogue</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p22-widgetboard-60.jpg" width="900" height="600" loading="lazy" alt="WIDGETBOARD 60 — SaaS dashboard widget and diagram illustrations in light and dark themes"></figure>
+        <div class="body">
+          <div class="k">UI illustrations</div>
+          <h3>WIDGETBOARD 60</h3>
+          <p>60 dashboard widgets, cards, charts, board panels, architecture diagrams and UI-state illustrations for landing pages, onboarding, pitch decks and docs. Rendered in Daylight and Midnight themes.</p>
+          <div class="meta">60 designs × 2 themes · SVG 120 · PNG 240 (1024 &amp; 2048) · HTML catalogue</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ PRINTABLES & PLANNERS ============ -->
+  <section id="printables">
+    <div class="sechead"><h2>Printables &amp; planners</h2><span class="cnt">PDF · A4 &amp; US Letter</span></div>
+    <p class="secintro">Print-ready planners, budget kits and guest books — each supplied in A4 and US Letter (or A4 and tablet size), with fonts embedded and safe margins checked on every page.</p>
+    <div class="grid">
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p03-tideline-2027.jpg" width="900" height="600" loading="lazy" alt="Tideline 2027 — three hyperlinked PDF planners: daily, weekly, budget and habits"></figure>
+        <div class="body">
+          <div class="k">Hyperlinked PDF planners</div>
+          <h3>TIDELINE 2027</h3>
+          <p>Daily, weekly and budget &amp; habits planners for 2027 with a fixed tab rail on every page, a breadcrumb, and back / next arrows — 15,230 internal links, in A4 print and iPad 3:4.</p>
+          <div class="meta">3 planners × A4 + tablet · PDF 6 · 581 pages · 15,230 links</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p07-margin-2027.jpg" width="900" height="600" loading="lazy" alt="MARGIN 2027 — printable weekly planner and habit tracker in A4 and US Letter"></figure>
+        <div class="body">
+          <div class="k">Printable planner</div>
+          <h3>MARGIN 2027</h3>
+          <p>Weekly planner, habit tracker and undated templates in one bundle — A4 and US Letter, Monday or Sunday start, low-ink black on white with 12 habits × 31 days grids and 30 / 100-day chains.</p>
+          <div class="meta">3 books · PDF 10 · 536 pages · A4 + US Letter · Mon &amp; Sun start</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p12-twelvefold-2027.jpg" width="900" height="600" loading="lazy" alt="TWELVEFOLD 2027 — printable budget and savings kit, 10 sections in A4 and US Letter"></figure>
+        <div class="body">
+          <div class="k">Budget printables</div>
+          <h3>TWELVEFOLD 2027</h3>
+          <p>10 budget sections — monthly budget, savings challenges, debt snowball, subscription audit, no-spend tracker and more — printed as A4 and US Letter PDFs with 16 mm safe margins.</p>
+          <div class="meta">10 sections · PDF 20 · 129 pages per paper size · 258 pages total</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p23-guest-book.jpg" width="900" height="600" loading="lazy" alt="STAY &amp; THYME PRESS The Guest Book — 24 printable welcome book pages for short-term rentals"></figure>
+        <div class="body">
+          <div class="k">Print templates</div>
+          <h3>STAY &amp; THYME PRESS · The Guest Book</h3>
+          <p>24 printable pages for short-term rentals: arrival, Wi-Fi sign with QR, house rules, kitchen, heating, neighbourhood, safety, check-out and review pages — written for Airbnb's 2026 house-rules policy.</p>
+          <div class="meta">24 designs · PDF 48 (A4 + US Letter) · SVG 24 · HTML 24 · QR codes included</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ TEMPLATES & KITS ============ -->
+  <section id="templates">
+    <div class="sechead"><h2>Templates &amp; kits</h2><span class="cnt">DOCX · MD · XLSX · HTML</span></div>
+    <p class="secintro">Editable business templates and spreadsheets for freelancers, creators and small teams — every template in Markdown, DOCX and PDF (or as a live workbook), ready to fill and send.</p>
+    <div class="grid">
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p06-copperline-os.jpg" width="900" height="600" loading="lazy" alt="COPPERLINE OS — freelance finance and invoice spreadsheet with 13 tabs"></figure>
+        <div class="body">
+          <div class="k">Excel workbook</div>
+          <h3>COPPERLINE OS</h3>
+          <p>Freelance finance and invoice OS in one .xlsx: dashboard, invoices, clients, payments, expenses, tax set-aside and an A4 invoice — a demo workbook and a blank one, live formulas included.</p>
+          <div class="meta">.xlsx · 13 tabs · demo + blank · A4 invoice printable</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p09-sns-template-kit.jpg" width="900" height="600" loading="lazy" alt="SNS Template Kit — 28 editable cover templates for YouTube, LinkedIn, X and carousels"></figure>
+        <div class="body">
+          <div class="k">Editable covers</div>
+          <h3>SNS TEMPLATE KIT</h3>
+          <p>28 editable covers for YouTube, LinkedIn, X and carousels — 6 colour themes, SVG artwork and HTML / CSS templates, plus an offline editor that runs in the browser with no sign-up.</p>
+          <div class="meta">28 templates · SVG 28 · HTML 28 · 6 colour themes · offline editor</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p14-b2b-outreach-pack.jpg" width="900" height="600" loading="lazy" alt="The B2B Outreach &amp; Proposal Pack — 30 cold email, proposal and follow-up templates"></figure>
+        <div class="body">
+          <div class="k">Business templates</div>
+          <h3>The B2B Outreach &amp; Proposal Pack</h3>
+          <p>30 cold email, proposal, follow-up and onboarding templates for freelancers and agencies — Markdown, DOCX and a 37-page PDF master, with fill-in placeholders and a simple four-step workflow.</p>
+          <div class="meta">30 templates · MD 35 · DOCX 35 · PDF 5 volumes</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure><img src="assets/portfolio/p24-creator-media-kit.jpg" width="900" height="600" loading="lazy" alt="The Creator Media Kit &amp; Sponsorship Pack — 20 templates for creators and sponsorship outreach"></figure>
+        <div class="body">
+          <div class="k">Creator templates</div>
+          <h3>The Creator Media Kit &amp; Sponsorship Pack</h3>
+          <p>20 templates for creators and podcasters: media kit, newsletter / Substack kit, podcast kit, outreach, follow-up, renewal and report sheets — in Markdown, DOCX and PDF.</p>
+          <div class="meta">20 templates (+ guide) · MD + DOCX + PDF 63 files · 6 cover images</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section id="how">
+    <div class="sechead"><h2>How the files are made</h2><span class="cnt">Original geometry · checked before release</span></div>
+    <div class="steps">
+      <div>
+        <div class="n">01</div>
+        <b>Drawn from scratch</b>
+        <p>Every icon, letterform and layout is drawn as vector geometry in original code written for that pack. No fonts are required, no stock library or third-party artwork is used, and no image-generation AI is involved.</p>
+      </div>
+      <div>
+        <div class="n">02</div>
+        <b>Checked before release</b>
+        <p>Each pack is tested before it ships: safe print margins, embedded fonts in every PDF, QR codes decode-tested from the printed page, and sample placeholders only — never real personal data.</p>
+      </div>
+      <div>
+        <div class="n">03</div>
+        <b>Built for the tool you use</b>
+        <p>Layered cut files for Cricut Design Space, Silhouette Studio, Glowforge, xTool and LightBurn; PDFs that print the same anywhere; SVG and PNG sets that drop into Notion, Figma or any browser.</p>
+      </div>
+    </div>
+    <div class="note"><b>Samples:</b> every pack is sold as an instant digital download, with a free sample where one exists. Write to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> for evaluation files or a portfolio PDF.</div>
+  </section>
+
+  <!-- ============ STORES ============ -->
+  <section id="stores">
+    <div class="sechead"><h2>Where to find the packs</h2><span class="cnt">Three stores · same catalogue</span></div>
+    <div class="stores">
+      <a class="store" href="https://1733993739247.gumroad.com" rel="noopener">
+        <div class="s">Gumroad</div>
+        <b>Blue Ocean Tools on Gumroad</b>
+        <small>gumroad.com · SVG, printables, icon packs and business templates</small>
+      </a>
+      <a class="store" href="https://payhip.com/blueoceantools" rel="noopener">
+        <div class="s">Payhip</div>
+        <b>Blue Ocean Tools on Payhip</b>
+        <small>payhip.com/blueoceantools · instant download, USD</small>
+      </a>
+      <a class="store" href="https://blue-ocean-tools.booth.pm/" rel="noopener">
+        <div class="s">BOOTH</div>
+        <b>Blue Ocean Tools on BOOTH</b>
+        <small>blue-ocean-tools.booth.pm · for Japanese-language buyers</small>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section>
+    <div class="contact">
+      <div class="k">Contact</div>
+      <h2>HyeungUk Lee · Blue Ocean Tools</h2>
+      <p>E-mail is the quickest way to reach the studio: sample requests, licence questions or a portfolio PDF for review.</p>
+      <a class="mail" href="mailto:ddaa2244@gmail.com?subject=Design%20portfolio">ddaa2244@gmail.com</a>
+      <p class="fine">E-mail only · no phone line · no sign-up anywhere here; anonymous page-view analytics (GA4) only.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink2)">Blue Ocean Tools</b> — HyeungUk Lee · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a> · <a href="index.html">Document desks</a></p>
+    <p>Design portfolio · original SVG cut files, printables, icon packs and templates made in-house. Static HTML page — anonymous page-view analytics (GA4) only.</p>
+  </div>
+</footer>
+</body>
+</html>
