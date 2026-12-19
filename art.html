@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ocean Tools — Illustration Portfolio | HyeungUk Lee</title>
+<meta name="description" content="Illustration portfolio of HyeungUk Lee (Blue Ocean Tools): MOG 24 and PIP 24, original textless character illustration sets drawn as vector geometry in code. 3000 x 3000 PNG masters, no image-generation AI. Contact ddaa2244@gmail.com.">
+<style>
+  :root{
+    --paper:#f8f6f1; --card:#fffefb; --ink:#14171b; --ink2:#3f4750; --ink3:#727a84;
+    --line:#e0dacd; --line2:#cdc5b5; --accent:#1f3a8a; --accent2:#152a68; --gold:#a97b23;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-wrap:break-word}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:8px; top:8px; background:#fff; padding:8px 12px}
+
+  header{border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fffefb,var(--paper)); padding:16px 0 0}
+  .topline{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink3)}
+  .topline a{color:var(--ink2); text-transform:none; letter-spacing:0}
+  .masthead{margin:34px 0 8px}
+  .name{font-family:var(--mono); font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  h1{font-family:var(--serif); font-size:44px; line-height:1.06; letter-spacing:-.02em; margin:10px 0 16px; max-width:24ch; font-weight:700}
+  h1 em{font-style:italic; color:var(--accent)}
+  .lede{font-size:17.5px; color:var(--ink2); max-width:66ch; margin:0 0 18px}
+  .lede b{color:var(--ink)}
+  .rule{display:flex; gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:0; overflow:hidden}
+  .rule div{flex:1; padding:12px 14px 14px; border-left:1px solid var(--line); min-width:0}
+  .rule div:first-child{border-left:0; padding-left:0}
+  .rule .k{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .rule .v{font-size:13.5px; color:var(--ink); margin-top:2px; font-weight:600; line-height:1.35}
+  .headspace{height:22px}
+
+  main{padding:6px 0 30px}
+  section{margin:36px 0}
+  .sechead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    border-bottom:2px solid var(--ink); padding-bottom:7px; margin-bottom:4px}
+  .sechead h2{font-family:var(--serif); font-size:25px; margin:0; letter-spacing:-.01em; font-weight:700}
+  .sechead .cnt{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .secintro{font-size:14.5px; color:var(--ink2); margin:10px 0 6px; max-width:74ch}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px 20px; margin-top:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden; display:flex; flex-direction:column}
+  .card figure{margin:0; border-bottom:1px solid var(--line); background:#f1ede4}
+  .card img{display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover}
+  .card .body{padding:13px 15px 15px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .card .k{font-family:var(--mono); font-size:10px; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .card h3{font-family:var(--serif); font-size:19px; line-height:1.2; margin:0; letter-spacing:-.005em}
+  .card p{margin:0; font-size:13.5px; color:var(--ink2); line-height:1.5}
+  .card .meta{margin-top:auto; padding-top:8px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11px; color:var(--ink3); letter-spacing:.01em}
+
+  .note{background:#fffdf6; border:1px solid var(--line2); border-left:4px solid var(--gold); border-radius:0 9px 9px 0;
+    padding:13px 15px; font-size:14px; color:var(--ink2); margin:16px 0}
+  .note b{color:var(--ink)}
+
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:14px}
+  .steps div{border-top:2px solid var(--ink); padding-top:9px}
+  .steps .n{font-family:var(--mono); font-size:11px; color:var(--ink3)}
+  .steps b{display:block; font-size:15.5px; margin:2px 0 3px}
+  .steps p{margin:0; font-size:13.5px; color:var(--ink2)}
+
+  .stores{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px}
+  .stores a.store{display:block; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:14px 16px; color:var(--ink)}
+  .stores a.store:hover{text-decoration:none; border-color:var(--accent)}
+  .stores .s{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink3)}
+  .stores b{display:block; font-size:16px; margin:2px 0 2px}
+  .stores small{font-size:12.5px; color:var(--ink2)}
+
+  .contact{background:var(--ink); color:#f4f1e9; border-radius:10px; padding:26px 26px 22px; margin-top:8px}
+  .contact .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#b9c2d6}
+  .contact h2{font-family:var(--serif); font-size:26px; margin:6px 0 8px}
+  .contact p{margin:0 0 12px; font-size:14.5px; color:#d9d6cb; max-width:66ch}
+  .contact a.mail{display:inline-block; background:#f4f1e9; color:var(--ink); font-family:var(--mono); font-size:15px;
+    padding:9px 14px; border-radius:5px; text-decoration:none}
+  .contact .fine{font-size:12px; color:#a9a596; margin:12px 0 0}
+
+  footer{border-top:1px solid var(--line); background:var(--paper); padding:20px 0 28px; margin-top:30px}
+  footer p{margin:4px 0; font-size:12.5px; color:var(--ink3)}
+  footer a{color:var(--ink2)}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .stores,.steps{grid-template-columns:1fr}
+    h1{font-size:36px}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:30px}
+    .sechead h2{font-size:22px}
+    .lede{font-size:16px}
+    .rule{display:block; border-bottom:0}
+    .rule div{border-left:0; border-bottom:1px solid var(--line); padding:10px 0}
+    .contact{padding:20px 16px}
+  }
+</style>
+<style>
+  .sheet{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px; margin:16px 0 6px; background:#fbf7ef}
+  .spot{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:16px}
+  .spot article{background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden}
+  .spot img{display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover}
+  .spot .cap{padding:9px 12px 12px}
+  .spot .n{font-family:var(--mono); font-size:10px; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .spot b{display:block; font-family:var(--serif); font-size:16px; line-height:1.2; margin-top:2px}
+  .spot small{display:block; font-size:12.5px; color:var(--ink2); margin-top:2px}
+  .meta-line{font-family:var(--mono); font-size:11px; letter-spacing:.02em; color:var(--ink3); margin-top:10px}
+  @media (max-width:860px){ .spot{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .spot{grid-template-columns:repeat(2,1fr); gap:10px} }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <div class="topline">
+      <span>Blue Ocean Tools · Illustration portfolio</span>
+      <span><a href="portfolio.html">Design portfolio</a> · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></span>
+    </div>
+    <div class="masthead">
+      <div class="name">Illustration portfolio · HyeungUk Lee</div>
+      <h1>Original character illustration, <em>drawn as vector geometry</em>.</h1>
+      <p class="lede"><b>Blue Ocean Tools</b> is the art and design studio of HyeungUk Lee. Two original textless character sets — <b>MOG 24</b> (Mog the Mole) and <b>PIP 24</b> (Pip the Office Cat) — 24 illustrations each, built from Bezier vector paths written in original code and rendered at 3000 &times; 3000 px. No image-generation AI, no stock art, no traced work.</p>
+    </div>
+    <div class="rule">
+      <div><div class="k">Sets shown</div><div class="v">2 character sets · 48 illustrations</div></div>
+      <div><div class="k">Master files</div><div class="v">PNG 3000 &times; 3000 · SVG source</div></div>
+      <div><div class="k">Style</div><div class="v">Flat vector character · textless · kawaii</div></div>
+      <div><div class="k">Contact</div><div class="v">ddaa2244@gmail.com</div></div>
+    </div>
+    <div class="headspace"></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ============ MOG 24 ============ -->
+  <section id="mog-24">
+    <div class="sechead"><h2>MOG 24 — Mog the Mole</h2><span class="cnt">24 illustrations · Character &amp; reaction art</span></div>
+    <p class="secintro">Mog is a small grey mole in an oversized persimmon beanie who climbs out of the ground to cheer for you. 24 textless scenes cover greeting, thanks, sorry, love, cheer, surprise, goodnight, munch, coffee, overtime, birthday, congrats and more — a warm kawaii character for art prints, stickers, phone cases and home decor.</p>
+    <img class="sheet" src="assets/art/mog-24-sheet-1800x1200.jpg" width="1800" height="1200" loading="lazy" alt="MOG 24 — a sheet of 24 textless mole character illustrations in a persimmon beanie: greeting, thanks, sorry, love, cheer, surprise, goodnight, birthday and more">
+    <div class="spot">
+      <article><img src="assets/art/mog-01-greeting.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole waving hello"><div class="cap"><div class="n">01</div><b>Greeting</b><small>Waving hello</small></div></article>
+      <article><img src="assets/art/mog-04-love.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole hugging a heart"><div class="cap"><div class="n">04</div><b>Love</b><small>Hugging a heart</small></div></article>
+      <article><img src="assets/art/mog-06-cheer.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole cheering you on"><div class="cap"><div class="n">06</div><b>Cheer</b><small>Cheering you on</small></div></article>
+      <article><img src="assets/art/mog-09-surprise.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole surprised"><div class="cap"><div class="n">09</div><b>Surprise</b><small>Wide-eyed surprise</small></div></article>
+      <article><img src="assets/art/mog-14-goodnight.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole saying goodnight"><div class="cap"><div class="n">14</div><b>Goodnight</b><small>Sleepy goodnight</small></div></article>
+      <article><img src="assets/art/mog-16-munch.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole munching a snack"><div class="cap"><div class="n">16</div><b>Munch</b><small>Snack time</small></div></article>
+      <article><img src="assets/art/mog-22-congrats.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole congratulating"><div class="cap"><div class="n">22</div><b>Congrats</b><small>Congratulations</small></div></article>
+      <article><img src="assets/art/mog-24-heart.jpg" width="600" height="600" loading="lazy" alt="Mog the Mole throwing hearts with a wink"><div class="cap"><div class="n">24</div><b>Hearts</b><small>Throwing hearts</small></div></article>
+    </div>
+    <div class="meta-line">24 illustrations · transparent PNG master 3000 &times; 3000 px · SVG vector source (viewBox 1000 &times; 1000) · LINE sticker cuts 370 &times; 320 · no text, no fonts</div>
+  </section>
+
+  <!-- ============ PIP 24 ============ -->
+  <section id="pip-24">
+    <div class="sechead"><h2>PIP 24 — Pip the Office Cat</h2><span class="cnt">24 illustrations · Workplace reaction art</span></div>
+    <p class="secintro">Pip is an office cat in a mustard tie and a blank cream staff badge. 24 textless moments from the working day — clock-in, late, got it, meeting, mute, coffee, lunch, payday, overtime, clocking out, Friday, weekend, parcel, the report, approve?, cheering and good work today. Made for desk prints, mugs, stickers and office gifts.</p>
+    <img class="sheet" src="assets/art/pip-24-sheet-1800x1200.jpg" width="1800" height="1200" loading="lazy" alt="PIP 24 — a sheet of 24 textless office cat character illustrations in a mustard tie: clock-in, coffee, lunch, payday, clocking out, cheer and more">
+    <div class="spot">
+      <article><img src="assets/art/pip-01.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat, off to work"><div class="cap"><div class="n">01</div><b>Off to work</b><small>Clock-in</small></div></article>
+      <article><img src="assets/art/pip-03.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat, got it"><div class="cap"><div class="n">03</div><b>Got it</b><small>Confirming</small></div></article>
+      <article><img src="assets/art/pip-09.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat with a coffee"><div class="cap"><div class="n">09</div><b>Coffee?</b><small>Coffee break</small></div></article>
+      <article><img src="assets/art/pip-11.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat on payday"><div class="cap"><div class="n">11</div><b>Payday!</b><small>Payday</small></div></article>
+      <article><img src="assets/art/pip-13.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat clocking out"><div class="cap"><div class="n">13</div><b>Clocking out</b><small>Leaving on time</small></div></article>
+      <article><img src="assets/art/pip-18.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat with a parcel"><div class="cap"><div class="n">18</div><b>Package's here</b><small>Delivery arrived</small></div></article>
+      <article><img src="assets/art/pip-23.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat cheering"><div class="cap"><div class="n">23</div><b>You got this</b><small>Cheering</small></div></article>
+      <article><img src="assets/art/pip-24.jpg" width="600" height="600" loading="lazy" alt="Pip the office cat, good work today"><div class="cap"><div class="n">24</div><b>Good work today</b><small>End of the day</small></div></article>
+    </div>
+    <div class="meta-line">24 illustrations · transparent PNG master 3000 &times; 3000 px · SVG vector source (viewBox 1000 &times; 1000) · LINE sticker cuts 370 &times; 320 · no text, no fonts</div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process">
+    <div class="sechead"><h2>How the art is made</h2><span class="cnt">Original geometry · no generative AI</span></div>
+    <div class="steps">
+      <div><div class="n">01</div><b>Drawn from scratch</b><p>Every character, pose and prop is built from Bezier vector paths written in original code for that set. No fonts, no stock library, no third-party artwork, and no image-generation AI.</p></div>
+      <div><div class="n">02</div><b>Textless by design</b><p>No letters, numbers or logos appear in any illustration &mdash; only faces, poses and simple marks. Each piece reads in any language and prints cleanly at any size.</p></div>
+      <div><div class="n">03</div><b>Print-ready files</b><p>Flat colour with soft highlights on a clean outline. Transparent 3000 &times; 3000 px PNG masters and SVG sources, rendered at 4&times; supersampling for crisp edges on paper, canvas and fabric.</p></div>
+    </div>
+    <div class="note"><b>Licensing.</b> Artwork &copy; HyeungUk Lee / Blue Ocean Tools. For print licensing, commissions or high-resolution files, write to <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a>. See the <a href="portfolio.html">design portfolio</a> for SVG packs, planners and templates.</div>
+  </section>
+
+  <section class="contact">
+    <div class="k">Contact</div>
+    <h2>Licensing &amp; commissions</h2>
+    <p>Art prints, stickers and product licensing of MOG 24 and PIP 24. Send a note and I will reply with files and terms.</p>
+    <a class="mail" href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a>
+    <p class="fine">Blue Ocean Tools · HyeungUk Lee · Ulsan, South Korea</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Blue Ocean Tools &mdash; illustration &amp; design studio of HyeungUk Lee.</p>
+    <p><a href="index.html">Document desks</a> · <a href="portfolio.html">Design portfolio</a> · <a href="mailto:ddaa2244@gmail.com">ddaa2244@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
